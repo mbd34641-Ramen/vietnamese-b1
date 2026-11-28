@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176247">
+<title>大家来学越南语 | Tiếng Việt B1</title>
+<style>
+:root {
+  --green: #176247;
+  --light: #eaf4ed;
+  --bg: #f4f7f5;
+  --text: #243c32;
+  --muted: #718078;
+  --border: #dce5de;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#124b36,#23835d);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+header h1 { margin: 10px 0; font-size: 30px; }
+header p { margin: 5px 0; }
+.tag {
+  display: inline-block;
+  border: 1px solid #ffffff66;
+  border-radius: 30px;
+  padding: 4px 16px;
+  font-size: 13px;
+}
+main { max-width: 960px; margin: auto; padding: 18px; }
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px #163b2510;
+}
+h2,h3 { margin-top: 0; }
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 9px;
+  transition: .15s;
+}
+button:hover { background: var(--light); }
+button:disabled { cursor: default; opacity: .85; }
+button.active, button.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.full { width: 100%; }
+.muted { color: var(--muted); font-size: 13px; }
+.vn { font-size: 22px; font-weight: bold; }
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.progress {
+  background: #e2ebe4;
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #30966a;
+  transition: width .3s;
+}
+.flashcard {
+  background: var(--light);
+  border: 0;
+  width: 100%;
+  min-height: 230px;
+  margin: 15px 0;
+  padding: 25px 15px;
+  text-align: center;
+}
+.flashcard h2 { font-size: 30px; }
+.example {
+  background: #f0f6f1;
+  padding: 15px;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+.wordrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+}
+.correct {
+  background: #d9f1df !important;
+  color: #176247 !important;
+  border-color: #7bc58e !important;
+}
+.wrong {
+  background: #ffe6e2 !important;
+  color: #a52c20 !important;
+}
+.dialogue-a { background: #edf6ef; }
+.dialogue-b { background: #fff9ec; }
+.score {
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--green);
+}
+input {
+  font: inherit;
+  padding: 12px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media(max-width:600px) {
+  header h1 { font-size: 25px; }
+  main { padding: 12px; }
+  .card { padding: 15px; }
+  nav button { flex: 1 1 28%; font-size: 13px; padding: 9px; }
+  .flashcard h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">TIẾNG VIỆT 123 · B1</span>
+  <h1>🇻🇳 大家来学越南语</h1>
+  <p>Cùng nhau học tiếng Việt</p>
+  <p>中越双语 · 课堂复习平台</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="muted">BÀI 01 · 第一课</div>
+    <h2 style="font-size:30px;margin:5px 0">Mua sắm</h2>
+    <p>购物 · 词汇、文法与实际生活应用</p>
+    <div class="flex">
+      <strong>学习进度 · Tiến độ</strong>
+      <strong id="percent">0%</strong>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="stats" class="muted"></div>
+  </div>
+
+  <nav id="nav"></nav>
+  <section id="content"></section>
+</main>
+
+<footer>
+  <p>大家来学越南语 · Cùng nhau học tiếng Việt</p>
+  <p>参考 Tiếng Việt 123 B1 课程主题，自编复习资料。</p>
+  <p>非官方教材网站 · 仅供语言学习交流</p>
+  <p>学习记录保存在当前浏览器，不上传个人资料。</p>
+  <button onclick="resetProgress()">重置学习记录</button>
+</footer>
+
+<script>
+// ========================================
+// 第一课：购物词汇
+// ========================================
+const words = [
+["mua sắm","购物","mua 买 + sắm 购置",
+"Cuối tuần tôi thường đi mua sắm.",
+"周末我经常去购物。"],
+
+["giỏ đựng hàng","购物篮","giỏ 篮子 + đựng 盛装 + hàng 商品",
+"Tôi lấy một giỏ đựng hàng.",
+"我拿一个购物篮。"],
+
+["xe đẩy","购物推车","xe 车 + đẩy 推",
+"Chúng ta lấy xe đẩy nhé.",
+"我们拿购物推车吧。"],
+
+["quầy rau quả","蔬果区","quầy 柜台 + rau 蔬菜 + quả 水果",
+"Tôi mua cà chua ở quầy rau quả.",
+"我在蔬果区买番茄。"],
+
+["quầy thực phẩm tươi","生鲜食品区","thực phẩm 食品 + tươi 新鲜",
+"Thịt bò ở quầy thực phẩm tươi.",
+"牛肉在生鲜食品区。"],
+
+["quầy thực phẩm đông lạnh","冷冻食品区","đông lạnh 冷冻",
+"Tôi muốn mua thực phẩm đông lạnh.",
+"我想购买冷冻食品。"],
+
+["quầy thanh toán","结账柜台","quầy 柜台 + thanh toán 结账",
+"Mọi người đang xếp hàng ở quầy thanh toán.",
+"大家正在结账柜台排队。"],
+
+["thẻ khách hàng","会员卡","thẻ 卡 + khách hàng 顾客",
+"Chị có thẻ khách hàng không ạ?",
+"您有会员卡吗？"],
+
+["thẻ ngân hàng","银行卡","ngân hàng 银行",
+"Tôi thanh toán bằng thẻ ngân hàng.",
+"我用银行卡付款。"],
+
+["tiền mặt","现金","tiền 钱 + mặt 构成固定词组",
+"Tôi trả bằng tiền mặt.",
+"我用现金付款。"],
+
+["xếp hàng","排队","xếp 排列 + hàng 队列",
+"Mọi người đang xếp hàng.",
+"大家正在排队。"],
+
+["mặc cả","讨价还价","购物常用固定词组",
+"Tôi không biết mặc cả.",
+"我不会讨价还价。"],
+
+["hải sản","海鲜","hải 海 + sản 产品",
+"Hải sản ở đây rất tươi.",
+"这里的海鲜很新鲜。"],
+
+["cân","公斤","市场常用重量单位",
+"Cho tôi một cân thịt lợn.",
+"给我一公斤猪肉。"],
+
+["lạng","100克","北越市场常用重量单位",
+"Cho em hai lạng thịt bò.",
+"给我200克牛肉。"],
+
+["chục","十个","数量单位",
+"Tôi mua hai chục quả trứng.",
+"我买20个鸡蛋。"],
+
+["bó","束、把","蔬菜等常用量词",
+"Tôi mua hai bó rau.",
+"我买两把青菜。"],
+
+["mớ","把、份","传统市场常用量词",
+"Cho em một mớ rau muống.",
+"给我一把空心菜。"],
+
+["chợ truyền thống","传统市场","chợ 市场 + truyền thống 传统",
+"Mẹ tôi thích đi chợ truyền thống.",
+"我妈妈喜欢逛传统市场。"],
+
+["siêu thị","超市","常用购物地点",
+"Siêu thị này khá lớn.",
+"这家超市相当大。"],
+
+["trung tâm thương mại","购物中心","trung tâm 中心 + thương mại 商业",
+"Tôi đi trung tâm thương mại vào cuối tuần.",
+"我周末去购物中心。"],
+
+["cửa hàng tạp hóa","杂货店","cửa hàng 商店 + tạp hóa 杂货",
+"Có một cửa hàng tạp hóa gần nhà tôi.",
+"我家附近有一家杂货店。"],
+
+["cửa hàng miễn thuế","免税店","miễn thuế 免税",
+"Tôi mua nước hoa ở cửa hàng miễn thuế.",
+"我在免税店买香水。"],
+
+["giảm giá","降价、打折","giảm 减少 + giá 价格",
+"Cửa hàng đang giảm giá.",
+"商店正在打折。"],
+
+["đắt đỏ","昂贵","形容词",
+"Đồ ở đây khá đắt đỏ.",
+"这里的东西相当贵。"],
+
+["tiện lợi","便利","形容词",
+"Mua sắm trực tuyến rất tiện lợi.",
+"网购很方便。"],
+
+["phong phú","丰富","形容词",
+"Hàng hóa ở đây rất phong phú.",
+"这里的商品很丰富。"],
+
+["khuyến mãi","促销","商业常用词汇",
+"Hôm nay có chương trình khuyến mãi.",
+"今天有促销活动。"],
+
+["niêm yết giá","明码标价","niêm yết 公示 + giá 价格",
+"Cửa hàng niêm yết giá rõ ràng.",
+"商店清楚地标示价格。"],
+
+["chuyển khoản","转账","日常付款常用词汇",
+"Tôi muốn thanh toán bằng chuyển khoản.",
+"我想用转账付款。"]
+];
+
+// ========================================
+// 文法知识点
+// ========================================
+const grammar = [
+{
+title:"Nếu A thì B",
+meaning:"如果 A，那么 B",
+note:"表示条件与结果。Nếu 引导条件，thì 引导结果。",
+examples:[
+["Nếu trời mưa thì tôi sẽ không đi chợ.","如果下雨，我就不去市场。"],
+["Nếu cửa hàng giảm giá thì tôi sẽ mua.","如果商店打折，我就会买。"],
+["Nếu có thời gian thì chúng ta đi siêu thị nhé.","如果有时间，我们就去超市吧。"]
+]},
+{
+title:"Giá (mà) A thì B",
+meaning:"要是……就好了",
+note:"表达愿望、遗憾或与现实不符的假设。",
+examples:[
+["Giá mà tôi có nhiều tiền thì tôi sẽ mua chiếc xe này.","要是我有很多钱，我就会买这辆车。"],
+["Giá mà cái áo này rẻ hơn.","要是这件衣服再便宜一点就好了。"],
+["Giá mà hôm nay tôi không phải đi làm.","要是今天不用上班就好了。"]
+]},
+{
+title:"và",
+meaning:"和、而且",
+note:"连接并列的单词、短语或句子。",
+examples:[
+["Tôi mua rau và thịt.","我买蔬菜和肉。"],
+["Cái áo này đẹp và rẻ.","这件衣服又漂亮又便宜。"],
+["Siêu thị này rộng và sạch.","这家超市宽敞又干净。"]
+]},
+{
+title:"nhưng / song",
+meaning:"但是、然而",
+note:"表示转折。song 较常用于书面表达。",
+examples:[
+["Cái áo này đẹp nhưng hơi đắt.","这件衣服漂亮，但是有点贵。"],
+["Tôi muốn mua nhưng không có đủ tiền.","我想买，但是钱不够。"],
+["Hàng hóa phong phú song giá khá cao.","商品丰富，然而价格相当高。"]
+]},
+{
+title:"còn",
+meaning:"而、至于",
+note:"用于对比或引出另一个话题。",
+examples:[
+["Tôi thích đi chợ, còn em tôi thích đi siêu thị.","我喜欢逛市场，而我的弟弟或妹妹喜欢逛超市。"],
+["Chị mua rau, còn em mua thịt.","姐姐买菜，而我买肉。"],
+["Cái này rẻ, còn cái kia đắt.","这个便宜，而那个贵。"]
+]},
+{
+title:"rất / lắm / quá",
+meaning:"很、非常、太",
+note:"rất 通常放在形容词前，lắm 通常放在后面，quá 可用于形容词前后。",
+examples:[
+["Cái túi này rất đẹp.","这个包很漂亮。"],
+["Hải sản ở đây tươi lắm.","这里的海鲜很新鲜。"],
+["Cái áo này đắt quá!","这件衣服太贵了！"]
+]},
+{
+title:"khá / tương đối",
+meaning:"相当、比较",
+note:"放在形容词前，表示一定程度。",
+examples:[
+["Siêu thị này khá lớn.","这家超市相当大。"],
+["Giá cả tương đối hợp lý.","价格比较合理。"],
+["Cửa hàng này khá đông.","这家商店的人相当多。"]
+]},
+{
+title:"hơi / không ... lắm",
+meaning:"有点、不太",
+note:"hơi 表示轻微程度；không ... lắm 表示委婉否定。",
+examples:[
+["Cái áo này hơi đắt.","这件衣服有点贵。"],
+["Cái túi này không đắt lắm.","这个包不太贵。"],
+["Hôm nay chợ hơi đông.","今天市场有点拥挤。"]
+]}
+];
+
+// ========================================
+// 原创情境对话
+// ========================================
+const dialogues = [
+{
+title:"在传统市场 · Ở chợ truyền thống",
+lines:[
+["顾客 · Khách hàng","Chị ơi, rau muống bao nhiêu tiền một bó ạ?","姐姐，空心菜多少钱一把？"],
+["卖家 · Người bán","Mười nghìn đồng một bó em nhé.","一万越南盾一把。"],
+["顾客 · Khách hàng","Cho em hai bó rau và một cân cà chua.","给我两把青菜和一公斤番茄。"],
+["卖家 · Người bán","Em có lấy thêm gì không?","你还要别的吗？"],
+["顾客 · Khách hàng","Không ạ. Tất cả bao nhiêu tiền hả chị?","不用了。一共多少钱呢？"],
+["卖家 · Người bán","Tất cả là năm mươi nghìn đồng.","一共五万越南盾。"],
+["顾客 · Khách hàng","Em chuyển khoản được không ạ?","我可以转账吗？"],
+["卖家 · Người bán","Được em nhé.","可以的。"]
+]},
+{
+title:"购买衣服 · Mua quần áo",
+lines:[
+["顾客","Cái áo này bao nhiêu tiền ạ?","这件衣服多少钱？"],
+["店员","Ba trăm nghìn đồng.","三十万越南盾。"],
+["顾客","Hơi đắt. Chị có thể bớt cho em một chút không?","有点贵。可以算我便宜一点吗？"],
+["店员","Hai trăm tám mươi nghìn nhé.","二十八万吧。"],
+["顾客","Vâng, em lấy cái này.","好的，我买这件。"],
+["店员","Em trả tiền mặt hay chuyển khoản?","你用现金还是转账付款？"],
+["顾客","Em chuyển khoản ạ.","我用转账付款。"]
+]}
+];
+
+// ========================================
+// 随堂测验
+// ========================================
+const quiz = [
+["购物推车怎么说？",
+["Giỏ đựng hàng","Xe đẩy","Quầy rau quả"],1,
+"Xe đẩy = 购物推车。"],
+
+["2 lạng thịt 是多少肉？",
+["200克","500克","2公斤"],0,
+"在北越市场，1 lạng = 100克。"],
+
+["讨价还价怎么说？",
+["Thanh toán","Xếp hàng","Mặc cả"],2,
+"Mặc cả = 讨价还价。"],
+
+["Nếu trời mưa ___ tôi sẽ không đi chợ.",
+["nhưng","thì","còn"],1,
+"Nếu A thì B = 如果A，那么B。"],
+
+["有点贵怎么说？",
+["Rất đắt","Đắt lắm","Hơi đắt"],2,
+"Hơi + 形容词 = 有点……。"],
+
+["两把青菜怎么说？",
+["Hai cân rau","Hai bó rau","Hai chục rau"],1,
+"Bó 是束、把。"],
+
+["银行卡怎么说？",
+["Thẻ ngân hàng","Tiền mặt","Thẻ khách hàng"],0,
+"Ngân hàng = 银行。"],
+
+["这件衣服漂亮，但是贵。",
+["Cái áo này đẹp và đắt.",
+"Cái áo này đẹp nhưng đắt.",
+"Cái áo này đẹp lắm."],1,
+"Nhưng 表示转折。"],
+
+["哪一个表示愿望或遗憾？",
+["Nếu","Còn","Giá mà"],2,
+"Giá mà = 要是……就好了。"],
+
+["Không đắt lắm 是什么意思？",
+["不太贵","非常贵","有点贵"],0,
+"Không ... lắm = 不太……。"],
+
+["20个鸡蛋怎么说？",
+["Hai quả trứng","Hai chục quả trứng","Hai lạng trứng"],1,
+"Chục = 十个。"],
+
+["结账柜台怎么说？",
+["Quầy thanh toán","Quầy rau quả","Xe đẩy"],0,
+"Thanh toán = 结账。"]
+];
+
+// ========================================
+// 网站运行程序
+// ========================================
+const KEY = "vietnamese_b1_lesson01_v1";
+const tabs = ["单字卡","文法","情境对话","购物文化","随堂测验"];
+let state = {known:[], sections:[], best:0};
+let tab = 0;
+let index = 0;
+let flipped = false;
+let answers = {};
+let submitted = false;
+
+try {
+  const data = JSON.parse(localStorage.getItem(KEY));
+  if(data && Array.isArray(data.known) &&
+     Array.isArray(data.sections)) {
+    state = data;
+  }
+} catch(e) {}
+
+function save(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch(e) {}
+  updateProgress();
+}
+
+function updateProgress(){
+  const p = Math.round(
+    state.known.length / words.length * 50 +
+    state.sections.length / 3 * 25 +
+    state.best / 100 * 25
+  );
+  document.getElementById("percent").textContent = p + "%";
+  document.getElementById("bar").style.width = p + "%";
+  document.getElementById("stats").textContent =
+    "已掌握单字 " + state.known.length + "/" + words.length +
+    " · 已完成模块 " + state.sections.length + "/3" +
+    " · 测验最高分 " + state.best;
+}
+
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    alert("当前浏览器不支持语音朗读。");
+    return;
+  }
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(v =>
+    v.lang.toLowerCase().startsWith("vi")
+  );
+  if(!voice){
+    alert("当前设备没有可用的越南语语音，请在系统语音设置中安装越南语。");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "vi-VN";
+  u.voice = voice;
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+function setTab(n){
+  tab = n;
+  render();
+}
+
+function complete(n){
+  if(!state.sections.includes(n)){
+    state.sections.push(n);
+  }
+  save();
+  render();
+}
+
+function move(n){
+  index = (index + n + words.length) % words.length;
+  flipped = false;
+  render();
+}
+
+function flip(){
+  flipped = !flipped;
+  render();
+}
+
+function markKnown(){
+  if(state.known.includes(index)){
+    state.known = state.known.filter(x => x !== index);
+  } else {
+    state.known.push(index);
+  }
+  save();
+  render();
+}
+
+function randomWord(){
+  if(words.length > 1){
+    index = (index + 1 +
+      Math.floor(Math.random()*(words.length-1))) % words.length;
+  }
+  flipped = false;
+  render();
+}
+
+function filterWords(){
+  const q = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".wordrow").forEach(row => {
+    row.style.display =
+      row.textContent.toLowerCase().includes(q) ? "flex" : "none";
+  });
+}
+
+function render(){
+  updateProgress();
+
+  document.getElementById("nav").innerHTML =
+    tabs.map((t,i) =>
+      `<button class="${tab===i?"active":""}"
+        onclick="setTab(${i})">${t}</button>`
+    ).join("");
+
+  const c = document.getElementById("content");
+
+  if(tab===0){
+    const w = words[index];
+    const known = state.known.includes(index);
+
+    c.innerHTML = `
+      <div class="card">
+        <div class="flex">
+          <strong>Từ vựng · 单字卡</strong>
+          <span class="muted">${index+1} / ${words.length}</span>
+        </div>
+
+        <button class="flashcard" onclick="flip()">
+          <h2>${flipped?w[1]:w[0]}</h2>
+          ${flipped?
+            `<p>${w[2]}</p>
+             <p><strong>${w[3]}</strong></p>
+             <p>${w[4]}</p>`:
+            `<p class="muted">点击卡片查看中文与例句</p>`
+          }
+        </button>
+
+        <div class="flex">
+          <button onclick="move(-1)">← 上一张</button>
+          <button onclick="speak(words[index][0])">🔊 发音</button>
+          <button onclick="move(1)">下一张 →</button>
+        </div>
+
+        <p>
+          <button class="full ${known?"correct":"primary"}"
+            onclick="markKnown()">
+            ${known?"✓ 已掌握（点击取消）":"标记为已掌握"}
+          </button>
+        </p>
+
+        <div class="flex">
+          <button onclick="randomWord()">🔀 随机单字</button>
+          <button onclick="speak(words[index][3])">🔊 例句朗读</button>
+        </div>
+
+        <p class="muted">发音需要设备支持越南语语音。</p>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách từ vựng · 全部单字</h3>
+        <input id="search" placeholder="搜索中文或越南语"
+          oninput="filterWords()">
+        ${words.map((w,i)=>`
+          <div class="wordrow">
+            <div>
+              <strong>${w[0]}</strong>
+              ${state.known.includes(i)?" ✓":""}
+              <div class="muted">${w[1]}</div>
+            </div>
+            <button onclick="speak(words[${i}][0])">🔊</button>
+          </div>
+        `).join("")}
+      </div>`;
+
+  } else if(tab===1){
+
+    c.innerHTML = `
+      <h2>Ngữ pháp · 文法</h2>
+      ${grammar.map((g,i)=>`
+        <div class="card">
+          <div class="muted">知识点 ${i+1}</div>
+          <div class="vn">${g.title}</div>
+          <strong>${g.meaning}</strong>
+          <p>${g.note}</p>
+          ${g.examples.map((e,j)=>`
+            <div class="example">
+              <strong>${e[0]}</strong>
+              <p>${e[1]}</p>
+              <button onclick="speak(grammar[${i}].examples[${j}][0])">
+                🔊 朗读
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+      <button class="primary full" onclick="complete(1)">
+        ${state.sections.includes(1)?"✓ 已完成文法复习":"完成文法复习"}
+      </button>`;
+
+  } else if(tab===2){
+
+    c.innerHTML = `
+      <h2>Hội thoại · 情境对话</h2>
+      ${dialogues.map((d,i)=>`
+        <h3>${d.title}</h3>
+        ${d.lines.map((l,j)=>`
+          <div class="card ${j%2?"dialogue-b":"dialogue-a"}">
+            <div class="muted">${l[0]}</div>
+            <strong>${l[1]}</strong>
+            <p>${l[2]}</p>
+            <button onclick="speak(dialogues[${i}].lines[${j}][1])">
+              🔊 朗读
+            </button>
+          </div>
+        `).join("")}
+      `).join("")}
+      <button class="primary full" onclick="complete(2)">
+        ${state.sections.includes(2)?"✓ 已完成对话复习":"完成对话复习"}
+      </button>`;
+
+  } else if(tab===3){
+
+    c.innerHTML = `
+      <h2>Văn hóa · 越南购物文化</h2>
+
+      <div class="card">
+        <h3>传统市场 · Chợ truyền thống</h3>
+        <p>Ở chợ truyền thống, người mua thường có thể mặc cả.</p>
+        <p>在传统市场，买家通常可以讨价还价。</p>
+      </div>
+
+      <div class="card">
+        <h3>超市 · Siêu thị</h3>
+        <p>Giá cả trong siêu thị thường được niêm yết.</p>
+        <p>超市商品通常明码标价。</p>
+      </div>
+
+      <div class="card">
+        <h3>付款方式 · Thanh toán</h3>
+        <p>Ở Việt Nam, nhiều cửa hàng chấp nhận thanh toán bằng mã QR.</p>
+        <p>在越南，许多商店接受二维码付款。</p>
+      </div>
+
+      <div class="card">
+        <h3>计量单位 · Đơn vị đo lường</h3>
+        <p>1 cân = 1公斤</p>
+        <p>1 lạng = 100克（北越市场）</p>
+        <p>1 chục = 10个</p>
+        <p>1 bó rau = 一把青菜</p>
+        <p>1 quả chanh = 一颗柠檬</p>
+      </div>
+
+      <div class="card">
+        <h3>实用购物口语</h3>
+        <div class="example">
+          <strong>Cái này bao nhiêu tiền ạ?</strong>
+          <p>这个多少钱？</p>
+          <button onclick="speak('Cái này bao nhiêu tiền ạ?')">🔊</button>
+        </div>
+        <div class="example">
+          <strong>Bớt cho em một chút được không?</strong>
+          <p>可以算我便宜一点吗？</p>
+          <button onclick="speak('Bớt cho em một chút được không?')">🔊</button>
+        </div>
+        <div class="example">
+          <strong>Em chuyển khoản được không ạ?</strong>
+          <p>我可以转账吗？</p>
+          <button onclick="speak('Em chuyển khoản được không ạ?')">🔊</button>
+        </div>
+      </div>
+
+      <button class="primary full" onclick="complete(3)">
+        ${state.sections.includes(3)?"✓ 已完成文化复习":"完成文化复习"}
+      </button>`;
+
+  } else if(tab===4){
+
+    const correct = quiz.filter((q,i)=>answers[i]===q[2]).length;
+    const score = Math.round(correct/quiz.length*100);
+
+    c.innerHTML = `
+      <div class="card" id="quizTop">
+        <h2>Bài kiểm tra · 随堂测验</h2>
+        <p>已作答 ${Object.keys(answers).length} / ${quiz.length} 题</p>
+        ${submitted?`
+          <div class="score">${score} 分</div>
+          <p>答对 ${correct} / ${quiz.length} 题</p>
+          <p>${score>=80?"很好！ Rất tốt!":"继续加油！ Cố lên!"}</p>
+        `:""}
+      </div>
+
+      ${quiz.map((q,i)=>`
+        <div class="card">
+          <strong>${i+1}. ${q[0]}</strong>
+          ${q[1].map((a,j)=>`
+            <button
+              class="choice ${
+                submitted?
+                  (j===q[2]?"correct":answers[i]===j?"wrong":""):
+                  (answers[i]===j?"active":"")
+              }"
+              onclick="choose(${i},${j})"
+              ${submitted?"disabled":""}>
+              ${String.fromCharCode(65+j)}. ${a}
+            </button>
+          `).join("")}
+          ${submitted?`
+            <p>${answers[i]===q[2]?"✓ 正确":"✗ 错误"} · ${q[3]}</p>
+          `:""}
+        </div>
+      `).join("")}
+
+      <button class="primary full" onclick="submitQuiz()">
+        ${submitted?"重新测验":"提交答案"}
+      </button>`;
+  }
+}
+
+function choose(i,j){
+  if(submitted) return;
+  answers[i]=j;
+  render();
+}
+
+function submitQuiz(){
+  if(submitted){
+    answers={};
+    submitted=false;
+  } else {
+    if(Object.keys(answers).length!==quiz.length){
+      alert("请先完成全部题目。");
+      return;
+    }
+    submitted=true;
+    const correct=quiz.filter((q,i)=>answers[i]===q[2]).length;
+    state.best=Math.max(
+      state.best,
+      Math.round(correct/quiz.length*100)
+    );
+    save();
+  }
+  render();
+  document.getElementById("quizTop").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function resetProgress(){
+  if(confirm("确定清除本机所有学习记录吗？")){
+    state={known:[],sections:[],best:0};
+    answers={};
+    submitted=false;
+    index=0;
+    flipped=false;
+    save();
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
