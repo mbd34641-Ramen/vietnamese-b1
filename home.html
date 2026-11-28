@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064c98">
+<title>BellWether 越南语 B1 学习中心</title>
+
+<style>
+:root {
+    --blue: #064c98;
+    --dark-blue: #07356b;
+    --light-blue: #eaf2fc;
+    --red: #ed2639;
+    --green: #16834b;
+    --bg: #f2f5fa;
+    --text: #24364b;
+    --muted: #718096;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Microsoft YaHei",
+        "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+header {
+    background: white;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e1e8f0;
+}
+
+.brand {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    width: 210px;
+    max-width: 60%;
+    height: auto;
+    object-fit: contain;
+}
+
+.brand-label {
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg, #07356b, #0864bc
+    );
+    color: white;
+    text-align: center;
+    padding: 55px 20px 65px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 0 0 8px;
+}
+
+.hero h2 {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: normal;
+    margin: 0 0 22px;
+    color: #dceaff;
+}
+
+.level {
+    display: inline-block;
+    background: white;
+    color: var(--blue);
+    border-radius: 30px;
+    padding: 8px 22px;
+    font-weight: bold;
+}
+
+.hero p {
+    color: #dceaff;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: -50px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: white;
+    padding: 20px 8px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 18px #1234560d;
+}
+
+.stat strong {
+    display: block;
+    color: var(--blue);
+    font-size: 30px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.section-title {
+    color: var(--blue);
+    margin-bottom: 0;
+    font-size: 25px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-top: 4px;
+    margin-bottom: 22px;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.course {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e1e8f0;
+    box-shadow: 0 4px 15px #12345608;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.course:not(.locked):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #12345618;
+}
+
+.course-banner {
+    padding: 25px;
+    background: linear-gradient(
+        135deg, #e6f0ff, #f7faff
+    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.course-icon {
+    font-size: 50px;
+}
+
+.course-number {
+    color: var(--blue);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.course-body {
+    padding: 24px;
+}
+
+.course-body h2 {
+    color: var(--blue);
+    font-size: 27px;
+    margin: 10px 0 0;
+}
+
+.course-body h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+}
+
+.version {
+    background: var(--light-blue);
+    color: var(--blue);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0;
+}
+
+.feature {
+    background: #f0f4f9;
+    color: #52657b;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 7px;
+}
+
+.start-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--blue);
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.start-button:hover {
+    background: var(--dark-blue);
+}
+
+.start-button:focus-visible {
+    outline: 3px solid #e82639;
+    outline-offset: 3px;
+}
+
+.locked {
+    background: #e9eef5;
+    box-shadow: none;
+}
+
+.locked .course-banner {
+    background: #e0e7f0;
+}
+
+.locked h2,
+.locked h3,
+.locked .course-number {
+    color: #64748b;
+}
+
+.locked .course-icon {
+    font-size: 35px;
+}
+
+.locked .course-body {
+    padding: 20px 24px;
+}
+
+.coming-soon {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.learning-note {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: white;
+    border-left: 4px solid var(--blue);
+}
+
+.learning-note h3 {
+    margin-top: 0;
+    color: var(--blue);
+}
+
+.learning-note p {
+    margin-bottom: 8px;
+}
+
+footer {
+    margin-top: 25px;
+    background: var(--dark-blue);
+    color: #dceaff;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+}
+
+footer strong {
+    color: white;
+    font-size: 17px;
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 14px 16px;
+    }
+
+    .logo {
+        width: 165px;
+    }
+
+    .brand-label {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 35px 15px 55px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stats {
+        gap: 8px;
+        margin-top: -40px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .stat span {
+        font-size: 11px;
+    }
+
+    .course-body {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .course {
+        transition: none;
+    }
+
+    .course:not(.locked):hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img
+            src="./logo.gif"
+            alt="BellWether"
+            class="logo"
+            onerror="this.onerror=null;this.src='./logo.gif.gif';"
+        >
+        <div class="brand-label">
+            VIETNAMESE<br>LEARNING CENTER
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>大家来学越南语</h1>
+    <h2>Cùng nhau học tiếng Việt</h2>
+
+    <div class="level">
+        TIẾNG VIỆT 123 · B1
+    </div>
+
+    <p>
+        每天进步一点点 · Mỗi ngày tiến bộ một chút
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="courseCount">02</strong>
+            <span>已上线课程</span>
+        </div>
+
+        <div class="stat">
+            <strong>B1</strong>
+            <span>学习等级</span>
+        </div>
+
+        <div class="stat">
+            <strong>MP3</strong>
+            <span>越南语发音</span>
+        </div>
+    </section>
+
+    <h2 class="section-title">
+        选择学习课程
+    </h2>
+
+    <p class="section-subtitle">
+        Chọn bài học
+    </p>
+
+    <section class="courses" id="courseList">
+    </section>
+
+    <section class="learning-note">
+        <h3>
+            学习建议 · Gợi ý học tập
+        </h3>
+
+        <p>
+            🎧 每天听越南语发音，练习跟读。
+        </p>
+
+        <p>
+            📚 利用翻卡功能复习单字及例句。
+        </p>
+
+        <p>
+            💬 将学习内容运用在工作及日常生活中。
+        </p>
+
+        <p>
+            📝 定期完成测验，加强错题复习。
+        </p>
+
+        <p>
+            Học mỗi ngày, tự tin giao tiếp!
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <strong>BellWether</strong>
+
+    <p>Vietnamese Learning Center</p>
+
+    <p>
+        大家来学越南语 · Cùng nhau học tiếng Việt
+    </p>
+
+    <p>Tiếng Việt 123 B1 · Learning Portal V1.0</p>
+</footer>
+
+<script>
+
+const courses = [
+    {
+        number: "01",
+        vietnamese: "Mua sắm",
+        chinese: "购物",
+        icon: "🛍️",
+        version: "V1.1",
+        url: "./index.html",
+        active: true,
+        features: [
+            "30个核心单字",
+            "翻卡学习",
+            "MP3 发音",
+            "文法练习",
+            "情境对话",
+            "学习测验"
+        ]
+    },
+    {
+        number: "02",
+        vietnamese: "Ẩm thực",
+        chinese: "饮食",
+        icon: "🍜",
+        version: "V1.2",
+        url: "./lesson02.html",
+        active: true,
+        features: [
+            "40个核心单字",
+            "三个双语例句",
+            "翻卡学习",
+            "北越男女声",
+            "文化说明",
+            "连续播放",
+            "听力训练",
+            "错题复习"
+        ]
+    },
+    {
+        number: "03",
+        chinese: "第三课",
+        active: false
+    },
+    {
+        number: "04",
+        chinese: "第四课",
+        active: false
+    },
+    {
+        number: "05",
+        chinese: "第五课",
+        active: false
+    },
+    {
+        number: "06",
+        chinese: "第六课",
+        active: false
+    }
+];
+
+function renderCourses() {
+
+    const container =
+        document.getElementById("courseList");
+
+    container.innerHTML = courses.map(course => {
+
+        if (!course.active) {
+
+            return `
+                <article class="course locked">
+
+                    <div class="course-banner">
+
+                        <span class="course-number">
+                            LESSON ${course.number}
+                        </span>
+
+                        <span class="course-icon">
+                            🔒
+                        </span>
+
+                    </div>
+
+                    <div class="course-body">
+
+                        <h2>${course.chinese}</h2>
+
+                        <p class="coming-soon">
+                            敬请期待 · Sắp ra mắt
+                        </p>
+
+                    </div>
+
+                </article>
+            `;
+        }
+
+        return `
+            <article class="course">
+
+                <div class="course-banner">
+
+                    <span class="course-number">
+                        LESSON ${course.number}
+                    </span>
+
+                    <span class="course-icon">
+                        ${course.icon}
+                    </span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="version">
+                        ${course.version}
+                    </span>
+
+                    <span class="status">
+                        ✓ 已上线
+                    </span>
+
+                    <h2>
+                        ${course.vietnamese}
+                    </h2>
+
+                    <h3>
+                        第${Number(course.number)}课：
+                        ${course.chinese}
+                    </h3>
+
+                    <div class="features">
+
+                        ${course.features.map(
+                            feature => `
+                                <span class="feature">
+                                    ${feature}
+                                </span>
+                            `
+                        ).join("")}
+
+                    </div>
+
+                    <a
+                        href="${course.url}"
+                        class="start-button"
+                    >
+                        开始学习 · Bắt đầu học →
+                    </a>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
+    document.getElementById(
+        "courseCount"
+    ).textContent = String(
+        courses.filter(course => course.active).length
+    ).padStart(2, "0");
+}
+
+renderCourses();
+
+</script>
+
+</body>
+</html>
