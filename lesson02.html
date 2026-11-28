@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellWether | Bài 02 - Ẩm thực Việt Nam</title>
+<link rel="icon" href="./logo.gif">
+<style>
+:root{
+ --blue:#174d96;
+ --red:#e52238;
+ --light:#eef4fc;
+ --border:#dce5f1;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f3f6fb;color:#203047;
+ font-family:Arial,"Microsoft YaHei",sans-serif;
+ line-height:1.65;
+}
+header{
+ background:white;padding:20px;
+ text-align:center;border-top:5px solid var(--blue);
+}
+header img{width:250px;max-width:85%;height:auto}
+h1,h2,h3{line-height:1.4}
+h1{font-size:26px;margin:10px 0}
+h2{color:var(--blue)}
+.banner{
+ background:linear-gradient(120deg,#123d79,#2265b5);
+ color:white;text-align:center;padding:24px 15px;
+}
+.banner h2{color:white;margin:0;font-size:27px}
+.version{
+ display:inline-block;background:#ffffff25;
+ border-radius:20px;padding:3px 12px;font-size:12px;
+}
+main{max-width:960px;margin:auto;padding:16px}
+.panel,.card{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:20px;margin-bottom:16px;
+ box-shadow:0 3px 12px #174d9609;
+}
+button,a.btn,select{
+ font:inherit;border:1px solid var(--border);
+ border-radius:9px;padding:9px 14px;
+ background:white;color:var(--blue);
+ cursor:pointer;text-decoration:none;
+}
+button:hover,a.btn:hover{background:var(--light)}
+button.active,.primary{
+ background:var(--blue)!important;color:white!important;
+}
+button.good{background:#e5f6eb;color:#18733b}
+button.bad{background:#fce9ed;color:#b52235}
+button:disabled{opacity:.45;cursor:default}
+nav,.controls{
+ display:flex;flex-wrap:wrap;gap:8px;
+ justify-content:center;align-items:center;
+}
+nav{margin:16px 0}
+.small{font-size:13px;color:#66768b}
+.center{text-align:center}
+.vn{font-size:19px;font-weight:bold;color:var(--blue)}
+.cn{color:#536378;margin-top:3px}
+.flashcard{
+ background:linear-gradient(135deg,#edf4ff,#fff);
+ border:2px solid #c5d7f0;border-radius:18px;
+ min-height:280px;padding:24px;cursor:pointer;
+}
+.word{
+ font-size:36px;font-weight:bold;color:var(--blue);
+ overflow-wrap:anywhere;
+}
+.front{
+ min-height:230px;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+}
+.example{
+ background:white;border-left:4px solid var(--blue);
+ padding:12px;margin:12px 0;border-radius:8px;
+}
+.culture{
+ background:#fff6e7;border-radius:10px;
+ padding:14px;margin:12px 0;
+}
+.progress{
+ height:10px;background:#e5eaf2;
+ border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress div{
+ height:100%;background:var(--blue);
+ transition:width .3s;
+}
+.audio-btn{
+ padding:4px 10px;font-size:14px;margin:5px;
+}
+.status{
+ background:#eef4fc;padding:9px;border-radius:8px;
+ font-size:13px;margin-top:10px;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:8px 0;padding:12px;
+}
+.line{
+ padding:12px 0;border-bottom:1px solid var(--border);
+}
+textarea{
+ width:100%;min-height:130px;padding:12px;
+ font:inherit;border:1px solid var(--border);
+ border-radius:10px;
+}
+footer{
+ background:white;text-align:center;
+ padding:24px;color:#66768b;font-size:13px;
+}
+footer img{width:150px;max-width:80%}
+@media(max-width:600px){
+ main{padding:10px}
+ .panel,.card{padding:14px}
+ .word{font-size:29px}
+ .flashcard{padding:16px}
+ button,a.btn,select{padding:8px 10px;font-size:14px}
+ .banner h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="./logo.gif" alt="BellWether"
+ onerror="this.style.display='none';document.getElementById('brand').hidden=false">
+<h1 id="brand" hidden>BellWether</h1>
+<h1>大家来学越南语</h1>
+<div>Cùng nhau học tiếng Việt</div>
+</header>
+
+<div class="banner">
+<span class="version">B1 · V1.2</span>
+<h2>Bài 02 · Ẩm thực Việt Nam</h2>
+<div>第二课 · 越南饮食文化</div>
+<div>教材第35–60页</div>
+</div>
+
+<main>
+
+<div class="controls">
+<a class="btn" href="./index.html">← 第一课 Mua sắm</a>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<div class="controls">
+<strong>🎧 语音设置</strong>
+<select id="voice" onchange="stopAudio()">
+<option value="female">女声</option>
+<option value="male">男声</option>
+</select>
+<button data-speed="0.75" onclick="setSpeed(.75)">0.75x</button>
+<button data-speed="1" class="active" onclick="setSpeed(1)">1x</button>
+<button data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button>
+<button onclick="stopAudio()">■ 停止</button>
+</div>
+<div id="audioStatus" class="status">
+音频资料库等待部署
+</div>
+</div>
+
+<nav id="nav"></nav>
+<div id="content"></div>
+
+</main>
+
+<footer>
+<img src="./logo.gif" alt="BellWether"
+ onerror="this.style.display='none'">
+<div>BellWether · Vietnamese Learning Platform</div>
+<div>大家来学越南语 · B1 V1.2</div>
+<div>教材主题复习与原创补充练习</div>
+</footer>
+
+<script>
+const words = [
+["ẩm thực","饮食、美食","ẩm（饮）＋ thực（食）",[
+["Tôi rất thích ẩm thực Việt Nam.","我非常喜欢越南美食。"],
+["Ẩm thực miền Bắc rất phong phú.","北越饮食文化非常丰富。"],
+["Mỗi vùng miền có văn hóa ẩm thực riêng.","每个地区都有自己的饮食文化。"]
+]],
+["đặc sản","特产、特色美食","đặc（特）＋ sản（产）",[
+["Bún chả là đặc sản của Hà Nội.","烤肉米粉是河内的特色美食。"],
+["Bạn đã thử đặc sản ở đây chưa?","你品尝过这里的特产了吗？"],
+["Tôi mua đặc sản về làm quà.","我买特产回去当礼物。"]
+]],
+["thưởng thức","品尝、享用","整体词义：欣赏、享受",[
+["Tôi muốn thưởng thức món ăn này.","我想品尝这道菜。"],
+["Chúng tôi sẽ thưởng thức phở bò.","我们将品尝牛肉河粉。"],
+["Hãy thưởng thức món ăn khi còn nóng.","请趁热享用这道菜。"]
+]],
+["ấn tượng","印象","ấn（印）＋ tượng（象）",[
+["Tôi rất ấn tượng với món này.","这道菜让我印象深刻。"],
+["Ẩm thực Hà Nội để lại ấn tượng tốt.","河内美食留下了好印象。"],
+["Bạn ấn tượng nhất với món nào?","哪道菜让你印象最深？"]
+]],
+["vùng miền","地区","vùng（区域）＋ miền（地区）",[
+["Mỗi vùng miền có đặc sản riêng.","每个地区都有自己的特产。"],
+["Ẩm thực khác nhau theo vùng miền.","饮食因地区而异。"],
+["Tôi thích tìm hiểu văn hóa các vùng miền.","我喜欢了解各地区的文化。"]
+]],
+["thắng cố","越北山区传统炖肉料理","传统菜名，整体记忆",[
+["Tôi muốn thử thắng cố ở Sa Pa.","我想在沙坝尝尝胜固。"],
+["Thắng cố là món ăn truyền thống.","胜固是一道传统菜肴。"],
+["Bạn đã ăn thắng cố bao giờ chưa?","你以前吃过胜固吗？"]
+]],
+["thịt trâu gác bếp","烟熏水牛肉","thịt（肉）＋ trâu（水牛）＋ gác bếp（挂在灶上）",[
+["Tôi mua thịt trâu gác bếp.","我买了烟熏水牛肉。"],
+["Thịt trâu gác bếp có mùi khói.","烟熏水牛肉有烟熏香味。"],
+["Đây là đặc sản của vùng Tây Bắc.","这是西北地区的特产。"]
+]],
+["bún bò Huế","顺化牛肉粉","bún（米粉）＋ bò（牛）＋ Huế（顺化）",[
+["Tôi gọi một bát bún bò Huế.","我点一碗顺化牛肉粉。"],
+["Bún bò Huế có vị đậm đà.","顺化牛肉粉味道浓郁。"],
+["Hôm nay chúng ta ăn bún bò Huế nhé.","今天我们吃顺化牛肉粉吧。"]
+]],
+["bánh bột lọc","木薯粉虾肉饺","bánh（糕饼）＋ bột lọc（精制淀粉）",[
+["Tôi rất thích bánh bột lọc.","我很喜欢木薯粉虾肉饺。"],
+["Bánh bột lọc thường có nhân tôm.","木薯粉饺通常有虾馅。"],
+["Bạn hãy thử bánh bột lọc nhé.","你尝尝木薯粉饺吧。"]
+]],
+["cao lầu","会安高楼面","会安传统菜名",[
+["Cao lầu là đặc sản Hội An.","高楼面是会安特产。"],
+["Tôi vừa mới ăn cao lầu.","我刚吃了高楼面。"],
+["Khi đến Hội An, hãy thử cao lầu.","到会安时，请尝尝高楼面。"]
+]],
+["mì Quảng","广南面","mì（面）＋ Quảng（广南）",[
+["Tôi muốn ăn mì Quảng.","我想吃广南面。"],
+["Mì Quảng thường được ăn với rau sống.","广南面通常搭配生蔬菜。"],
+["Quán này có bán mì Quảng.","这家店有卖广南面。"]
+]],
+["cơm tấm sườn bì","排骨猪皮碎米饭","cơm tấm（碎米饭）＋ sườn（排骨）＋ bì（猪皮）",[
+["Tôi gọi cơm tấm sườn bì.","我点排骨猪皮碎米饭。"],
+["Cơm tấm sườn bì rất phổ biến ở Sài Gòn.","排骨猪皮碎米饭在西贡很常见。"],
+["Trưa nay tôi sẽ ăn cơm tấm sườn bì.","今天中午我将吃排骨猪皮碎米饭。"]
+]],
+["hủ tiếu Nam Vang","金边粿条","hủ tiếu（粿条）＋ Nam Vang（金边）",[
+["Tôi muốn thử hủ tiếu Nam Vang.","我想尝尝金边粿条。"],
+["Hủ tiếu Nam Vang có nhiều nguyên liệu.","金边粿条有多种食材。"],
+["Chúng tôi ăn hủ tiếu Nam Vang vào buổi sáng.","我们早上吃金边粿条。"]
+]],
+["phở bò","牛肉河粉","phở（河粉）＋ bò（牛）",[
+["Cho tôi một bát phở bò.","请给我一碗牛肉河粉。"],
+["Tôi thường ăn phở bò vào buổi sáng.","我经常早上吃牛肉河粉。"],
+["Phở bò ở quán này rất ngon.","这家店的牛肉河粉很好吃。"]
+]],
+["phở gà","鸡肉河粉","phở（河粉）＋ gà（鸡）",[
+["Mẹ tôi thích ăn phở gà.","我妈妈喜欢吃鸡肉河粉。"],
+["Tôi vừa gọi một bát phở gà.","我刚点了一碗鸡肉河粉。"],
+["Bạn thích phở gà hay phở bò?","你喜欢鸡肉河粉还是牛肉河粉？"]
+]],
+["bún chả","烤肉米粉","bún（米粉）＋ chả（肉饼等肉制品）",[
+["Bún chả rất nổi tiếng ở Hà Nội.","烤肉米粉在河内很有名。"],
+["Trưa nay chúng ta đi ăn bún chả nhé.","今天中午我们去吃烤肉米粉吧。"],
+["Tôi thích nước chấm của món bún chả.","我喜欢烤肉米粉的蘸汁。"]
+]],
+["nem rán","炸春卷","nem（春卷等）＋ rán（煎炸）",[
+["Mẹ đang làm nem rán.","妈妈正在做炸春卷。"],
+["Nem rán ăn nóng rất ngon.","炸春卷趁热吃很好吃。"],
+["Đừng rán nem quá lâu.","不要把春卷炸太久。"]
+]],
+["chả cá Lã Vọng","吕望烤鱼","chả cá（鱼肉料理）＋ Lã Vọng（吕望）",[
+["Tôi muốn thử chả cá Lã Vọng.","我想尝尝吕望烤鱼。"],
+["Chả cá Lã Vọng là món ăn nổi tiếng ở Hà Nội.","吕望烤鱼是河内名菜。"],
+["Món chả cá thường được ăn với bún.","这类鱼肉料理通常搭配米粉。"]
+]],
+["nguyên liệu","原材料、食材","nguyên（原）＋ liệu（料）",[
+["Tôi đi chợ mua nguyên liệu.","我去市场买食材。"],
+["Món này cần những nguyên liệu gì?","这道菜需要什么食材？"],
+["Hãy chọn nguyên liệu tươi.","请选择新鲜食材。"]
+]],
+["chế biến","加工、烹制","chế（制）＋ biến（变）",[
+["Cá có thể được chế biến theo nhiều cách.","鱼可以用多种方式烹制。"],
+["Đầu bếp đang chế biến món ăn.","厨师正在烹制菜肴。"],
+["Bạn biết cách chế biến món này không?","你知道这道菜的做法吗？"]
+]],
+["thực phẩm","食品","thực（食）＋ phẩm（品）",[
+["Tôi thường mua thực phẩm tươi.","我经常购买新鲜食品。"],
+["Hãy bảo quản thực phẩm đúng cách.","请正确保存食品。"],
+["Siêu thị có nhiều loại thực phẩm.","超市有许多种食品。"]
+]],
+["khẩu vị","口味","khẩu（口）＋ vị（味）",[
+["Món này hợp khẩu vị của tôi.","这道菜符合我的口味。"],
+["Khẩu vị của mỗi người khác nhau.","每个人的口味不同。"],
+["Bạn có quen với khẩu vị ở đây chưa?","你习惯这里的口味了吗？"]
+]],
+["dinh dưỡng","营养","dinh（营）＋ dưỡng（养）",[
+["Rau xanh có nhiều chất dinh dưỡng.","绿色蔬菜含有多种营养成分。"],
+["Bữa ăn cần đủ dinh dưỡng.","一餐需要有足够的营养。"],
+["Tôi quan tâm đến dinh dưỡng.","我关注营养。"]
+]],
+["món ăn","菜肴","món（道、项）＋ ăn（吃）",[
+["Món ăn này rất ngon.","这道菜很好吃。"],
+["Bạn thích món ăn nào nhất?","你最喜欢哪道菜？"],
+["Tôi sẽ học nấu món ăn Việt Nam.","我将学习烹制越南菜。"]
+]],
+["đồ uống","饮料","đồ（东西）＋ uống（喝）",[
+["Bạn muốn gọi đồ uống gì?","你想点什么饮料？"],
+["Ở đây có nhiều loại đồ uống.","这里有很多种饮料。"],
+["Tôi chưa gọi đồ uống.","我还没有点饮料。"]
+]],
+["thực đơn","菜单","thực（食）＋ đơn（单）",[
+["Cho tôi xem thực đơn với ạ.","请给我看一下菜单。"],
+["Món này có trong thực đơn không?","菜单上有这道菜吗？"],
+["Nhà hàng vừa đổi thực đơn.","餐厅刚更换了菜单。"]
+]],
+["món khai vị","开胃菜","món（菜）＋ khai vị（开胃）",[
+["Chúng tôi gọi một món khai vị.","我们点了一道开胃菜。"],
+["Súp là món khai vị hôm nay.","汤是今天的开胃菜。"],
+["Bạn muốn dùng món khai vị gì?","你想吃什么开胃菜？"]
+]],
+["món chính","主菜","món（菜）＋ chính（主要）",[
+["Cá nướng là món chính.","烤鱼是主菜。"],
+["Chúng tôi gọi hai món chính.","我们点了两道主菜。"],
+["Món chính sắp được mang ra.","主菜快要端上来了。"]
+]],
+["món tráng miệng","甜点、餐后食品","món（菜）＋ tráng miệng（餐后享用）",[
+["Tôi chọn hoa quả làm món tráng miệng.","我选择水果作为餐后食品。"],
+["Bạn muốn ăn món tráng miệng không?","你想吃餐后甜点吗？"],
+["Kem là món tráng miệng tôi thích.","冰淇淋是我喜欢的甜点。"]
+]],
+["rán","煎、炸","北越常用烹饪动词，南越常用 chiên",[
+["Mẹ đang rán cá.","妈妈正在煎鱼。"],
+["Tôi thích ăn trứng rán.","我喜欢吃煎蛋。"],
+["Đừng rán cá quá lâu.","不要把鱼煎太久。"]
+]],
+["nướng","烤","烹饪动词",[
+["Bố đang nướng thịt.","爸爸正在烤肉。"],
+["Tôi thích gà nướng.","我喜欢烤鸡。"],
+["Chúng tôi sẽ nướng cá tối nay.","我们今晚将烤鱼。"]
+]],
+["luộc","水煮","烹饪动词",[
+["Tôi vừa luộc trứng.","我刚煮了鸡蛋。"],
+["Mẹ đang luộc rau.","妈妈正在煮蔬菜。"],
+["Hãy luộc gà trước đi.","请先把鸡煮好。"]
+]],
+["xào","炒","烹饪动词",[
+["Tôi muốn ăn rau muống xào.","我想吃炒空心菜。"],
+["Mẹ đang xào thịt bò.","妈妈正在炒牛肉。"],
+["Đừng xào rau quá lâu.","不要把蔬菜炒太久。"]
+]],
+["quay","旋转烤制","烹饪动词",[
+["Tôi thích ăn vịt quay.","我喜欢吃烤鸭。"],
+["Nhà hàng này có lợn quay.","这家餐厅有烤猪。"],
+["Đầu bếp đang quay gà.","厨师正在烤鸡。"]
+]],
+["hấp","蒸","烹饪动词",[
+["Tôi muốn ăn tôm hấp.","我想吃蒸虾。"],
+["Mẹ đang hấp cá.","妈妈正在蒸鱼。"],
+["Chúng ta sẽ hấp bánh.","我们将蒸糕点。"]
+]],
+["kho","焖煮、炖卤","烹饪动词",[
+["Tôi thích cá kho.","我喜欢吃炖鱼。"],
+["Mẹ vừa kho thịt.","妈妈刚炖了肉。"],
+["Cá kho ăn với cơm rất ngon.","炖鱼配米饭很好吃。"]
+]],
+["pha chế","调制","pha（混合、冲调）＋ chế（制作）",[
+["Tôi muốn học pha chế đồ uống.","我想学习调制饮料。"],
+["Cô ấy đang pha chế cà phê.","她正在调制咖啡。"],
+["Anh ấy biết pha chế nhiều loại đồ uống.","他会调制多种饮料。"]
+]],
+["đũa","筷子","量词搭配：đôi đũa（一双筷子）",[
+["Cho tôi một đôi đũa.","请给我一双筷子。"],
+["Người Việt thường ăn cơm bằng đũa.","越南人通常用筷子吃饭。"],
+["Tôi biết dùng đũa.","我会使用筷子。"]
+]],
+["gắp","夹取","常搭配 thức ăn（食物）",[
+["Tôi dùng đũa để gắp thức ăn.","我用筷子夹食物。"],
+["Mẹ gắp thức ăn cho con.","妈妈给孩子夹菜。"],
+["Bạn hãy gắp một miếng thịt.","请夹一块肉。"]
+]],
+["chấm","蘸","常搭配 nước mắm（鱼露）",[
+["Tôi thích chấm rau với nước mắm.","我喜欢用蔬菜蘸鱼露。"],
+["Nem rán thường ăn với nước chấm.","炸春卷通常搭配蘸汁。"],
+["Bạn muốn chấm với nước tương không?","你想蘸酱油吗？"]
+]]
+];
+
+const wordCulture = [
+["Ẩm thực miền Bắc thường có vị thanh.","北越饮食通常讲究清鲜口味。"],
+["Người Việt thường mua đặc sản làm quà.","越南人常购买地方特产作为礼物。"],
+["Thưởng thức là cách nói trang trọng hơn ăn.","在部分场合，thưởng thức 比 ăn 更文雅。"],
+["Món ăn địa phương thường để lại nhiều ấn tượng.","地方美食常给游客留下深刻印象。"],
+["Việt Nam có ba miền Bắc, Trung và Nam.","越南通常分为北、中、南三个地区。"],
+["Thắng cố gắn với văn hóa vùng núi phía Bắc.","胜固与越北山区文化有关。"],
+["Thịt trâu gác bếp là đặc sản vùng Tây Bắc.","烟熏水牛肉是越南西北地区特产。"],
+["Bún bò Huế là món ăn nổi tiếng của miền Trung.","顺化牛肉粉是中越名菜。"],
+["Bánh bột lọc thường được ăn với nước mắm.","木薯粉饺通常搭配鱼露。"],
+["Cao lầu gắn liền với Hội An.","高楼面与会安饮食文化密切相关。"],
+["Mì Quảng là đặc sản của vùng Quảng Nam.","广南面是广南地区特色美食。"],
+["Cơm tấm rất phổ biến ở miền Nam.","碎米饭在南越很常见。"],
+["Hủ tiếu Nam Vang phổ biến ở miền Nam.","金边粿条在南越很常见。"],
+["Phở bò là món ăn quen thuộc ở Hà Nội.","牛肉河粉是河内常见美食。"],
+["Ở miền Bắc, người ta thường gọi một bát phở.","北越通常说一碗河粉：một bát phở。"],
+["Bún chả là món ăn quen thuộc của Hà Nội.","烤肉米粉是河内常见美食。"],
+["Miền Bắc thường gọi nem rán, miền Nam thường gọi chả giò.","北越常说 nem rán，南越常说 chả giò。"],
+["Chả cá Hà Nội thường ăn với thì là và bún.","河内鱼肉料理常搭配莳萝和米粉。"],
+["Nhiều gia đình thích mua nguyên liệu tươi ở chợ.","许多家庭喜欢在市场购买新鲜食材。"],
+["Cách chế biến món ăn thay đổi theo vùng miền.","烹饪方式因地区而异。"],
+["Chợ truyền thống thường bán thực phẩm tươi.","传统市场通常销售新鲜食品。"],
+["Khẩu vị có thể khác nhau giữa các gia đình.","不同家庭的口味可能不同。"],
+["Bữa cơm gia đình thường có rau và các món khác.","家庭餐桌通常有蔬菜和其他菜肴。"],
+["Trong bữa cơm gia đình, mọi người thường ăn chung các món.","家庭用餐时，人们经常共享菜肴。"],
+["Trà và cà phê là những đồ uống quen thuộc.","茶和咖啡是常见饮料。"],
+["Quán ăn có thể dùng thực đơn giấy hoặc điện tử.","餐厅可能使用纸质或电子菜单。"],
+["Món khai vị thường gặp trong các bữa tiệc.","开胃菜常见于宴席。"],
+["Bữa cơm Việt có thể có nhiều món chính.","越南的一餐可以有多道主菜。"],
+["Hoa quả thường được dùng sau bữa ăn.","水果常在餐后食用。"],
+["Người miền Bắc thường dùng từ rán.","北越人通常使用 rán 表示煎炸。"],
+["Các món nướng thường được ăn với nước chấm.","烤制菜肴通常搭配蘸汁。"],
+["Rau luộc là món ăn quen thuộc trong gia đình.","水煮蔬菜是常见家常菜。"],
+["Rau muống xào tỏi là món ăn phổ biến.","蒜炒空心菜是常见菜肴。"],
+["Vịt quay thường được bán ở các quán ăn.","烤鸭常见于餐饮店。"],
+["Hấp là một cách chế biến hải sản phổ biến.","蒸是常见的海鲜烹饪方式。"],
+["Cá kho thường được ăn với cơm trắng.","炖鱼通常搭配白米饭。"],
+["Cà phê phin là một nét văn hóa đồ uống Việt Nam.","滴漏咖啡是越南饮品文化特色之一。"],
+["Đũa tre là loại đũa truyền thống quen thuộc.","竹筷是常见的传统筷子。"],
+["Khi gắp thức ăn cho người khác, nên dùng đũa sạch.","给别人夹菜时，宜使用干净的筷子。"],
+["Nước chấm là một phần quan trọng của nhiều món Việt.","蘸汁是许多越南菜的重要组成部分。"]
+];
+
+const grammar = [
+["mới","刚刚","表示不久前发生的动作。",[
+["Tôi mới ăn sáng.","我刚吃过早餐。"],
+["Anh ấy mới đến nhà hàng.","他刚到餐厅。"]
+]],
+["vừa / vừa mới","刚刚","强调动作刚发生或刚完成。",[
+["Mẹ vừa mới nấu cơm.","妈妈刚煮好饭。"],
+["Tôi vừa gọi món.","我刚点完菜。"]
+]],
+["sắp","快要、即将","表示即将发生的动作。",[
+["Nhà hàng sắp đóng cửa.","餐厅快关门了。"],
+["Bố sắp về nhà.","爸爸快回家了。"]
+]],
+["sẽ","将、将会","表示未来发生的动作或状态。",[
+["Ngày mai tôi sẽ nấu ăn.","明天我将做饭。"],
+["Chúng tôi sẽ đi ăn phở.","我们将去吃河粉。"]
+]],
+["hãy","请、应该","用于请求、建议或鼓励。",[
+["Hãy thử món này.","请尝尝这道菜。"],
+["Hãy ăn nhiều rau hơn.","请多吃一些蔬菜。"]
+]],
+["đừng","不要","表示劝阻或否定祈使。",[
+["Đừng ăn quá nhanh.","不要吃太快。"],
+["Đừng cho nhiều muối.","不要放太多盐。"]
+]],
+["chớ","切勿","与 đừng 类似，常有较强的提醒意味。",[
+["Chớ ăn thức ăn đã hỏng.","切勿吃变质的食物。"],
+["Chớ để cá cháy.","别让鱼烧焦。"]
+]],
+["Khi A thì B","当A时，B","表示时间、条件或两个动作之间的关系。",[
+["Khi đói thì tôi ăn cơm.","饿的时候我就吃饭。"],
+["Khi tôi đang ăn thì anh ấy gọi điện.","我正在吃饭时，他打电话来了。"],
+["Khi đến Hà Nội, hãy thử bún chả.","到河内时，请尝尝烤肉米粉。"]
+]],
+["Trong khi A thì B","当……时；而……","可表示同时发生或两种情况的对比。",[
+["Trong khi mẹ nấu cơm thì bố rửa bát.","妈妈做饭时，爸爸洗碗。"],
+["Trong khi tôi thích phở bò thì em tôi thích phở gà.","我喜欢牛肉河粉，而我弟弟喜欢鸡肉河粉。"]
+]],
+["tuy nhiên","然而","连接意思相反或有转折的句子。",[
+["Món này ngon. Tuy nhiên, giá hơi cao.","这道菜很好吃，但是价格有点高。"],
+["Tôi thích ăn cay. Tuy nhiên, mẹ tôi không thích.","我喜欢吃辣，但妈妈不喜欢。"]
+]],
+["bởi vậy / do đó","因此、所以","前句表示原因，后句表示结果。",[
+["Trời nóng. Bởi vậy, tôi muốn uống nước mát.","天气热，因此我想喝凉水。"],
+["Quán rất đông. Do đó, chúng tôi phải đợi.","餐厅人很多，所以我们必须等待。"]
+]],
+["đồng thời","同时、并且","表示同时发生或补充信息。",[
+["Món này ngon, đồng thời dễ chế biến.","这道菜好吃，同时容易烹制。"],
+["Tôi học nấu ăn, đồng thời học pha chế đồ uống.","我学习做饭，同时学习调制饮料。"]
+]]
+];
+
+const dialogues = [
+["在河内餐厅 · Tại nhà hàng",[
+["顾客","Cho tôi xem thực đơn với ạ.","请给我看一下菜单。"],
+["服务员","Vâng ạ. Anh muốn dùng món gì?","好的，您想吃什么？"],
+["顾客","Cho tôi một bát phở bò và một đĩa nem rán.","请给我一碗牛肉河粉和一盘炸春卷。"],
+["服务员","Anh có muốn gọi đồ uống không ạ?","您想点饮料吗？"],
+["顾客","Cho tôi một cốc trà đá.","请给我一杯冰茶。"],
+["服务员","Vâng, món ăn sẽ được mang ra ngay.","好的，菜马上端上来。"]
+]],
+["准备晚餐 · Chuẩn bị bữa tối",[
+["妈妈","Mẹ vừa mới cắm cơm.","妈妈刚把米饭煮上。"],
+["孩子","Tối nay nhà mình ăn gì ạ?","今晚我们家吃什么？"],
+["妈妈","Con hãy luộc rau và rán cá nhé.","你煮蔬菜和煎鱼吧。"],
+["孩子","Con có cần xào thịt bò không ạ?","我需要炒牛肉吗？"],
+["妈妈","Có, nhưng đừng xào quá lâu.","需要，但是不要炒太久。"],
+["孩子","Vâng ạ. Con sẽ chuẩn bị ngay.","好的，我马上准备。"]
+]],
+["介绍越南美食 · Giới thiệu ẩm thực",[
+["A","Bạn ấn tượng nhất với món ăn nào ở Việt Nam?","越南哪道菜让你印象最深？"],
+["B","Tôi rất thích bún chả ở Hà Nội.","我很喜欢河内烤肉米粉。"],
+["A","Bạn đã thử bún bò Huế chưa?","你尝过顺化牛肉粉了吗？"],
+["B","Chưa. Tôi sẽ thử vào lần sau.","还没有，下次我会尝试。"],
+["A","Mỗi vùng miền có đặc sản riêng.","每个地区都有自己的特产。"],
+["B","Ẩm thực Việt Nam thật phong phú!","越南饮食真丰富！"]
+]]
+];
+
+const culture = [
+["北越饮食","Ẩm thực miền Bắc",[
+["Người miền Bắc thường thích các món có vị thanh.","北越饮食通常偏向清鲜口味。"],
+["Phở và bún chả là những món ăn quen thuộc ở Hà Nội.","河粉和烤肉米粉是河内常见美食。"]
+]],
+["中越饮食","Ẩm thực miền Trung",[
+["Miền Trung có nhiều món ăn đậm đà.","中越有许多味道浓郁的菜肴。"],
+["Bún bò Huế và cao lầu là những đặc sản nổi tiếng.","顺化牛肉粉和高楼面是著名特产。"]
+]],
+["南越饮食","Ẩm thực miền Nam",[
+["Nhiều món ăn miền Nam có vị ngọt rõ hơn.","许多南越菜肴甜味较明显。"],
+["Cơm tấm và hủ tiếu rất phổ biến ở miền Nam.","碎米饭和粿条在南越很常见。"]
+]],
+["筷子文化","Văn hóa dùng đũa",[
+["Người Việt thường dùng đũa để ăn cơm và gắp thức ăn.","越南人通常使用筷子吃饭和夹菜。"],
+["Khi gắp thức ăn cho người khác, nên dùng đũa sạch.","给别人夹菜时，宜使用干净的筷子。"]
+]],
+["北越用词","Từ ngữ miền Bắc",[
+["Người miền Bắc thường nói rán, bát và nem rán.","北越人常说 rán、bát 和 nem rán。"],
+["Người miền Nam thường nói chiên, tô và chả giò.","南越人常说 chiên、tô 和 chả giò。"]
+]]
+];
+
+const quiz = [
+["ẩm thực 的意思是什么？",["购物","饮食","娱乐"],1,"ẩm thực 表示饮食、美食。"],
+["河内的特色美食是哪一道？",["Bún chả","Cao lầu","Mì Quảng"],0,"Bún chả 是河内代表性美食。"],
+["Bún bò Huế 属于哪个地区？",["Miền Nam","Miền Bắc","Miền Trung"],2,"顺化位于越南中部。"],
+["nguyên liệu 是什么意思？",["菜单","食材","饮料"],1,"nguyên liệu 表示原材料、食材。"],
+["thực đơn 是什么意思？",["菜单","食品","主菜"],0,"thực đơn 表示菜单。"],
+["哪个词表示蒸？",["kho","rán","hấp"],2,"hấp 表示蒸。"],
+["哪个词表示水煮？",["luộc","nướng","xào"],0,"luộc 表示水煮。"],
+["北越常用哪个词表示煎炸？",["hấp","rán","kho"],1,"北越常用 rán，南越常用 chiên。"],
+["Tôi ___ mới ăn sáng.",["sẽ","sắp","vừa"],2,"vừa mới 表示刚刚。"],
+["Nhà hàng ___ đóng cửa.",["sắp","hãy","đừng"],0,"sắp 表示快要。"],
+["Ngày mai tôi ___ đi ăn phở.",["vừa","sẽ","mới"],1,"sẽ 表示将来。"],
+["___ ăn quá nhiều muối.",["Sắp","Vừa","Đừng"],2,"đừng 表示不要。"],
+["___ thử món này nhé!",["Hãy","Mới","Sắp"],0,"hãy 用于建议或请求。"],
+["Món này ngon. ___, giá hơi cao.",["Do đó","Tuy nhiên","Bởi vậy"],1,"tuy nhiên 表示转折。"],
+["Trời nóng. ___, tôi muốn uống nước mát.",["Tuy nhiên","Trong khi","Do đó"],2,"do đó 表示因果关系。"],
+["___ mẹ nấu cơm thì bố rửa bát.",["Trong khi","Vừa mới","Tuy nhiên"],0,"Trong khi 表示同时或对比。"],
+["món tráng miệng 是什么？",["主菜","餐后甜点","开胃菜"],1,"món tráng miệng 表示餐后食品。"],
+["一双筷子怎么说？",["một bát đũa","một cốc đũa","một đôi đũa"],2,"筷子的常用量词是 đôi。"],
+["khẩu vị 的意思是什么？",["口味","营养","食材"],0,"khẩu vị 表示口味。"],
+["chấm 是什么意思？",["炒","蘸","蒸"],1,"chấm 表示蘸取调味汁。"]
+];
+
+const listening = [
+["Tôi muốn ăn một bát phở bò.","说话者想吃什么？",["鸡肉河粉","牛肉河粉","烤肉米粉"],1],
+["Mẹ vừa mới nấu cơm.","妈妈刚做了什么？",["煮饭","洗碗","买菜"],0],
+["Nhà hàng sắp đóng cửa.","餐厅即将怎样？",["开门","换菜单","关门"],2],
+["Cho tôi một cốc trà đá.","说话者点了什么？",["热咖啡","冰茶","果汁"],1],
+["Đừng rán cá quá lâu.","说话者提醒什么？",["不要煎鱼太久","不要蒸鱼","不要买鱼"],0],
+["Tối nay chúng tôi sẽ ăn bún chả.","他们今晚吃什么？",["春卷","牛肉粉","烤肉米粉"],2],
+["Tôi đi chợ mua nguyên liệu.","说话者去市场做什么？",["买食材","吃早餐","买筷子"],0],
+["Mẹ đang xào rau muống.","妈妈正在做什么？",["蒸鱼","炒空心菜","煮鸡蛋"],1],
+["Món này rất ngon. Tuy nhiên, giá hơi cao.","这道菜有什么缺点？",["太辣","太咸","价格有点高"],2],
+["Tôi chọn hoa quả làm món tráng miệng.","说话者选择什么作为餐后食品？",["水果","冰茶","春卷"],0]
+];
+
+const reading = [
+["Việt Nam có ba miền Bắc, Trung và Nam. Mỗi miền có những món ăn đặc trưng.","越南分为北、中、南三个地区。每个地区都有特色菜肴。"],
+["Ở Hà Nội, phở và bún chả là những món ăn quen thuộc.","在河内，河粉和烤肉米粉是常见美食。"],
+["Miền Trung nổi tiếng với bún bò Huế, cao lầu và mì Quảng.","中越以顺化牛肉粉、高楼面和广南面闻名。"],
+["Ở miền Nam, nhiều người thích cơm tấm và hủ tiếu.","在南越，许多人喜欢碎米饭和粿条。"],
+["Người Việt thường dùng đũa trong bữa cơm gia đình.","越南人通常在家庭用餐时使用筷子。"]
+];
+
+const KEY="bellwether_lesson02_v12";
+let saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+try{
+ saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||"{}"));
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+}
+
+let tab="words",index=0,flipped=false;
+let speed=1,currentAudio=null,playToken=0;
+let manifest=null,manifestPromise=null;
+let quizIndex=0,listenIndex=0,wrongMode=false;
+let reviewList=[];
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function sound(text){
+ return `<button class="audio-btn"
+ data-say="${esc(text)}"
+ onclick="event.stopPropagation();speak(this.dataset.say)">🔊</button>`;
+}
+
+function bilingual(v,c){
+ return `<div class="vn">${esc(v)} ${sound(v)}</div>
+ <div class="cn">${esc(c)}</div>`;
+}
+
+function audioStatus(s){
+ document.getElementById("audioStatus").textContent=s;
+}
+
+function loadManifest(){
+ if(!manifestPromise){
+ manifestPromise=fetch("./audio02/manifest.json",{cache:"no-cache"})
+ .then(r=>{
+ if(!r.ok)throw new Error("音频资料库尚未部署");
+ return r.json();
+ }).then(m=>{manifest=m;return m;})
+ .catch(e=>{manifestPromise=null;throw e;});
+ }
+ return manifestPromise;
+}
+
+function stopAudio(show=true){
+ playToken++;
+ if(currentAudio){
+ currentAudio.pause();
+ currentAudio=null;
+ }
+ if(show)audioStatus("■ 已停止播放");
+}
+
+function setSpeed(s){
+ speed=s;
+ if(currentAudio)currentAudio.playbackRate=s;
+ document.querySelectorAll("[data-speed]").forEach(b=>{
+ b.classList.toggle("active",Number(b.dataset.speed)===s);
+ });
+}
+
+async function playOne(text,token){
+ if(!manifest)await loadManifest();
+ if(token!==playToken)return false;
+ const voice=document.getElementById("voice").value;
+ const key=text.normalize("NFC").trim();
+ const file=manifest[voice]?.[key];
+ if(!file)throw new Error("该句音频尚未生成");
+ const a=new Audio("./audio02/"+encodeURIComponent(file));
+ currentAudio=a;
+ a.playbackRate=speed;
+ if("preservesPitch" in a)a.preservesPitch=true;
+ audioStatus("🔊 正在播放");
+ return new Promise((resolve,reject)=>{
+ a.onended=()=>resolve(true);
+ a.onpause=()=>resolve(false);
+ a.onerror=()=>reject(new Error("音频加载失败"));
+ a.play().catch(reject);
+ });
+}
+
+async function speak(text){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ const done=await playOne(text,token);
+ if(done&&token===playToken)audioStatus("✓ 播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+async function playDialogue(i){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ for(const line of dialogues[i][1]){
+ if(token!==playToken)return;
+ const done=await playOne(line[1],token);
+ if(!done)return;
+ await new Promise(r=>setTimeout(r,450));
+ }
+ if(token===playToken)audioStatus("✓ 整段对话播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+const tabs=[
+ ["words","📚 单字"],
+ ["grammar","📝 文法"],
+ ["dialogue","💬 对话"],
+ ["culture","🇻🇳 文化"],
+ ["reading","📖 阅读"],
+ ["listening","🎧 听力"],
+ ["quiz","✏️ 测验"],
+ ["wrong","🔁 错题"],
+ ["writing","✍️ 口语写作"],
+ ["progress","📊 进度"]
+];
+
+function changeTab(t){
+ stopAudio(false);
+ tab=t;
+ flipped=false;
+ if(t==="quiz")wrongMode=false;
+ if(t==="wrong"){
+ wrongMode=true;
+ reviewList=[...saved.wrong];
+ quizIndex=0;
+ }
+ render();
+}
+
+function render(){
+ document.getElementById("nav").innerHTML=tabs.map(t=>
+ `<button class="${tab===t[0]?"active":""}"
+ onclick="changeTab('${t[0]}')">${t[1]}</button>`
+ ).join("");
+ const views={
+ words:renderWords,grammar:renderGrammar,
+ dialogue:renderDialogue,culture:renderCulture,
+ reading:renderReading,listening:renderListening,
+ quiz:renderQuiz,wrong:renderQuiz,
+ writing:renderWriting,progress:renderProgress
+ };
+ document.getElementById("content").innerHTML=views[tab]();
+}
+
+function flip(){
+ flipped=!flipped;
+ render();
+}
+
+function move(n){
+ stopAudio(false);
+ index=(index+n+words.length)%words.length;
+ flipped=false;
+ render();
+}
+
+function randomWord(){
+ let n=index;
+ while(n===index)n=Math.floor(Math.random()*words.length);
+ index=n;flipped=false;stopAudio(false);render();
+}
+
+function markWord(known){
+ saved.known=saved.known.filter(n=>n!==index);
+ if(known)saved.known.push(index);
+ save();move(1);
+}
+
+function renderWords(){
+ const w=words[index];
+ const percent=Math.round(saved.known.length/words.length*100);
+ return `<div class="panel">
+ <h2>📚 Từ vựng · 单字学习</h2>
+ <div>第 ${index+1} / ${words.length} 个单字
+ · 已掌握 ${saved.known.length} 个</div>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <div class="flashcard" onclick="flip()" role="button" tabindex="0"
+ onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();flip()}">
+ ${!flipped?`
+ <div class="front">
+ <div class="small">TIẾNG VIỆT</div>
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <p>🔄 点击翻卡查看答案</p>
+ ${saved.known.includes(index)?"<span>✓ 已掌握</span>":""}
+ </div>`:`
+ <div class="center">
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <h2>${esc(w[1])}</h2>
+ <div>${esc(w[2])}</div>
+ </div>
+ <h3>Ví dụ · 三个例句</h3>
+ ${w[3].map((e,i)=>`<div class="example">
+ <div class="small">例句 ${i+1}</div>
+ ${bilingual(e[0],e[1])}</div>`).join("")}
+ <div class="culture">
+ <strong>Văn hóa · 文化说明</strong>
+ ${bilingual(wordCulture[index][0],wordCulture[index][1])}
+ </div>
+ <div class="center small">点击空白处翻回正面</div>
+ `}
+ </div>
+ <div class="controls" style="margin-top:16px">
+ <button onclick="move(-1)">← 上一个</button>
+ <button class="primary" onclick="flip()">🔄 翻卡</button>
+ <button onclick="move(1)">下一个 →</button>
+ <button onclick="randomWord()">🔀 随机</button>
+ </div>
+ <div class="controls" style="margin-top:12px">
+ <button class="bad" onclick="markWord(false)">✗ 继续复习</button>
+ <button class="good" onclick="markWord(true)">✓ 已掌握</button>
+ </div>
+ </div>`;
+}
+
+function renderGrammar(){
+ return `<h2>📝 Ngữ pháp · 文法</h2>`+
+ grammar.map((g,i)=>`<div class="card">
+ <h3>${i+1}. ${esc(g[0])}</h3>
+ <strong>${esc(g[1])}</strong>
+ <p>${esc(g[2])}</p>
+ ${g[3].map(e=>`<div class="example">${bilingual(e[0],e[1])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderDialogue(){
+ return `<h2>💬 Hội thoại · 情境对话</h2>`+
+ dialogues.map((d,i)=>`<div class="card">
+ <h3>${esc(d[0])}</h3>
+ <button class="primary" onclick="playDialogue(${i})">▶ 整段播放</button>
+ ${d[1].map(l=>`<div class="line">
+ <strong>${esc(l[0])}</strong>
+ ${bilingual(l[1],l[2])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderCulture(){
+ return `<h2>🇻🇳 Văn hóa · 饮食文化</h2>`+
+ culture.map(c=>`<div class="card">
+ <h3>${esc(c[0])} · ${esc(c[1])}</h3>
+ ${c[2].map(e=>`<div class="example">${bilingual(e[0],e[1])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderReading(){
+ return `<div class="panel">
+ <h2>📖 Luyện đọc · 阅读</h2>
+ <h3>Ẩm thực ba miền Việt Nam</h3>
+ <div class="small">越南三大地区饮食 · 原创短文</div>
+ ${reading.map(e=>`<div class="example">${bilingual(e[0],e[1])}</div>`).join("")}
+ <h3>阅读思考</h3>
+ <p>1. Việt Nam có mấy miền?<br>越南分为几个地区？</p>
+ <p>2. Hà Nội có những món ăn nào?<br>河内有哪些美食？</p>
+ <p>3. Người Việt thường dùng gì để ăn cơm?<br>越南人通常使用什么餐具吃饭？</p>
+ </div>`;
+}
+
+function answerQuiz(id,n){
+ saved.quiz[id]=n;
+ if(n!==quiz[id][2]){
+ if(!saved.wrong.includes(id))saved.wrong.push(id);
+ }else{
+ saved.wrong=saved.wrong.filter(x=>x!==id);
+ }
+ save();render();
+}
+
+function moveQuiz(n){
+ const count=wrongMode?reviewList.length:quiz.length;
+ if(count)quizIndex=(quizIndex+n+count)%count;
+ render();
+}
+
+function restartQuiz(){
+ if(wrongMode){
+ reviewList=[...saved.wrong];
+ reviewList.forEach(id=>delete saved.quiz[id]);
+ }else{
+ saved.quiz={};
+ }
+ quizIndex=0;save();render();
+}
+
+function renderQuiz(){
+ const ids=wrongMode?reviewList:quiz.map((q,i)=>i);
+ if(!ids.length)return `<div class="panel center">
+ <h2>🎉 暂无错题</h2>
+ <button onclick="changeTab('quiz')">开始测验</button></div>`;
+ const id=ids[quizIndex%ids.length];
+ const q=quiz[id];
+ const ans=saved.quiz[id];
+ const done=ans!==undefined;
+ return `<div class="panel">
+ <h2>${wrongMode?"🔁 错题复习":"✏️ 随堂测验"}</h2>
+ <div>第 ${quizIndex+1} / ${ids.length} 题</div>
+ <h3>${esc(q[0])}</h3>
+ ${q[1].map((o,i)=>`<button
+ class="option ${done?(i===q[2]?"good":i===ans?"bad":""):""}"
+ onclick="answerQuiz(${id},${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}
+ ${done?`<div class="culture">
+ <strong>${ans===q[2]?"✓ 回答正确":"✗ 回答错误"}</strong>
+ <p>${esc(q[3])}</p></div>`:""}
+ <div class="controls">
+ <button onclick="moveQuiz(-1)">上一题</button>
+ <button onclick="moveQuiz(1)">下一题</button>
+ <button onclick="restartQuiz()">重新练习</button>
+ </div></div>`;
+}
+
+function answerListening(n){
+ saved.listen[listenIndex]=n;
+ save();render();
+}
+
+function moveListening(n){
+ stopAudio(false);
+ listenIndex=(listenIndex+n+listening.length)%listening.length;
+ render();
+}
+
+function renderListening(){
+ const q=listening[listenIndex];
+ const ans=saved.listen[listenIndex];
+ const done=ans!==undefined;
+ return `<div class="panel">
+ <h2>🎧 Luyện nghe · 听力训练</h2>
+ <p>第 ${listenIndex+1} / ${listening.length} 题</p>
+ <div class="center" style="padding:24px">
+ <button class="primary" data-say="${esc(q[0])}"
+ onclick="speak(this.dataset.say)">▶ 播放听力</button>
+ </div>
+ <h3>${esc(q[1])}</h3>
+ ${q[2].map((o,i)=>`<button
+ class="option ${done?(i===q[3]?"good":i===ans?"bad":""):""}"
+ onclick="answerListening(${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}
+ ${done?`<div class="culture">
+ ${ans===q[3]?"✓ 回答正确":"✗ 回答错误"}
+ <div>听力原文：</div>
+ <div class="vn">${esc(q[0])} ${sound(q[0])}</div>
+ </div>`:""}
+ <div class="controls">
+ <button onclick="moveListening(-1)">上一题</button>
+ <button onclick="moveListening(1)">下一题</button>
+ <button onclick="saved.listen={};listenIndex=0;save();render()">重新练习</button>
+ </div>
+ <p class="small">原创听力练习，非教材原版录音。</p>
+ </div>`;
+}
+
+function renderWriting(){
+ return `<div class="panel">
+ <h2>🗣 Luyện nói · 口语训练</h2>
+ ${bilingual("Bạn thích món ăn Việt Nam nào nhất?","你最喜欢哪一道越南菜？")}
+ <hr>
+ ${bilingual("Bạn thường ăn gì vào buổi sáng?","你早餐通常吃什么？")}
+ <hr>
+ ${bilingual("Bạn có biết nấu món ăn Việt Nam không?","你会做越南菜吗？")}
+ <hr>
+ ${bilingual("Ẩm thực nước bạn khác ẩm thực Việt Nam như thế nào?","你们国家的饮食与越南饮食有什么不同？")}
+ </div>
+ <div class="panel">
+ <h2>✍️ Luyện viết · 写作训练</h2>
+ <p>介绍自己国家的一道传统美食。</p>
+ <p>Tên món ăn · 菜名<br>
+ Nguyên liệu · 食材<br>
+ Cách chế biến · 烹饪方法<br>
+ Dịp thưởng thức · 食用场合</p>
+ <textarea placeholder="在这里输入越南文..."
+ oninput="saved.writing=this.value;save()">${esc(saved.writing)}</textarea>
+ <p class="small">写作内容自动保存在当前浏览器。</p>
+ </div>`;
+}
+
+function renderProgress(){
+ const correct=quiz.filter((q,i)=>saved.quiz[i]===q[2]).length;
+ const lc=listening.filter((q,i)=>saved.listen[i]===q[3]).length;
+ const percent=Math.round(saved.known.length/words.length*100);
+ return `<div class="panel">
+ <h2>📊 Tiến độ · 学习进度</h2>
+ <h3>单字掌握率：${percent}%</h3>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <p>已掌握单字：${saved.known.length} / 40</p>
+ <p>单字例句：120 句</p>
+ <p>文法学习：12 组</p>
+ <p>情境对话：3 组</p>
+ <p>测验正确：${correct} / 20</p>
+ <p>听力正确：${lc} / 10</p>
+ <p>待复习错题：${saved.wrong.length}</p>
+ <button onclick="changeTab('wrong')">复习错题</button>
+ <button class="bad" onclick="resetProgress()">清除第二课记录</button>
+ <p class="small">本课学习记录独立保存，不影响第一课。</p>
+ </div>`;
+}
+
+function resetProgress(){
+ if(!confirm("确定清除第二课的学习记录吗？"))return;
+ saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+ save();index=0;quizIndex=0;listenIndex=0;
+ reviewList=[];render();
+}
+
+render();
+loadManifest().then(()=>{
+ audioStatus("✓ 音频资料库已就绪");
+}).catch(()=>{
+ audioStatus("音频尚未部署，请先使用文字学习功能。");
+});
+</script>
+</body>
+</html>
