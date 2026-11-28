@@ -8,167 +8,191 @@
 <title>大家来学越南语 | Tiếng Việt B1</title>
 <style>
 :root {
-  --green: #176247;
-  --light: #eaf4ed;
-  --bg: #f4f7f5;
-  --text: #243c32;
-  --muted: #718078;
-  --border: #dce5de;
+  --green:#176247;
+  --light:#eaf4ed;
+  --bg:#f4f7f5;
+  --text:#243c32;
+  --muted:#718078;
+  --border:#dce5de;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, "Microsoft YaHei", sans-serif;
-  line-height: 1.7;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Microsoft YaHei",sans-serif;
+  line-height:1.7;
 }
 header {
-  background: linear-gradient(135deg,#124b36,#23835d);
-  color: white;
-  padding: 35px 20px;
-  text-align: center;
+  background:linear-gradient(135deg,#124b36,#23835d);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
 }
-header h1 { margin: 10px 0; font-size: 30px; }
-header p { margin: 5px 0; }
+header h1 {margin:10px 0;font-size:30px}
+header p {margin:5px 0}
 .tag {
-  display: inline-block;
-  border: 1px solid #ffffff66;
-  border-radius: 30px;
-  padding: 4px 16px;
-  font-size: 13px;
+  display:inline-block;
+  border:1px solid #ffffff66;
+  border-radius:30px;
+  padding:4px 16px;
+  font-size:13px;
 }
-main { max-width: 960px; margin: auto; padding: 18px; }
+main {max-width:960px;margin:auto;padding:18px}
 .card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 3px 10px #163b2510;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 3px 10px #163b2510;
 }
-h2,h3 { margin-top: 0; }
+h2,h3 {margin-top:0}
 nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 button {
-  font: inherit;
-  cursor: pointer;
-  background: white;
-  color: var(--green);
-  border: 1px solid var(--border);
-  padding: 10px 16px;
-  border-radius: 9px;
-  transition: .15s;
+  font:inherit;
+  cursor:pointer;
+  background:white;
+  color:var(--green);
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:9px;
+  transition:.15s;
 }
-button:hover { background: var(--light); }
-button:disabled { cursor: default; opacity: .85; }
-button.active, button.primary {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
+button:hover {background:var(--light)}
+button:disabled {cursor:default;opacity:.85}
+button.active,button.primary {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
 }
-.full { width: 100%; }
-.muted { color: var(--muted); font-size: 13px; }
-.vn { font-size: 22px; font-weight: bold; }
+.full {width:100%}
+.muted {color:var(--muted);font-size:13px}
+.vn {font-size:22px;font-weight:bold}
 .flex {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
 }
 .progress {
-  background: #e2ebe4;
-  border-radius: 20px;
-  height: 10px;
-  overflow: hidden;
-  margin: 12px 0;
+  background:#e2ebe4;
+  border-radius:20px;
+  height:10px;
+  overflow:hidden;
+  margin:12px 0;
 }
 #bar {
-  height: 100%;
-  width: 0%;
-  background: #30966a;
-  transition: width .3s;
+  height:100%;
+  width:0%;
+  background:#30966a;
+  transition:width .3s;
 }
 .flashcard {
-  background: var(--light);
-  border: 0;
-  width: 100%;
-  min-height: 230px;
-  margin: 15px 0;
-  padding: 25px 15px;
-  text-align: center;
+  background:var(--light);
+  border:0;
+  width:100%;
+  min-height:230px;
+  margin:15px 0;
+  padding:25px 15px;
+  text-align:center;
 }
-.flashcard h2 { font-size: 30px; }
+.flashcard h2 {font-size:30px}
 .example {
-  background: #f0f6f1;
-  padding: 15px;
-  border-radius: 9px;
-  margin-top: 12px;
+  background:#f0f6f1;
+  padding:15px;
+  border-radius:9px;
+  margin-top:12px;
 }
 .wordrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
 }
 .choice {
-  display: block;
-  width: 100%;
-  text-align: left;
-  margin: 8px 0;
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
 }
 .correct {
-  background: #d9f1df !important;
-  color: #176247 !important;
-  border-color: #7bc58e !important;
+  background:#d9f1df!important;
+  color:#176247!important;
+  border-color:#7bc58e!important;
 }
 .wrong {
-  background: #ffe6e2 !important;
-  color: #a52c20 !important;
+  background:#ffe6e2!important;
+  color:#a52c20!important;
 }
-.dialogue-a { background: #edf6ef; }
-.dialogue-b { background: #fff9ec; }
+.dialogue-a {background:#edf6ef}
+.dialogue-b {background:#fff9ec}
 .score {
-  font-size: 44px;
-  font-weight: bold;
-  color: var(--green);
+  font-size:44px;
+  font-weight:bold;
+  color:var(--green);
 }
 input {
-  font: inherit;
-  padding: 12px;
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  font:inherit;
+  padding:12px;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:8px;
 }
 footer {
-  text-align: center;
-  padding: 25px;
-  font-size: 12px;
-  color: var(--muted);
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  color:var(--muted);
+}
+.audio-panel {
+  border-left:4px solid var(--green);
+}
+.audio-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.audio-buttons button {
+  flex:1 1 auto;
+}
+#audioStatus {
+  overflow-wrap:anywhere;
+  margin-bottom:0;
 }
 @media(max-width:600px) {
-  header h1 { font-size: 25px; }
-  main { padding: 12px; }
-  .card { padding: 15px; }
-  nav button { flex: 1 1 28%; font-size: 13px; padding: 9px; }
-  .flashcard h2 { font-size: 26px; }
+  header h1 {font-size:25px}
+  main {padding:12px}
+  .card {padding:15px}
+  nav button {
+    flex:1 1 28%;
+    font-size:13px;
+    padding:9px;
+  }
+  .flashcard h2 {font-size:26px}
+  .audio-buttons button {
+    font-size:13px;
+    padding:8px;
+  }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <span class="tag">TIẾNG VIỆT 123 · B1</span>
+  <span class="tag">TIẾNG VIỆT 123 · B1 · V1.1</span>
   <h1>🇻🇳 大家来学越南语</h1>
   <p>Cùng nhau học tiếng Việt</p>
   <p>中越双语 · 课堂复习平台</p>
+  <p>🔊 MP3 越南语发音版</p>
 </header>
 
 <main>
@@ -180,8 +204,40 @@ footer {
       <strong>学习进度 · Tiến độ</strong>
       <strong id="percent">0%</strong>
     </div>
-    <div class="progress"><div id="bar"></div></div>
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
     <div id="stats" class="muted"></div>
+  </div>
+
+  <div class="card audio-panel">
+    <div class="flex">
+      <strong>🔊 越南语发音设置</strong>
+      <span class="muted">Giọng nữ · 女声</span>
+    </div>
+    <p class="muted">
+      无需安装越南语语言包。
+      当前语速：<strong id="speedLabel">1x</strong>
+    </p>
+    <div class="audio-buttons">
+      <button data-speed="0.75"
+        onclick="setPlaybackSpeed(0.75)">
+        0.75x 慢速
+      </button>
+      <button data-speed="1" class="active"
+        onclick="setPlaybackSpeed(1)">
+        1x 正常
+      </button>
+      <button data-speed="1.25"
+        onclick="setPlaybackSpeed(1.25)">
+        1.25x 快速
+      </button>
+      <button onclick="stopAudio()">■ 停止</button>
+    </div>
+    <p id="audioStatus" class="muted"
+      aria-live="polite">
+      正在加载音频资料库……
+    </p>
   </div>
 
   <nav id="nav"></nav>
@@ -193,13 +249,16 @@ footer {
   <p>参考 Tiếng Việt 123 B1 课程主题，自编复习资料。</p>
   <p>非官方教材网站 · 仅供语言学习交流</p>
   <p>学习记录保存在当前浏览器，不上传个人资料。</p>
+  <p>V1.1 · MP3 音频朗读版</p>
   <button onclick="resetProgress()">重置学习记录</button>
 </footer>
 
 <script>
+
 // ========================================
 // 第一课：购物词汇
 // ========================================
+
 const words = [
 ["mua sắm","购物","mua 买 + sắm 购置",
 "Cuối tuần tôi thường đi mua sắm.",
@@ -325,6 +384,7 @@ const words = [
 // ========================================
 // 文法知识点
 // ========================================
+
 const grammar = [
 {
 title:"Nếu A thì B",
@@ -403,6 +463,7 @@ examples:[
 // ========================================
 // 原创情境对话
 // ========================================
+
 const dialogues = [
 {
 title:"在传统市场 · Ở chợ truyền thống",
@@ -432,6 +493,7 @@ lines:[
 // ========================================
 // 随堂测验
 // ========================================
+
 const quiz = [
 ["购物推车怎么说？",
 ["Giỏ đựng hàng","Xe đẩy","Quầy rau quả"],1,
@@ -485,11 +547,15 @@ const quiz = [
 ];
 
 // ========================================
-// 网站运行程序
+// 学习进度管理
 // ========================================
+
 const KEY = "vietnamese_b1_lesson01_v1";
-const tabs = ["单字卡","文法","情境对话","购物文化","随堂测验"];
-let state = {known:[], sections:[], best:0};
+const tabs = [
+  "单字卡","文法","情境对话","购物文化","随堂测验"
+];
+
+let state = {known:[],sections:[],best:0};
 let tab = 0;
 let index = 0;
 let flipped = false;
@@ -506,7 +572,7 @@ try {
 
 function save(){
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY,JSON.stringify(state));
   } catch(e) {}
   updateProgress();
 }
@@ -517,36 +583,157 @@ function updateProgress(){
     state.sections.length / 3 * 25 +
     state.best / 100 * 25
   );
-  document.getElementById("percent").textContent = p + "%";
-  document.getElementById("bar").style.width = p + "%";
+
+  document.getElementById("percent").textContent = p+"%";
+  document.getElementById("bar").style.width = p+"%";
   document.getElementById("stats").textContent =
-    "已掌握单字 " + state.known.length + "/" + words.length +
-    " · 已完成模块 " + state.sections.length + "/3" +
-    " · 测验最高分 " + state.best;
+    "已掌握单字 "+state.known.length+"/"+words.length+
+    " · 已完成模块 "+state.sections.length+"/3"+
+    " · 测验最高分 "+state.best;
 }
 
-function speak(text){
-  if(!("speechSynthesis" in window)){
-    alert("当前浏览器不支持语音朗读。");
-    return;
-  }
-  const voices = speechSynthesis.getVoices();
-  const voice = voices.find(v =>
-    v.lang.toLowerCase().startsWith("vi")
-  );
-  if(!voice){
-    alert("当前设备没有可用的越南语语音，请在系统语音设置中安装越南语。");
-    return;
-  }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "vi-VN";
-  u.voice = voice;
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
+// ========================================
+// V1.1 MP3 发音系统
+// ========================================
+
+let currentAudio = null;
+let audioMap = null;
+let manifestRequest = null;
+let playbackSpeed = 1;
+let playRequest = 0;
+
+function audioStatus(message){
+  document.getElementById("audioStatus").textContent =
+    message;
 }
+
+function loadAudioMap(){
+  if(!manifestRequest){
+    manifestRequest = fetch(
+      "./audio/manifest.json",
+      {cache:"no-cache"}
+    )
+    .then(response=>{
+      if(!response.ok){
+        throw new Error("音频资料库尚未部署");
+      }
+      return response.json();
+    })
+    .then(data=>{
+      if(!data || typeof data!=="object" ||
+         Array.isArray(data)){
+        throw new Error("音频资料格式错误");
+      }
+      audioMap = data;
+      return data;
+    })
+    .catch(error=>{
+      manifestRequest = null;
+      throw error;
+    });
+  }
+  return manifestRequest;
+}
+
+async function speak(text){
+  const request = ++playRequest;
+
+  try {
+    if(currentAudio){
+      currentAudio.pause();
+      currentAudio = null;
+    }
+
+    if(!audioMap){
+      audioStatus("正在加载音频资料库……");
+      await loadAudioMap();
+    }
+
+    if(request!==playRequest) return;
+
+    const key = text.normalize("NFC").trim();
+    const file = audioMap[key];
+
+    if(!file){
+      throw new Error("此句音频尚未生成");
+    }
+
+    const player = new Audio(
+      "./audio/"+encodeURIComponent(file)
+    );
+
+    currentAudio = player;
+    player.playbackRate = playbackSpeed;
+
+    if("preservesPitch" in player){
+      player.preservesPitch = true;
+    }
+
+    player.onended = ()=>{
+      if(request===playRequest){
+        audioStatus("✓ 播放完成："+text);
+      }
+    };
+
+    player.onerror = ()=>{
+      if(request===playRequest){
+        audioStatus("音频加载失败，请检查网络或刷新网页。");
+      }
+    };
+
+    audioStatus("🔊 正在播放："+text);
+
+    await player.play();
+
+  } catch(error){
+    if(request!==playRequest) return;
+
+    audioStatus("无法播放："+error.message);
+
+    alert(
+      "暂时无法播放语音："+error.message+
+      "。请确认音频已部署，或再次点击发音按钮。"
+    );
+  }
+}
+
+function setPlaybackSpeed(speed){
+  playbackSpeed = Number(speed);
+
+  if(currentAudio){
+    currentAudio.playbackRate = playbackSpeed;
+  }
+
+  document.getElementById("speedLabel").textContent =
+    playbackSpeed+"x";
+
+  document.querySelectorAll("[data-speed]").forEach(
+    button=>{
+      button.classList.toggle(
+        "active",
+        Number(button.dataset.speed)===playbackSpeed
+      );
+    }
+  );
+}
+
+function stopAudio(){
+  playRequest++;
+
+  if(currentAudio){
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
+  audioStatus("■ 已停止播放");
+}
+
+// ========================================
+// 网站运行程序
+// ========================================
 
 function setTab(n){
+  stopAudio();
   tab = n;
   render();
 }
@@ -560,7 +747,8 @@ function complete(n){
 }
 
 function move(n){
-  index = (index + n + words.length) % words.length;
+  stopAudio();
+  index = (index+n+words.length)%words.length;
   flipped = false;
   render();
 }
@@ -572,7 +760,7 @@ function flip(){
 
 function markKnown(){
   if(state.known.includes(index)){
-    state.known = state.known.filter(x => x !== index);
+    state.known = state.known.filter(x=>x!==index);
   } else {
     state.known.push(index);
   }
@@ -581,19 +769,24 @@ function markKnown(){
 }
 
 function randomWord(){
-  if(words.length > 1){
-    index = (index + 1 +
-      Math.floor(Math.random()*(words.length-1))) % words.length;
+  stopAudio();
+  if(words.length>1){
+    index = (index+1+
+      Math.floor(Math.random()*(words.length-1)))%
+      words.length;
   }
   flipped = false;
   render();
 }
 
 function filterWords(){
-  const q = document.getElementById("search").value.toLowerCase();
-  document.querySelectorAll(".wordrow").forEach(row => {
+  const q = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".wordrow").forEach(row=>{
     row.style.display =
-      row.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      row.textContent.toLowerCase().includes(q)?
+      "flex":"none";
   });
 }
 
@@ -601,7 +794,7 @@ function render(){
   updateProgress();
 
   document.getElementById("nav").innerHTML =
-    tabs.map((t,i) =>
+    tabs.map((t,i)=>
       `<button class="${tab===i?"active":""}"
         onclick="setTab(${i})">${t}</button>`
     ).join("");
@@ -616,7 +809,9 @@ function render(){
       <div class="card">
         <div class="flex">
           <strong>Từ vựng · 单字卡</strong>
-          <span class="muted">${index+1} / ${words.length}</span>
+          <span class="muted">
+            ${index+1} / ${words.length}
+          </span>
         </div>
 
         <button class="flashcard" onclick="flip()">
@@ -625,13 +820,17 @@ function render(){
             `<p>${w[2]}</p>
              <p><strong>${w[3]}</strong></p>
              <p>${w[4]}</p>`:
-            `<p class="muted">点击卡片查看中文与例句</p>`
+            `<p class="muted">
+              点击卡片查看中文与例句
+             </p>`
           }
         </button>
 
         <div class="flex">
           <button onclick="move(-1)">← 上一张</button>
-          <button onclick="speak(words[index][0])">🔊 发音</button>
+          <button onclick="speak(words[index][0])">
+            🔊 发音
+          </button>
           <button onclick="move(1)">下一张 →</button>
         </div>
 
@@ -644,16 +843,22 @@ function render(){
 
         <div class="flex">
           <button onclick="randomWord()">🔀 随机单字</button>
-          <button onclick="speak(words[index][3])">🔊 例句朗读</button>
+          <button onclick="speak(words[index][3])">
+            🔊 例句朗读
+          </button>
         </div>
 
-        <p class="muted">发音需要设备支持越南语语音。</p>
+        <p class="muted">
+          MP3 音频朗读 · 无需安装语言包
+        </p>
       </div>
 
       <div class="card">
         <h3>Danh sách từ vựng · 全部单字</h3>
-        <input id="search" placeholder="搜索中文或越南语"
+        <input id="search"
+          placeholder="搜索中文或越南语"
           oninput="filterWords()">
+
         ${words.map((w,i)=>`
           <div class="wordrow">
             <div>
@@ -661,7 +866,9 @@ function render(){
               ${state.known.includes(i)?" ✓":""}
               <div class="muted">${w[1]}</div>
             </div>
-            <button onclick="speak(words[${i}][0])">🔊</button>
+            <button onclick="speak(words[${i}][0])">
+              🔊
+            </button>
           </div>
         `).join("")}
       </div>`;
@@ -670,12 +877,14 @@ function render(){
 
     c.innerHTML = `
       <h2>Ngữ pháp · 文法</h2>
+
       ${grammar.map((g,i)=>`
         <div class="card">
           <div class="muted">知识点 ${i+1}</div>
           <div class="vn">${g.title}</div>
           <strong>${g.meaning}</strong>
           <p>${g.note}</p>
+
           ${g.examples.map((e,j)=>`
             <div class="example">
               <strong>${e[0]}</strong>
@@ -687,16 +896,20 @@ function render(){
           `).join("")}
         </div>
       `).join("")}
+
       <button class="primary full" onclick="complete(1)">
-        ${state.sections.includes(1)?"✓ 已完成文法复习":"完成文法复习"}
+        ${state.sections.includes(1)?
+          "✓ 已完成文法复习":"完成文法复习"}
       </button>`;
 
   } else if(tab===2){
 
     c.innerHTML = `
       <h2>Hội thoại · 情境对话</h2>
+
       ${dialogues.map((d,i)=>`
         <h3>${d.title}</h3>
+
         ${d.lines.map((l,j)=>`
           <div class="card ${j%2?"dialogue-b":"dialogue-a"}">
             <div class="muted">${l[0]}</div>
@@ -708,8 +921,10 @@ function render(){
           </div>
         `).join("")}
       `).join("")}
+
       <button class="primary full" onclick="complete(2)">
-        ${state.sections.includes(2)?"✓ 已完成对话复习":"完成对话复习"}
+        ${state.sections.includes(2)?
+          "✓ 已完成对话复习":"完成对话复习"}
       </button>`;
 
   } else if(tab===3){
@@ -746,51 +961,72 @@ function render(){
 
       <div class="card">
         <h3>实用购物口语</h3>
+
         <div class="example">
           <strong>Cái này bao nhiêu tiền ạ?</strong>
           <p>这个多少钱？</p>
-          <button onclick="speak('Cái này bao nhiêu tiền ạ?')">🔊</button>
+          <button onclick="speak('Cái này bao nhiêu tiền ạ?')">
+            🔊
+          </button>
         </div>
+
         <div class="example">
           <strong>Bớt cho em một chút được không?</strong>
           <p>可以算我便宜一点吗？</p>
-          <button onclick="speak('Bớt cho em một chút được không?')">🔊</button>
+          <button onclick="speak('Bớt cho em một chút được không?')">
+            🔊
+          </button>
         </div>
+
         <div class="example">
           <strong>Em chuyển khoản được không ạ?</strong>
           <p>我可以转账吗？</p>
-          <button onclick="speak('Em chuyển khoản được không ạ?')">🔊</button>
+          <button onclick="speak('Em chuyển khoản được không ạ?')">
+            🔊
+          </button>
         </div>
       </div>
 
       <button class="primary full" onclick="complete(3)">
-        ${state.sections.includes(3)?"✓ 已完成文化复习":"完成文化复习"}
+        ${state.sections.includes(3)?
+          "✓ 已完成文化复习":"完成文化复习"}
       </button>`;
 
   } else if(tab===4){
 
-    const correct = quiz.filter((q,i)=>answers[i]===q[2]).length;
-    const score = Math.round(correct/quiz.length*100);
+    const correct = quiz.filter(
+      (q,i)=>answers[i]===q[2]
+    ).length;
+
+    const score = Math.round(
+      correct/quiz.length*100
+    );
 
     c.innerHTML = `
       <div class="card" id="quizTop">
         <h2>Bài kiểm tra · 随堂测验</h2>
         <p>已作答 ${Object.keys(answers).length} / ${quiz.length} 题</p>
+
         ${submitted?`
           <div class="score">${score} 分</div>
           <p>答对 ${correct} / ${quiz.length} 题</p>
-          <p>${score>=80?"很好！ Rất tốt!":"继续加油！ Cố lên!"}</p>
+          <p>${score>=80?
+            "很好！ Rất tốt!":
+            "继续加油！ Cố lên!"}</p>
         `:""}
       </div>
 
       ${quiz.map((q,i)=>`
         <div class="card">
           <strong>${i+1}. ${q[0]}</strong>
+
           ${q[1].map((a,j)=>`
             <button
               class="choice ${
                 submitted?
-                  (j===q[2]?"correct":answers[i]===j?"wrong":""):
+                  (j===q[2]?
+                    "correct":
+                    answers[i]===j?"wrong":""):
                   (answers[i]===j?"active":"")
               }"
               onclick="choose(${i},${j})"
@@ -798,8 +1034,10 @@ function render(){
               ${String.fromCharCode(65+j)}. ${a}
             </button>
           `).join("")}
+
           ${submitted?`
-            <p>${answers[i]===q[2]?"✓ 正确":"✗ 错误"} · ${q[3]}</p>
+            <p>${answers[i]===q[2]?
+              "✓ 正确":"✗ 错误"} · ${q[3]}</p>
           `:""}
         </div>
       `).join("")}
@@ -812,28 +1050,36 @@ function render(){
 
 function choose(i,j){
   if(submitted) return;
-  answers[i]=j;
+  answers[i] = j;
   render();
 }
 
 function submitQuiz(){
   if(submitted){
-    answers={};
-    submitted=false;
+    answers = {};
+    submitted = false;
   } else {
     if(Object.keys(answers).length!==quiz.length){
       alert("请先完成全部题目。");
       return;
     }
-    submitted=true;
-    const correct=quiz.filter((q,i)=>answers[i]===q[2]).length;
-    state.best=Math.max(
+
+    submitted = true;
+
+    const correct = quiz.filter(
+      (q,i)=>answers[i]===q[2]
+    ).length;
+
+    state.best = Math.max(
       state.best,
       Math.round(correct/quiz.length*100)
     );
+
     save();
   }
+
   render();
+
   document.getElementById("quizTop").scrollIntoView({
     behavior:"smooth"
   });
@@ -841,17 +1087,41 @@ function submitQuiz(){
 
 function resetProgress(){
   if(confirm("确定清除本机所有学习记录吗？")){
-    state={known:[],sections:[],best:0};
-    answers={};
-    submitted=false;
-    index=0;
-    flipped=false;
+    stopAudio();
+    state = {known:[],sections:[],best:0};
+    answers = {};
+    submitted = false;
+    index = 0;
+    flipped = false;
     save();
     render();
   }
 }
 
+// ========================================
+// 启动网站及预加载音频资料库
+// ========================================
+
 render();
+
+loadAudioMap()
+  .then(data=>{
+    if(playRequest===0){
+      audioStatus(
+        "✓ 音频资料库已就绪 · "+
+        Object.keys(data).length+
+        " 条越南语音频"
+      );
+    }
+  })
+  .catch(()=>{
+    if(playRequest===0){
+      audioStatus(
+        "音频资料库暂未加载，请等待网站部署完成后刷新。"
+      );
+    }
+  });
+
 </script>
 </body>
 </html>
