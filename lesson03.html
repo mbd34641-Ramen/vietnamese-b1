@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellWether | Bài 03 - Giải trí</title>
+<link rel="icon" href="./logo.gif">
+<style>
+:root{
+ --blue:#174d96;
+ --red:#e52238;
+ --light:#eef4fc;
+ --border:#dce5f1;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f3f6fb;color:#203047;
+ font-family:Arial,"Microsoft YaHei",sans-serif;
+ line-height:1.7;
+}
+header{
+ background:white;padding:20px;
+ text-align:center;border-top:5px solid var(--blue);
+}
+header img{width:250px;max-width:85%;height:auto}
+h1,h2,h3{line-height:1.4}
+h1{font-size:26px;margin:10px 0}
+h2{color:var(--blue)}
+.banner{
+ background:linear-gradient(120deg,#123d79,#2265b5);
+ color:white;text-align:center;padding:24px 15px;
+}
+.banner h2{color:white;margin:0;font-size:27px}
+.version{
+ display:inline-block;background:#ffffff25;
+ border-radius:20px;padding:3px 12px;font-size:12px;
+}
+main{max-width:960px;margin:auto;padding:16px}
+.panel,.card{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:20px;margin-bottom:16px;
+ box-shadow:0 3px 12px #174d9609;
+}
+button,a.btn,select{
+ font:inherit;border:1px solid var(--border);
+ border-radius:9px;padding:9px 14px;
+ background:white;color:var(--blue);
+ cursor:pointer;text-decoration:none;
+}
+button:hover,a.btn:hover{background:var(--light)}
+button.active,.primary{
+ background:var(--blue)!important;color:white!important;
+}
+button.good{background:#e5f6eb;color:#18733b}
+button.bad{background:#fce9ed;color:#b52235}
+button:disabled{opacity:.65;cursor:default}
+nav,.controls{
+ display:flex;flex-wrap:wrap;gap:8px;
+ justify-content:center;align-items:center;
+}
+nav{margin:16px 0}
+.small{font-size:13px;color:#66768b}
+.center{text-align:center}
+.vn{font-size:19px;font-weight:bold;color:var(--blue)}
+.cn{color:#536378;margin-top:3px}
+.flashcard{
+ background:linear-gradient(135deg,#edf4ff,#fff);
+ border:2px solid #c5d7f0;border-radius:18px;
+ min-height:280px;padding:24px;cursor:pointer;
+}
+.word{
+ font-size:36px;font-weight:bold;color:var(--blue);
+ overflow-wrap:anywhere;
+}
+.front{
+ min-height:230px;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+}
+.example{
+ background:white;border-left:4px solid var(--blue);
+ padding:12px;margin:12px 0;border-radius:8px;
+}
+.culture{
+ background:#fff6e7;border-radius:10px;
+ padding:14px;margin:12px 0;
+}
+.progress{
+ height:10px;background:#e5eaf2;
+ border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress div{height:100%;background:var(--blue)}
+.audio-btn{padding:4px 10px;font-size:14px;margin:5px}
+.status{
+ background:#eef4fc;padding:9px;border-radius:8px;
+ font-size:13px;margin-top:10px;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:8px 0;padding:12px;
+}
+.line{padding:12px 0;border-bottom:1px solid var(--border)}
+textarea{
+ width:100%;min-height:160px;padding:12px;
+ font:inherit;border:1px solid var(--border);
+ border-radius:10px;
+}
+.gloss{font-size:18px;line-height:2.3;color:#174d96}
+.gloss-cn{font-size:14px;color:#77869a;font-weight:normal}
+footer{
+ background:white;text-align:center;
+ padding:24px;color:#66768b;font-size:13px;
+}
+footer img{width:150px;max-width:80%}
+@media(max-width:600px){
+ main{padding:10px}
+ .panel,.card{padding:14px}
+ .word{font-size:29px}
+ .flashcard{padding:16px}
+ button,a.btn,select{padding:8px 10px;font-size:14px}
+ .banner h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+<img src="./logo.gif" alt="BellWether">
+<h1>大家来学越南语</h1>
+<div>Cùng nhau học tiếng Việt</div>
+</header>
+
+<div class="banner">
+<span class="version">B1 · V1.2</span>
+<h2>Bài 03 · Giải trí</h2>
+<div>第三课 · 娱乐</div>
+<div>教材第61–90页</div>
+</div>
+
+<main>
+<div class="controls">
+<a class="btn" href="./home.html">🏠 返回课程首页</a>
+<a class="btn" href="./lesson02.html">← 第二课</a>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<div class="controls">
+<strong>🎧 北越语音</strong>
+<select id="voice" onchange="stopAudio()">
+<option value="female">女声</option>
+<option value="male">男声</option>
+</select>
+<button data-speed="0.75" onclick="setSpeed(.75)">0.75x</button>
+<button data-speed="1" class="active" onclick="setSpeed(1)">1x</button>
+<button data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button>
+<button onclick="stopAudio()">■ 停止</button>
+</div>
+<div id="audioStatus" class="status">音频资料库等待部署</div>
+</div>
+
+<nav id="nav"></nav>
+<div id="content"></div>
+</main>
+
+<footer>
+<img src="./logo.gif" alt="BellWether">
+<div>BellWether · Vietnamese Learning Center</div>
+<div>大家来学越南语 · B1 V1.2</div>
+<div>教材主题复习与原创补充练习</div>
+</footer>
+
+<script>
+const words = [
+["giải trí","娱乐、消遣","giải（解）＋ trí（娱乐，整体理解）",[
+["Tôi thường nghe nhạc để giải trí.","我经常听音乐来娱乐。"],
+["Cuối tuần là thời gian để giải trí.","周末是休闲娱乐的时间。"],
+["Bạn thích hoạt động giải trí nào?","你喜欢哪种娱乐活动？"]
+]],
+["hoạt động","活动","hoạt（活）＋ động（动）",[
+["Trường tôi có nhiều hoạt động.","我的学校有许多活动。"],
+["Tôi thích các hoạt động ngoài trời.","我喜欢户外活动。"],
+["Hoạt động này rất thú vị.","这个活动很有趣。"]
+]],
+["thụ động","被动的","thụ（受）＋ động（动）",[
+["Xem ti vi là một hình thức giải trí thụ động.","看电视是一种被动娱乐方式。"],
+["Em không nên quá thụ động.","你不应该过于被动。"],
+["Tôi muốn giảm thời gian giải trí thụ động.","我想减少被动娱乐的时间。"]
+]],
+["vận động","运动、活动","vận（运）＋ động（动）",[
+["Trẻ em cần vận động mỗi ngày.","儿童每天都需要活动。"],
+["Tôi thích những hoạt động có tính vận động.","我喜欢运动性质的活动。"],
+["Vận động giúp cơ thể khỏe mạnh.","运动有助于身体健康。"]
+]],
+["xem ti vi","看电视","xem（看）＋ ti vi（电视）",[
+["Bố tôi đang xem ti vi.","我爸爸正在看电视。"],
+["Tôi ít khi xem ti vi.","我很少看电视。"],
+["Đừng xem ti vi quá lâu.","不要看电视太久。"]
+]],
+["nghe nhạc","听音乐","nghe（听）＋ nhạc（音乐）",[
+["Tôi thích nghe nhạc Việt Nam.","我喜欢听越南音乐。"],
+["Cô ấy thường nghe nhạc khi rảnh.","她空闲时经常听音乐。"],
+["Nghe nhạc giúp tôi thư giãn.","听音乐让我放松。"]
+]],
+["lướt web","浏览网页","lướt（快速浏览）＋ web（网页）",[
+["Tôi thường lướt web vào buổi tối.","我经常晚上浏览网页。"],
+["Anh ấy đang lướt web.","他正在浏览网页。"],
+["Đừng lướt web trong giờ học.","不要在上课时浏览网页。"]
+]],
+["chat trên mạng","在网上聊天","chat（聊天）＋ trên（在……上）＋ mạng（网络）",[
+["Tôi thường chat trên mạng với bạn bè.","我经常和朋友在网上聊天。"],
+["Cô ấy thích chat trên mạng.","她喜欢在网上聊天。"],
+["Chúng tôi chat trên mạng mỗi tối.","我们每天晚上在网上聊天。"]
+]],
+["chơi game","玩游戏","chơi（玩）＋ game（游戏）",[
+["Em trai tôi thích chơi game.","我弟弟喜欢玩游戏。"],
+["Tôi chỉ chơi game vào cuối tuần.","我只在周末玩游戏。"],
+["Chơi game quá nhiều không tốt.","玩游戏太多不好。"]
+]],
+["đi dã ngoại","去郊游","đi（去）＋ dã ngoại（郊游）",[
+["Cuối tuần này chúng tôi sẽ đi dã ngoại.","这个周末我们将去郊游。"],
+["Bạn muốn đi dã ngoại ở đâu?","你想去哪里郊游？"],
+["Cả gia đình tôi thích đi dã ngoại.","我们全家都喜欢郊游。"]
+]],
+["du lịch","旅游","du（游）＋ lịch（历）",[
+["Tôi thích đi du lịch ở Việt Nam.","我喜欢在越南旅游。"],
+["Tháng sau chúng tôi sẽ đi du lịch.","下个月我们将去旅游。"],
+["Du lịch giúp tôi hiểu thêm về văn hóa.","旅游让我更加了解文化。"]
+]],
+["chơi thể thao","做运动","chơi（玩）＋ thể thao（体育）",[
+["Tôi thường chơi thể thao sau giờ làm.","我经常下班后做运动。"],
+["Bạn thích chơi thể thao không?","你喜欢运动吗？"],
+["Chơi thể thao giúp giảm căng thẳng.","运动有助于减轻压力。"]
+]],
+["trồng hoa","种花","trồng（种植）＋ hoa（花）",[
+["Mẹ tôi thích trồng hoa.","我妈妈喜欢种花。"],
+["Ông tôi thường trồng hoa trong vườn.","我爷爷经常在花园种花。"],
+["Tôi muốn học cách trồng hoa.","我想学习种花的方法。"]
+]],
+["chăm sóc cây cảnh","照顾观赏植物","chăm sóc（照顾）＋ cây cảnh（观赏植物）",[
+["Bố tôi thích chăm sóc cây cảnh.","我爸爸喜欢照顾观赏植物。"],
+["Tôi chăm sóc cây cảnh mỗi sáng.","我每天早上照顾观赏植物。"],
+["Chăm sóc cây cảnh giúp tôi thư giãn.","照顾观赏植物让我放松。"]
+]],
+["xếp lego","拼乐高积木","xếp（排列、拼搭）＋ lego（乐高）",[
+["Trẻ em rất thích xếp lego.","小孩子很喜欢拼乐高。"],
+["Con tôi đang xếp lego.","我的孩子正在拼乐高。"],
+["Chúng tôi cùng nhau xếp lego.","我们一起拼乐高。"]
+]],
+["đọc sách báo","阅读书报","đọc（阅读）＋ sách（书）＋ báo（报纸）",[
+["Ông tôi thường đọc sách báo.","我爷爷经常阅读书报。"],
+["Tôi thích đọc sách báo vào buổi sáng.","我喜欢早上阅读书报。"],
+["Đọc sách báo giúp tôi biết thêm nhiều điều.","阅读书报让我了解更多事情。"]
+]],
+["đi công viên","去公园","đi（去）＋ công viên（公园）",[
+["Chiều nay chúng ta đi công viên nhé.","今天下午我们去公园吧。"],
+["Tôi thường đi công viên vào cuối tuần.","我经常周末去公园。"],
+["Trẻ em thích đi công viên cùng bố mẹ.","小孩子喜欢和父母一起去公园。"]
+]],
+["xem phim","看电影","xem（看）＋ phim（电影）",[
+["Tối nay tôi muốn xem phim.","今晚我想看电影。"],
+["Bạn đã xem phim này chưa?","你看过这部电影了吗？"],
+["Chúng tôi thường đi xem phim cùng nhau.","我们经常一起去看电影。"]
+]],
+["đi phượt","自由行、背包旅行","đi（去）＋ phượt（自由旅行）",[
+["Các bạn trẻ thích đi phượt.","年轻人喜欢自由旅行。"],
+["Tôi muốn đi phượt ở miền Bắc.","我想在北越自由旅行。"],
+["Khi đi phượt, hãy chuẩn bị cẩn thận.","自由旅行时，请认真准备。"]
+]],
+["đi bộ","步行、散步","đi（走）＋ bộ（步）",[
+["Tôi đi bộ mỗi buổi sáng.","我每天早上散步。"],
+["Nhà tôi gần công ty nên tôi đi bộ đi làm.","我家离公司很近，所以我步行上班。"],
+["Đi bộ là một hoạt động đơn giản.","散步是一项简单的活动。"]
+]],
+["tập dưỡng sinh","练习养生运动","tập（练习）＋ dưỡng sinh（养生）",[
+["Bà tôi thường tập dưỡng sinh.","我奶奶经常练习养生运动。"],
+["Nhiều người cao tuổi tập dưỡng sinh ở công viên.","许多老年人在公园练习养生运动。"],
+["Họ tập dưỡng sinh vào sáng sớm.","他们在清晨练习养生运动。"]
+]],
+["câu lạc bộ","俱乐部","câu lạc bộ（固定词组）",[
+["Tôi tham gia câu lạc bộ tiếng Việt.","我参加越南语俱乐部。"],
+["Công ty có một câu lạc bộ bóng đá.","公司有一个足球俱乐部。"],
+["Bạn muốn tham gia câu lạc bộ nào?","你想参加哪个俱乐部？"]
+]],
+["nghệ thuật truyền thống","传统艺术","nghệ thuật（艺术）＋ truyền thống（传统）",[
+["Tôi thích nghệ thuật truyền thống Việt Nam.","我喜欢越南传统艺术。"],
+["Chèo là một loại hình nghệ thuật truyền thống.","嘲剧是一种传统艺术形式。"],
+["Chúng tôi muốn tìm hiểu nghệ thuật truyền thống.","我们想了解传统艺术。"]
+]],
+["rảnh rỗi","空闲","rảnh（有空）＋ rỗi（闲）",[
+["Khi rảnh rỗi, tôi thường đọc sách.","空闲时，我经常看书。"],
+["Bạn làm gì khi rảnh rỗi?","你有空时做什么？"],
+["Tôi không có nhiều thời gian rảnh rỗi.","我没有很多空闲时间。"]
+]],
+["thiết yếu","必要的、基本的","thiết yếu（整体词义：不可缺少）",[
+["Giải trí là một nhu cầu thiết yếu.","娱乐是一种基本需求。"],
+["Nước sạch rất thiết yếu đối với con người.","清洁用水对人类非常重要。"],
+["Nghỉ ngơi là điều thiết yếu.","休息是必不可少的。"]
+]],
+["nhu cầu","需求","nhu（需）＋ cầu（求）",[
+["Mỗi người có nhu cầu giải trí khác nhau.","每个人都有不同的娱乐需求。"],
+["Nhu cầu du lịch ngày càng tăng.","旅游需求不断增加。"],
+["Công ty cần hiểu nhu cầu của nhân viên.","公司需要了解员工的需求。"]
+]],
+["kỹ năng sống","生活技能","kỹ năng（技能）＋ sống（生活）",[
+["Trẻ em cần học kỹ năng sống.","儿童需要学习生活技能。"],
+["Đi dã ngoại giúp trẻ phát triển kỹ năng sống.","郊游有助于儿童发展生活技能。"],
+["Kỹ năng sống rất quan trọng.","生活技能非常重要。"]
+]],
+["ham mê","热衷、迷恋","ham（热衷）＋ mê（着迷）",[
+["Anh ấy ham mê bóng đá.","他热衷于足球。"],
+["Cô ấy ham mê âm nhạc.","她热爱音乐。"],
+["Không nên quá ham mê trò chơi điện tử.","不应该过度迷恋电子游戏。"]
+]],
+["nghiện game","沉迷游戏","nghiện（成瘾）＋ game（游戏）",[
+["Nghiện game có thể ảnh hưởng đến việc học.","沉迷游戏可能影响学习。"],
+["Gia đình lo lắng vì em ấy nghiện game.","家人因为他沉迷游戏而担心。"],
+["Cần giúp trẻ tránh nghiện game.","需要帮助儿童避免沉迷游戏。"]
+]],
+["mạng xã hội","社交媒体","mạng（网络）＋ xã hội（社会）",[
+["Tôi thường dùng mạng xã hội.","我经常使用社交媒体。"],
+["Mạng xã hội giúp mọi người giữ liên lạc.","社交媒体帮助人们保持联系。"],
+["Đừng dành quá nhiều thời gian cho mạng xã hội.","不要花太多时间在社交媒体上。"]
+]],
+["tác hại","危害","tác（作用）＋ hại（害）",[
+["Chúng ta cần hiểu tác hại của việc chơi game quá nhiều.","我们需要了解过度玩游戏的危害。"],
+["Thức khuya có nhiều tác hại.","熬夜有许多危害。"],
+["Bài đọc nói về tác hại của trò chơi trực tuyến.","阅读文章谈论网络游戏的危害。"]
+]],
+["cảnh báo","警告、提醒","cảnh（警）＋ báo（报）",[
+["Chuyên gia đã đưa ra nhiều cảnh báo.","专家已经提出许多警告。"],
+["Bác sĩ cảnh báo về tác hại của việc thiếu ngủ.","医生提醒人们注意睡眠不足的危害。"],
+["Chúng ta nên chú ý đến những cảnh báo này.","我们应该注意这些警告。"]
+]],
+["giảm căng thẳng","减轻压力","giảm（减少）＋ căng thẳng（紧张、压力）",[
+["Nghe nhạc giúp tôi giảm căng thẳng.","听音乐帮助我减轻压力。"],
+["Tôi đi bộ để giảm căng thẳng.","我散步来减轻压力。"],
+["Nghỉ ngơi có thể giúp giảm căng thẳng.","休息可以帮助减轻压力。"]
+]],
+["thị lực","视力","thị（视）＋ lực（力）",[
+["Tôi muốn kiểm tra thị lực.","我想检查视力。"],
+["Thị lực của anh ấy không tốt lắm.","他的视力不太好。"],
+["Hãy bảo vệ thị lực của mình.","请保护自己的视力。"]
+]],
+["sa sút","下降、退步","sa sút（整体词义：变差）",[
+["Kết quả học tập của em ấy sa sút.","他的学习成绩下降了。"],
+["Sức khỏe của ông ấy có dấu hiệu sa sút.","他的健康状况有下降的迹象。"],
+["Tôi không muốn kết quả học tập sa sút.","我不希望学习成绩下降。"]
+]],
+["hòa nhập","融入","hòa（和）＋ nhập（入）",[
+["Tôi muốn hòa nhập với cuộc sống ở Việt Nam.","我想融入越南的生活。"],
+["Cô ấy nhanh chóng hòa nhập với đồng nghiệp.","她很快融入同事群体。"],
+["Học tiếng Việt giúp tôi dễ hòa nhập hơn.","学习越南语让我更容易融入。"]
+]],
+["áp lực","压力","áp（压）＋ lực（力）",[
+["Công việc của tôi có nhiều áp lực.","我的工作有很多压力。"],
+["Tôi nghe nhạc để giải tỏa áp lực.","我听音乐来缓解压力。"],
+["Học sinh cũng có áp lực trong học tập.","学生在学习上也有压力。"]
+]],
+["trải nghiệm","体验、经历","trải（经历）＋ nghiệm（验）",[
+["Đó là một trải nghiệm tuyệt vời.","那是一次很棒的体验。"],
+["Tôi muốn trải nghiệm văn hóa Việt Nam.","我想体验越南文化。"],
+["Chuyến đi mang lại nhiều trải nghiệm mới.","这次旅行带来了许多新体验。"]
+]],
+["khu nghỉ dưỡng","度假村","khu（区域）＋ nghỉ dưỡng（休养度假）",[
+["Chúng tôi nghỉ ở một khu nghỉ dưỡng.","我们住在一个度假村。"],
+["Khu nghỉ dưỡng này có nhiều hoạt động giải trí.","这个度假村有许多娱乐活动。"],
+["Cuối tuần tôi muốn đến khu nghỉ dưỡng.","周末我想去度假村。"]
+]],
+["tốn kém","花费多、昂贵","tốn（耗费）＋ kém（固定搭配）",[
+["Chuyến du lịch này khá tốn kém.","这次旅游花费相当高。"],
+["Đi bộ là hoạt động không tốn kém.","散步是不太花钱的活动。"],
+["Tuy chuyến đi tốn kém nhưng rất thú vị.","虽然旅行花费高，但是很有趣。"]
+]]
+];
+
+const wordCulture = [
+["Nhiều người Việt thích gặp bạn bè để giải trí vào cuối tuần.","许多越南人喜欢在周末和朋友见面娱乐。"],
+["Các công ty có thể tổ chức hoạt động tập thể cho nhân viên.","公司可以为员工组织团体活动。"],
+["Xem ti vi và nghe nhạc là những hình thức giải trí quen thuộc.","看电视和听音乐是常见的娱乐方式。"],
+["Nhiều người tập thể dục ở công viên vào sáng sớm.","许多人清晨在公园运动。"],
+["Xem ti vi cùng gia đình là một cách thư giãn.","和家人一起看电视是一种放松方式。"],
+["Nhạc Trịnh là một dòng nhạc được nhiều người Việt yêu thích.","郑公山的音乐受到许多越南人的喜爱。"],
+["Từ web được sử dụng phổ biến trong giao tiếp.","web 是越南日常交流中的常用外来词。"],
+["Zalo là một ứng dụng nhắn tin quen thuộc ở Việt Nam.","Zalo 是越南常见的通讯软件。"],
+["Game là một từ tiếng Anh được dùng trong tiếng Việt.","game 是越南语中常用的英语外来词。"],
+["Đi dã ngoại là một hoạt động phù hợp với gia đình và bạn bè.","郊游适合家人及朋友一起进行。"],
+["Việt Nam có nhiều điểm du lịch thiên nhiên và văn hóa.","越南有许多自然及文化旅游景点。"],
+["Bóng đá là môn thể thao được nhiều người Việt yêu thích.","足球是许多越南人喜爱的运动。"],
+["Nhiều gia đình miền Bắc thích trồng hoa vào dịp Tết.","许多北越家庭喜欢在春节期间种花。"],
+["Cây cảnh thường được dùng để trang trí nhà cửa.","观赏植物经常用于装饰房屋。"],
+["Xếp lego là một trò chơi sáng tạo.","拼乐高是一种具有创造性的游戏。"],
+["Đọc báo là một thói quen của nhiều người cao tuổi.","阅读报纸是许多老年人的习惯。"],
+["Công viên là nơi sinh hoạt cộng đồng quen thuộc.","公园是常见的社区活动场所。"],
+["Các trung tâm thương mại thường có rạp chiếu phim.","购物中心通常设有电影院。"],
+["Đi phượt thường được dùng để nói về những chuyến đi tự túc.","đi phượt 通常指自行安排的旅行。"],
+["Người dân Hà Nội thường đi bộ quanh hồ vào sáng sớm.","河内居民经常清晨在湖边散步。"],
+["Tập dưỡng sinh khá phổ biến trong các nhóm người cao tuổi.","养生运动在老年群体中较为常见。"],
+["Câu lạc bộ giúp những người có cùng sở thích gặp nhau.","俱乐部让有相同兴趣的人相聚。"],
+["Chèo và múa rối nước là những loại hình nghệ thuật truyền thống.","嘲剧和水上木偶戏是传统艺术形式。"],
+["Khi rảnh rỗi, nhiều người thích đi uống cà phê với bạn bè.","空闲时，许多人喜欢和朋友喝咖啡。"],
+["Nghỉ ngơi và giải trí là những nhu cầu thiết yếu.","休息和娱乐是基本需求。"],
+["Nhu cầu giải trí thay đổi theo độ tuổi và sở thích.","娱乐需求随着年龄和兴趣而变化。"],
+["Hoạt động tập thể có thể giúp trẻ học kỹ năng sống.","团体活动可以帮助儿童学习生活技能。"],
+["Ham mê có thể mang nghĩa tích cực hoặc tiêu cực tùy ngữ cảnh.","ham mê 根据语境可以表示热爱或过度迷恋。"],
+["Nên cân bằng thời gian chơi game và học tập.","应该平衡游戏与学习时间。"],
+["Mạng xã hội thường được dùng để chia sẻ hình ảnh và thông tin.","社交媒体常用于分享照片及信息。"],
+["Tác hại thường được dùng khi nói về ảnh hưởng tiêu cực.","tác hại 常用于描述负面影响。"],
+["Cảnh báo là từ thường gặp trong các bản tin.","cảnh báo 是新闻报道中的常见词。"],
+["Nhiều người chọn đi bộ hoặc nghe nhạc để thư giãn.","许多人选择散步或听音乐来放松。"],
+["Khi làm việc với máy tính, nên cho mắt nghỉ ngơi.","使用电脑工作时，应该让眼睛休息。"],
+["Sa sút thường đi với sức khỏe hoặc kết quả học tập.","sa sút 常与健康状况或学习成绩搭配。"],
+["Học ngôn ngữ địa phương giúp người nước ngoài hòa nhập.","学习当地语言有助于外国人融入生活。"],
+["Giải trí hợp lý giúp cân bằng công việc và cuộc sống.","合理娱乐有助于平衡工作与生活。"],
+["Du lịch là một cách để có thêm trải nghiệm văn hóa.","旅游是一种增加文化体验的方式。"],
+["Khu nghỉ dưỡng thường có dịch vụ ăn uống và giải trí.","度假村通常提供餐饮及娱乐服务。"],
+["Tốn kém thường dùng khi nói về chi phí hoặc nguồn lực.","tốn kém 常用于描述金钱或资源的耗费。"]
+];
+
+const grammar = [
+["đến nỗi","以至于","强调程度很高，导致某种结果。",[
+["Tôi mệt đến nỗi ngủ quên.","我累得睡过头了。"],
+["Bộ phim buồn đến nỗi cô ấy khóc.","电影悲伤得让她哭了。"],
+["Anh ấy bận đến nỗi không có thời gian ăn trưa.","他忙得没有时间吃午餐。"]
+]],
+["đến mức","达到……程度","强调程度，后面通常说明具体结果。",[
+["Cô ấy thích nghe nhạc đến mức thuộc rất nhiều bài hát.","她喜欢音乐到会唱许多歌曲的程度。"],
+["Anh ấy vui đến mức không ngủ được.","他高兴得睡不着。"],
+["Tôi bận đến mức không có thời gian nghỉ ngơi.","我忙得没有时间休息。"]
+]],
+["ạ","礼貌语气词","常用于晚辈对长辈、学生对老师或礼貌交流。",[
+["Em chào cô ạ.","老师您好。"],
+["Vâng ạ.","好的。"],
+["Em hiểu rồi ạ.","我明白了。"]
+]],
+["à","疑问、突然想起","句尾可表示确认，句首可表示突然想起。",[
+["Bạn thích xem phim à?","你喜欢看电影啊？"],
+["Cậu chưa ăn cơm à?","你还没吃饭吗？"],
+["À, tôi nhớ ra rồi.","啊，我想起来了。"]
+]],
+["á","惊讶、确认","常见于口语，表示惊讶或确认听到的信息。",[
+["Mười điểm á?","十分啊？"],
+["Ngày mai á?","明天啊？"],
+["Cậu đi một mình á?","你一个人去啊？"]
+]],
+["nhỉ","呢、对吧","用于征求认同、自问或表达感想。",[
+["Hôm nay trời đẹp nhỉ?","今天天气真好，对吧？"],
+["Sao anh ấy chưa đến nhỉ?","他怎么还没来呢？"],
+["Bộ phim này hay nhỉ?","这部电影很好看，对吧？"]
+]],
+["nhé","吧、哦","使建议、请求或约定更加亲切。",[
+["Cuối tuần đi xem phim nhé!","周末去看电影吧！"],
+["Bạn nhớ đến đúng giờ nhé!","你记得准时来哦！"],
+["Mai gặp lại nhé!","明天见哦！"]
+]],
+["hả / hở","吗、啊","口语疑问词，需注意对象及礼貌程度。",[
+["Cậu đang chơi game hả?","你正在玩游戏啊？"],
+["Mẹ đi đâu rồi hả chị?","妈妈去哪里了，姐姐？"],
+["Em chưa làm xong bài tập hở?","你还没做完作业吗？"]
+]],
+["Tuy… nhưng…","虽然……但是……","表示两个分句之间的转折关系。",[
+["Tuy tôi rất bận nhưng tôi vẫn đi học.","虽然我很忙，但是仍然去上课。"],
+["Tuy vé hơi đắt nhưng bộ phim rất hay.","虽然票有点贵，但是电影很好看。"],
+["Tuy trời mưa nhưng chúng tôi vẫn đi chơi.","虽然下雨，但是我们还是出去玩。"]
+]],
+["Mặc dù… nhưng…","尽管……但是……","与 Tuy… nhưng… 类似，也可将让步分句放在后面。",[
+["Mặc dù rất mệt nhưng tôi vẫn đến lớp.","虽然很累，但是我还是来上课。"],
+["Mặc dù đường xa nhưng chúng tôi vẫn muốn đi.","尽管路途遥远，我们还是想去。"],
+["Bộ phim khá hay, mặc dù hơi dài.","这部电影相当好看，虽然有点长。"]
+]],
+["Vậy mà","然而、竟然","表示结果与原来的预期不一致。",[
+["Tôi đã nhắc anh ấy nhiều lần. Vậy mà anh ấy vẫn quên.","我提醒过他很多次，然而他还是忘了。"],
+["Trời rất lạnh. Vậy mà họ vẫn đi bơi.","天气很冷，然而他们还是去游泳。"],
+["Tôi đã học rất chăm chỉ. Vậy mà kết quả vẫn chưa tốt.","我已经很努力学习了，然而成绩还是不太好。"]
+]],
+["Thế mà","然而、却","表示意外的转折，口语中很常见。",[
+["Tôi nghĩ bộ phim rất hay. Thế mà nó lại khá chán.","我以为电影很好看，然而却相当无聊。"],
+["Anh ấy nói sẽ đến sớm. Thế mà bây giờ vẫn chưa đến.","他说会早点来，然而现在还没到。"],
+["Tôi đã giải thích rất kỹ. Thế mà cậu ấy vẫn chưa hiểu.","我已经解释得很仔细了，然而他还是不明白。"]
+]]
+];
+
+const dialogues = [
+["周末娱乐 · Giải trí cuối tuần",[
+["A","Cuối tuần này cậu có rảnh không?","这个周末你有空吗？"],
+["B","Có. Cậu định làm gì thế?","有。你打算做什么？"],
+["A","Chúng mình đi xem phim nhé!","我们一起去看电影吧！"],
+["B","Hay đấy! Mấy giờ thì đi?","好啊！几点去？"],
+["A","Khoảng ba giờ chiều nhé!","下午三点左右吧！"],
+["B","Ừ, hẹn gặp cậu!","好，回头见！"]
+]],
+["学习与游戏 · Học tập và chơi game",[
+["弟弟","Chị ơi, hôm nay em được điểm cao ạ.","姐姐，今天我得了高分。"],
+["姐姐","Thật à? Em được mấy điểm?","真的吗？你得了几分？"],
+["弟弟","Em được mười điểm. Cho em chơi game nhé!","我得了十分。让我玩游戏吧！"],
+["姐姐","Được, nhưng đừng chơi quá lâu.","可以，但是不要玩太久。"],
+["弟弟","Vâng ạ. Em chỉ chơi ba mươi phút thôi.","好的。我只玩三十分钟。"],
+["姐姐","Nhớ giữ lời hứa nhé!","记得遵守承诺哦！"]
+]],
+["旅游经历 · Trải nghiệm du lịch",[
+["A","Chuyến du lịch vừa rồi thế nào?","刚才那次旅游怎么样？"],
+["B","Rất vui. Chúng tôi đã đi dã ngoại ở Mai Châu.","非常开心。我们去了梅州郊游。"],
+["A","Ở đó có nhiều hoạt động giải trí không?","那里有很多娱乐活动吗？"],
+["B","Có. Chúng tôi đi bộ, đạp xe và chụp ảnh.","有。我们散步、骑车和拍照。"],
+["A","Chuyến đi có tốn kém không?","这次旅行花费高吗？"],
+["B","Tuy hơi tốn kém nhưng đó là một trải nghiệm tuyệt vời.","虽然有点贵，但那是一次很棒的体验。"]
+]]
+];
+
+const culture = [
+["北越休闲活动","Hoạt động giải trí ở miền Bắc",[
+["Nhiều người thích đi bộ ở công viên hoặc quanh hồ.","许多人喜欢在公园或湖边散步。"],
+["Vào cuối tuần, các gia đình có thể đi dã ngoại ở ngoại thành.","周末，家庭可以到郊区郊游。"]
+]],
+["传统艺术","Nghệ thuật truyền thống",[
+["Múa rối nước là một loại hình nghệ thuật truyền thống của Việt Nam.","水上木偶戏是越南传统艺术形式之一。"],
+["Chèo gắn liền với văn hóa dân gian miền Bắc.","嘲剧与北越民间文化密切相关。"]
+]],
+["越南社交习惯","Thói quen giao tiếp",[
+["Nhiều bạn trẻ dùng Zalo để giữ liên lạc với bạn bè.","许多年轻人使用Zalo与朋友保持联系。"],
+["Đi uống cà phê cùng bạn bè là một hoạt động giải trí quen thuộc.","和朋友一起喝咖啡是一种常见娱乐活动。"]
+]],
+["不同年龄的娱乐方式","Giải trí theo độ tuổi",[
+["Trẻ em có thể chơi lego hoặc tham gia các hoạt động ngoài trời.","儿童可以拼乐高或参加户外活动。"],
+["Nhiều người cao tuổi thích đi bộ và tập dưỡng sinh.","许多老年人喜欢散步和练习养生运动。"]
+]],
+["礼貌语气词","Cách dùng từ tình thái",[
+["Khi nói chuyện với thầy cô, học sinh thường dùng từ ạ.","学生和老师说话时，经常使用礼貌语气词ạ。"],
+["Từ nhé thường làm cho lời đề nghị trở nên thân mật hơn.","nhé 通常使建议更加亲切。"]
+]]
+];
+
+const reading = [
+["Giải trí là một nhu cầu quan trọng của con người.","娱乐是人类的一项重要需求。","Giải trí（娱乐） là（是） một（一项） nhu cầu（需求） quan trọng（重要的） của（的） con người（人类）."],
+["Mỗi người có những sở thích khác nhau.","每个人都有不同的兴趣爱好。","Mỗi（每个） người（人） có（有） những（一些） sở thích（兴趣爱好） khác nhau（不同的）."],
+["Một số người thích đọc sách, nghe nhạc hoặc xem phim.","有些人喜欢看书、听音乐或看电影。","Một số（一些） người（人） thích（喜欢） đọc sách（看书）, nghe nhạc（听音乐） hoặc（或者） xem phim（看电影）."],
+["Trong khi đó, nhiều người thích chơi thể thao và đi dã ngoại.","与此同时，许多人喜欢运动和郊游。","Trong khi đó（与此同时）, nhiều（许多） người（人） thích（喜欢） chơi thể thao（运动） và（和） đi dã ngoại（去郊游）."],
+["Các hoạt động giải trí có thể giúp chúng ta giảm căng thẳng.","娱乐活动可以帮助我们减轻压力。","Các（各种） hoạt động（活动） giải trí（娱乐） có thể（可以） giúp（帮助） chúng ta（我们） giảm（减轻） căng thẳng（压力）."],
+["Tuy nhiên, chơi game quá nhiều có thể ảnh hưởng đến việc học và công việc.","然而，过度玩游戏可能影响学习及工作。","Tuy nhiên（然而）, chơi game（玩游戏） quá nhiều（太多） có thể（可能） ảnh hưởng đến（影响） việc học（学习） và（和） công việc（工作）."],
+["Chúng ta nên cân bằng thời gian làm việc, học tập và nghỉ ngơi.","我们应该平衡工作、学习和休息的时间。","Chúng ta（我们） nên（应该） cân bằng（平衡） thời gian（时间） làm việc（工作）, học tập（学习） và（和） nghỉ ngơi（休息）."],
+["Giải trí hợp lý giúp cuộc sống trở nên vui vẻ hơn.","合理娱乐使生活更加愉快。","Giải trí（娱乐） hợp lý（合理的） giúp（帮助） cuộc sống（生活） trở nên（变得） vui vẻ（愉快） hơn（更加）."]
+];
+
+const quiz = [
+["giải trí 的意思是什么？",["工作","娱乐","购物"],1,"giải trí 表示娱乐、消遣。"],
+["哪个词表示郊游？",["đi dã ngoại","đọc sách","nghe nhạc"],0,"đi dã ngoại 表示去郊游。"],
+["rảnh rỗi 是什么意思？",["忙碌","疲倦","空闲"],2,"rảnh rỗi 表示空闲。"],
+["哪个词表示社交媒体？",["câu lạc bộ","mạng xã hội","công viên"],1,"mạng xã hội 表示社交媒体。"],
+["哪个词表示危害？",["tác hại","nhu cầu","trải nghiệm"],0,"tác hại 表示危害。"],
+["Em chào cô ___.",["nhỉ","hả","ạ"],2,"对老师使用 ạ 表示礼貌。"],
+["Cuối tuần đi xem phim ___!",["nhé","á","ạ"],0,"nhé 可以使建议更加亲切。"],
+["Hôm nay trời đẹp ___?",["ạ","nhỉ","đến mức"],1,"nhỉ 可以征求认同。"],
+["Tôi mệt ___ ngủ quên.",["tuy","nhưng","đến nỗi"],2,"đến nỗi 表示程度及结果。"],
+["___ trời mưa nhưng chúng tôi vẫn đi chơi.",["Tuy","Vậy mà","Thế mà"],0,"Tuy… nhưng… 表示让步转折。"],
+["Mặc dù rất bận ___ tôi vẫn đi học.",["nên","nhưng","vì"],1,"Mặc dù… nhưng… 表示虽然……但是……。"],
+["Tôi đã nhắc anh ấy. ___ anh ấy vẫn quên.",["Do đó","Bởi vậy","Vậy mà"],2,"Vậy mà 表示出乎预期的转折。"],
+["thị lực 的意思是什么？",["视力","听力","压力"],0,"thị lực 表示视力。"],
+["hòa nhập 是什么意思？",["休息","融入","警告"],1,"hòa nhập 表示融入。"],
+["哪个词表示减轻压力？",["chơi game","tốn kém","giảm căng thẳng"],2,"giảm căng thẳng 表示减轻压力。"],
+["khu nghỉ dưỡng 是什么？",["度假村","电影院","学校"],0,"khu nghỉ dưỡng 表示度假村。"],
+["哪个词表示拼乐高？",["trồng hoa","xếp lego","đi bộ"],1,"xếp lego 表示拼搭乐高积木。"],
+["Tôi nghĩ phim rất hay. ___ phim lại khá chán.",["Do đó","Bởi vậy","Thế mà"],2,"Thế mà 表示与预期相反。"],
+["trải nghiệm 是什么意思？",["体验","需求","警告"],0,"trải nghiệm 表示体验、经历。"],
+["tốn kém 是什么意思？",["便宜","花费多","空闲"],1,"tốn kém 表示花费较多。"]
+];
+
+const listening = [
+["Cuối tuần này chúng tôi sẽ đi dã ngoại.","他们这个周末要做什么？",["看书","郊游","上课"],1],
+["Bố tôi thích trồng hoa.","爸爸喜欢做什么？",["种花","踢足球","玩游戏"],0],
+["Tôi thường nghe nhạc để giảm căng thẳng.","说话者为什么听音乐？",["学习","工作","减轻压力"],2],
+["Mặc dù rất bận nhưng tôi vẫn đến lớp.","说话者虽然忙碌，但仍然做什么？",["旅游","来上课","看电影"],1],
+["Em chỉ chơi game ba mươi phút thôi.","说话者只玩多久游戏？",["30分钟","15分钟","60分钟"],0],
+["Bà tôi thường tập dưỡng sinh vào buổi sáng.","奶奶早上通常做什么？",["看电影","打篮球","练习养生运动"],2],
+["Tôi muốn tham gia câu lạc bộ tiếng Việt.","说话者想参加什么？",["越南语俱乐部","足球俱乐部","音乐俱乐部"],0],
+["Tuy vé hơi đắt nhưng bộ phim rất hay.","电影有什么缺点？",["太长","票有点贵","不好看"],1],
+["Anh ấy nói sẽ đến sớm. Thế mà vẫn chưa đến.","实际情况是什么？",["已经到了","提前到了","还没到"],2],
+["Chuyến đi mang lại nhiều trải nghiệm mới.","旅行带来了什么？",["新的体验","工作压力","学习退步"],0]
+];
+
+const speaking = [
+["Bạn thích hoạt động giải trí nào nhất?","你最喜欢哪一种娱乐活动？"],
+["Khi rảnh rỗi, bạn thường làm gì?","你空闲时通常做什么？"],
+["Theo bạn, giải trí thụ động hay giải trí có tính vận động tốt hơn?","你认为被动娱乐还是运动型娱乐更好？"],
+["Bạn có lời khuyên gì cho những người chơi game quá nhiều?","你对过度玩游戏的人有什么建议？"]
+];
+
+const KEY="bellwether_lesson03_v12";
+let saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+try{
+ saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||"{}"));
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+}
+
+let tab="words",index=0,flipped=false,showGloss=true;
+let speed=1,currentAudio=null,playToken=0;
+let manifest=null,manifestPromise=null;
+let quizIndex=0,listenIndex=0,wrongMode=false;
+let reviewList=[],reviewAnswers={};
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function sound(text){
+ return `<button class="audio-btn" data-say="${esc(text)}"
+ onclick="event.stopPropagation();speak(this.dataset.say)">🔊</button>`;
+}
+
+function bilingual(v,c){
+ return `<div class="vn">${esc(v)} ${sound(v)}</div>
+ <div class="cn">${esc(c)}</div>`;
+}
+
+function audioStatus(s){
+ document.getElementById("audioStatus").textContent=s;
+}
+
+function loadManifest(){
+ if(!manifestPromise){
+ manifestPromise=fetch("./audio03/manifest.json",{cache:"no-cache"})
+ .then(r=>{
+ if(!r.ok)throw new Error("音频资料库尚未部署");
+ return r.json();
+ }).then(m=>{manifest=m;return m;})
+ .catch(e=>{manifestPromise=null;throw e;});
+ }
+ return manifestPromise;
+}
+
+function stopAudio(show=true){
+ playToken++;
+ if(currentAudio){
+ currentAudio.pause();
+ currentAudio=null;
+ }
+ if(show)audioStatus("■ 已停止播放");
+}
+
+function setSpeed(s){
+ speed=s;
+ if(currentAudio)currentAudio.playbackRate=s;
+ document.querySelectorAll("[data-speed]").forEach(b=>{
+ b.classList.toggle("active",Number(b.dataset.speed)===s);
+ });
+}
+
+async function playOne(text,token){
+ if(!manifest)await loadManifest();
+ if(token!==playToken)return false;
+ const voice=document.getElementById("voice").value;
+ const key=text.normalize("NFC").trim();
+ const file=manifest[voice]?.[key];
+ if(!file)throw new Error("该句音频尚未生成");
+ const a=new Audio("./audio03/"+encodeURIComponent(file));
+ currentAudio=a;
+ a.playbackRate=speed;
+ if("preservesPitch" in a)a.preservesPitch=true;
+ audioStatus("🔊 正在播放");
+ return new Promise((resolve,reject)=>{
+ a.onended=()=>resolve(true);
+ a.onpause=()=>resolve(false);
+ a.onerror=()=>reject(new Error("音频加载失败"));
+ a.play().catch(reject);
+ });
+}
+
+async function speak(text){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ const done=await playOne(text,token);
+ if(done&&token===playToken)audioStatus("✓ 播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+async function playDialogue(i){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ for(const line of dialogues[i][1]){
+ if(token!==playToken)return;
+ const done=await playOne(line[1],token);
+ if(!done)return;
+ await new Promise(r=>setTimeout(r,450));
+ }
+ if(token===playToken)audioStatus("✓ 整段对话播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+const tabs=[
+ ["words","📚 单字"],
+ ["grammar","📝 文法"],
+ ["dialogue","💬 对话"],
+ ["culture","🇻🇳 文化"],
+ ["reading","📖 阅读"],
+ ["listening","🎧 听力"],
+ ["quiz","✏️ 测验"],
+ ["wrong","🔁 错题"],
+ ["writing","✍️ 口语写作"],
+ ["progress","📊 进度"]
+];
+
+function changeTab(t){
+ stopAudio(false);
+ tab=t;flipped=false;
+ if(t==="quiz"){wrongMode=false;quizIndex=0;}
+ if(t==="wrong"){
+ wrongMode=true;
+ reviewList=[...saved.wrong];
+ reviewAnswers={};
+ quizIndex=0;
+ }
+ render();
+}
+
+function render(){
+ document.getElementById("nav").innerHTML=tabs.map(t=>
+ `<button class="${tab===t[0]?"active":""}"
+ onclick="changeTab('${t[0]}')">${t[1]}</button>`
+ ).join("");
+ const views={
+ words:renderWords,grammar:renderGrammar,
+ dialogue:renderDialogue,culture:renderCulture,
+ reading:renderReading,listening:renderListening,
+ quiz:renderQuiz,wrong:renderQuiz,
+ writing:renderWriting,progress:renderProgress
+ };
+ document.getElementById("content").innerHTML=views[tab]();
+}
+
+function flip(){flipped=!flipped;render();}
+
+function move(n){
+ stopAudio(false);
+ index=(index+n+words.length)%words.length;
+ flipped=false;render();
+}
+
+function randomWord(){
+ let n=index;
+ while(n===index)n=Math.floor(Math.random()*words.length);
+ index=n;flipped=false;stopAudio(false);render();
+}
+
+function markWord(known){
+ saved.known=saved.known.filter(n=>n!==index);
+ if(known)saved.known.push(index);
+ save();move(1);
+}
+
+function renderWords(){
+ const w=words[index];
+ const percent=Math.round(saved.known.length/words.length*100);
+ return `<div class="panel">
+ <h2>📚 Từ vựng · 单字学习</h2>
+ <div>第 ${index+1} / ${words.length} 个单字
+ · 已掌握 ${saved.known.length} 个</div>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <div class="flashcard" onclick="flip()" role="button" tabindex="0"
+ onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();flip()}">
+ ${!flipped?`
+ <div class="front">
+ <div class="small">TIẾNG VIỆT</div>
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <p>🔄 点击翻卡查看答案</p>
+ ${saved.known.includes(index)?"<span>✓ 已掌握</span>":""}
+ </div>`:`
+ <div class="center">
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <h2>${esc(w[1])}</h2>
+ <div>${esc(w[2])}</div>
+ </div>
+ <h3>Ví dụ · 三个例句</h3>
+ ${w[3].map((e,i)=>`<div class="example">
+ <div class="small">例句 ${i+1}</div>
+ ${bilingual(e[0],e[1])}</div>`).join("")}
+ <div class="culture">
+ <strong>Văn hóa · 文化说明</strong>
+ ${bilingual(wordCulture[index][0],wordCulture[index][1])}
+ </div>
+ <div class="center small">点击空白处翻回正面</div>
+ `}
+ </div>
+ <div class="controls" style="margin-top:16px">
+ <button onclick="move(-1)">← 上一个</button>
+ <button class="primary" onclick="flip()">🔄 翻卡</button>
+ <button onclick="move(1)">下一个 →</button>
+ <button onclick="randomWord()">🔀 随机</button>
+ </div>
+ <div class="controls" style="margin-top:12px">
+ <button class="bad" onclick="markWord(false)">✗ 继续复习</button>
+ <button class="good" onclick="markWord(true)">✓ 已掌握</button>
+ </div></div>`;
+}
+
+function renderGrammar(){
+ return `<h2>📝 Ngữ pháp · 文法</h2>`+
+ grammar.map((g,i)=>`<div class="card">
+ <h3>${i+1}. ${esc(g[0])}</h3>
+ <strong>${esc(g[1])}</strong>
+ <p>${esc(g[2])}</p>
+ ${g[3].map(e=>`<div class="example">${bilingual(e[0],e[1])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderDialogue(){
+ return `<h2>💬 Hội thoại · 情境对话</h2>`+
+ dialogues.map((d,i)=>`<div class="card">
+ <h3>${esc(d[0])}</h3>
+ <button class="primary" onclick="playDialogue(${i})">▶ 整段播放</button>
+ ${d[1].map(l=>`<div class="line">
+ <strong>${esc(l[0])}</strong>
+ ${bilingual(l[1],l[2])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderCulture(){
+ return `<h2>🇻🇳 Văn hóa · 娱乐文化</h2>`+
+ culture.map(c=>`<div class="card">
+ <h3>${esc(c[0])} · ${esc(c[1])}</h3>
+ ${c[2].map(e=>`<div class="example">${bilingual(e[0],e[1])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function toggleGloss(){
+ showGloss=!showGloss;render();
+}
+
+function renderReading(){
+ return `<div class="panel">
+ <h2>📖 Luyện đọc · 阅读训练</h2>
+ <h3>Giải trí và cuộc sống</h3>
+ <p class="small">依据教材第72、81–82页主题编写的原创阅读短文</p>
+ <div class="controls">
+ <button class="${showGloss?"active":""}" onclick="toggleGloss()">
+ ${showGloss?"✓ 逐词中文：开启":"逐词中文：关闭"}
+ </button></div>
+ ${reading.map(e=>`<div class="example">
+ <div class="gloss">${showGloss?
+ esc(e[2]).replace(/（[^）]*）/g,m=>'<span class="gloss-cn">'+m+'</span>'):
+ esc(e[0])}
+ ${sound(e[0])}</div>
+ ${showGloss?`<div class="cn">${esc(e[1])}</div>`:""}
+ </div>`).join("")}
+ <h3>阅读思考</h3>
+ <p>1. Giải trí có lợi ích gì?<br>娱乐有什么好处？</p>
+ <p>2. Chơi game quá nhiều có thể ảnh hưởng đến điều gì?<br>过度玩游戏可能影响什么？</p>
+ <p>3. Chúng ta nên cân bằng thời gian như thế nào?<br>我们应该如何平衡时间？</p>
+ </div>`;
+}
+
+function answerQuiz(id,n){
+ if(wrongMode)reviewAnswers[id]=n;
+ saved.quiz[id]=n;
+ if(n!==quiz[id][2]){
+ if(!saved.wrong.includes(id))saved.wrong.push(id);
+ }else{
+ saved.wrong=saved.wrong.filter(x=>x!==id);
+ }
+ save();render();
+}
+
+function moveQuiz(n){
+ const count=wrongMode?reviewList.length:quiz.length;
+ if(count)quizIndex=(quizIndex+n+count)%count;
+ render();
+}
+
+function restartQuiz(){
+ if(wrongMode){
+ reviewList=[...saved.wrong];
+ reviewAnswers={};
+ }else{saved.quiz={};}
+ quizIndex=0;save();render();
+}
+
+function renderQuiz(){
+ const ids=wrongMode?reviewList:quiz.map((q,i)=>i);
+ if(!ids.length)return `<div class="panel center">
+ <h2>🎉 暂无错题</h2>
+ <button onclick="changeTab('quiz')">开始测验</button></div>`;
+ const id=ids[quizIndex%ids.length];
+ const q=quiz[id];
+ const ans=wrongMode?reviewAnswers[id]:saved.quiz[id];
+ const done=ans!==undefined;
+ return `<div class="panel">
+ <h2>${wrongMode?"🔁 错题复习":"✏️ 随堂测验"}</h2>
+ <div>第 ${quizIndex+1} / ${ids.length} 题</div>
+ <h3>${esc(q[0])}</h3>
+ ${q[1].map((o,i)=>`<button
+ class="option ${done?(i===q[2]?"good":i===ans?"bad":""):""}"
+ onclick="answerQuiz(${id},${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}
+ ${done?`<div class="culture">
+ <strong>${ans===q[2]?"✓ 回答正确":"✗ 回答错误"}</strong>
+ <p>${esc(q[3])}</p></div>`:""}
+ <div class="controls">
+ <button onclick="moveQuiz(-1)">上一题</button>
+ <button onclick="moveQuiz(1)">下一题</button>
+ <button onclick="restartQuiz()">重新练习</button>
+ </div></div>`;
+}
+
+function answerListening(n){
+ saved.listen[listenIndex]=n;
+ save();render();
+}
+
+function moveListening(n){
+ stopAudio(false);
+ listenIndex=(listenIndex+n+listening.length)%listening.length;
+ render();
+}
+
+function renderListening(){
+ const q=listening[listenIndex];
+ const ans=saved.listen[listenIndex];
+ const done=ans!==undefined;
+ return `<div class="panel">
+ <h2>🎧 Luyện nghe · 听力训练</h2>
+ <p>第 ${listenIndex+1} / ${listening.length} 题</p>
+ <div class="center" style="padding:24px">
+ <button class="primary" data-say="${esc(q[0])}"
+ onclick="speak(this.dataset.say)">▶ 播放听力</button>
+ </div>
+ <h3>${esc(q[1])}</h3>
+ ${q[2].map((o,i)=>`<button
+ class="option ${done?(i===q[3]?"good":i===ans?"bad":""):""}"
+ onclick="answerListening(${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}
+ ${done?`<div class="culture">
+ ${ans===q[3]?"✓ 回答正确":"✗ 回答错误"}
+ <div>听力原文：</div>
+ <div class="vn">${esc(q[0])} ${sound(q[0])}</div>
+ </div>`:""}
+ <div class="controls">
+ <button onclick="moveListening(-1)">上一题</button>
+ <button onclick="moveListening(1)">下一题</button>
+ <button onclick="saved.listen={};listenIndex=0;save();render()">重新练习</button>
+ </div>
+ <p class="small">原创听力练习，非教材原版录音。</p>
+ </div>`;
+}
+
+function renderWriting(){
+ return `<div class="panel">
+ <h2>🗣 Luyện nói · 口语训练</h2>
+ ${speaking.map(e=>`<div class="line">${bilingual(e[0],e[1])}</div>`).join("")}
+ </div>
+ <div class="panel">
+ <h2>✍️ Luyện viết · 写作训练</h2>
+ <p>教材第89–90页：介绍最近一次旅游或郊游经历。</p>
+ <p>Thời gian và địa điểm · 时间与地点<br>
+ Người đi cùng · 同行人员<br>
+ Hoạt động giải trí · 娱乐活动<br>
+ Cảm xúc và trải nghiệm · 感受与体验<br>
+ Có muốn quay lại không? · 是否想再次前往</p>
+ <textarea placeholder="在这里输入越南文..."
+ oninput="saved.writing=this.value;save()">${esc(saved.writing)}</textarea>
+ <p class="small">写作内容自动保存在当前浏览器。</p>
+ </div>`;
+}
+
+function renderProgress(){
+ const correct=quiz.filter((q,i)=>saved.quiz[i]===q[2]).length;
+ const lc=listening.filter((q,i)=>saved.listen[i]===q[3]).length;
+ const percent=Math.round(saved.known.length/words.length*100);
+ return `<div class="panel">
+ <h2>📊 Tiến độ · 学习进度</h2>
+ <h3>单字掌握率：${percent}%</h3>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <p>已掌握单字：${saved.known.length} / ${words.length}</p>
+ <p>单字例句：${words.reduce((n,w)=>n+w[3].length,0)} 句</p>
+ <p>文法学习：${grammar.length} 组</p>
+ <p>情境对话：${dialogues.length} 组</p>
+ <p>测验正确：${correct} / ${quiz.length}</p>
+ <p>听力正确：${lc} / ${listening.length}</p>
+ <p>待复习错题：${saved.wrong.length}</p>
+ <button onclick="changeTab('wrong')">复习错题</button>
+ <button class="bad" onclick="resetProgress()">清除第三课记录</button>
+ <p class="small">第三课学习记录独立保存，不影响其他课程。</p>
+ </div>`;
+}
+
+function resetProgress(){
+ if(!confirm("确定清除第三课的学习记录吗？"))return;
+ stopAudio(false);
+ saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+ save();index=0;quizIndex=0;listenIndex=0;
+ reviewList=[];reviewAnswers={};render();
+}
+
+render();
+loadManifest().then(()=>{
+ audioStatus("✓ 音频资料库已就绪");
+}).catch(()=>{
+ audioStatus("音频尚未部署，请先使用文字学习功能。");
+});
+</script>
+</body>
+</html>
