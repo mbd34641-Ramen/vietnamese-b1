@@ -1,0 +1,96 @@
+
+name: Generate Lesson 03 and 04 Vietnamese Audio
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bellwether-b1-audio
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate Lesson ${{ matrix.lesson }} Audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lesson: ["03", "04"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Generate Vietnamese MP3
+        run: python generate_audio_b1.py ${{ matrix.lesson }}
+
+      - name: Upload generated audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio${{ matrix.lesson }}
+          path: audio${{ matrix.lesson }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish Lesson 03 and 04 Audio
+    needs: generate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout latest repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download Lesson 03 Audio
+        uses: actions/download-artifact@v4
+        with:
+          name: audio03
+          path: audio03/
+
+      - name: Download Lesson 04 Audio
+        uses: actions/download-artifact@v4
+        with:
+          name: audio04
+          path: audio04/
+
+      - name: Verify audio files
+        run: |
+          test -s audio03/manifest.json
+          test -s audio04/manifest.json
+          echo "Lesson 03 MP3 count:"
+          find audio03 -name "*.mp3" | wc -l
+          echo "Lesson 04 MP3 count:"
+          find audio04 -name "*.mp3" | wc -l
+
+      - name: Commit and publish audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add audio03/ audio04/
+
+          if git diff --cached --quiet; then
+            echo "No audio changes"
+          else
+            git commit -m "Generate Lesson 03 and 04 Vietnamese Audio"
+            git pull --rebase origin main
+            git push origin main
+          fi
