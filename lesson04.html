@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellWether | Bài 04 - Dịch vụ</title>
+<link rel="icon" href="./logo.gif">
+<style>
+:root{
+ --blue:#174d96;
+ --red:#e52238;
+ --light:#eef4fc;
+ --border:#dce5f1;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f3f6fb;color:#203047;
+ font-family:Arial,"Microsoft YaHei",sans-serif;
+ line-height:1.7;
+}
+header{
+ background:white;padding:20px;text-align:center;
+ border-top:5px solid var(--blue);
+}
+header img{width:250px;max-width:85%;height:auto}
+h1,h2,h3{line-height:1.4}
+h1{font-size:26px;margin:10px 0}
+h2{color:var(--blue)}
+.banner{
+ background:linear-gradient(120deg,#123d79,#2265b5);
+ color:white;text-align:center;padding:24px 15px;
+}
+.banner h2{color:white;margin:0;font-size:27px}
+.version{
+ display:inline-block;background:#ffffff25;
+ border-radius:20px;padding:3px 12px;font-size:12px;
+}
+main{max-width:960px;margin:auto;padding:16px}
+.panel,.card{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:20px;margin-bottom:16px;
+ box-shadow:0 3px 12px #174d9609;
+}
+button,a.btn,select{
+ font:inherit;border:1px solid var(--border);
+ border-radius:9px;padding:9px 14px;
+ background:white;color:var(--blue);
+ cursor:pointer;text-decoration:none;
+}
+button:hover,a.btn:hover{background:var(--light)}
+button.active,.primary{
+ background:var(--blue)!important;color:white!important;
+}
+button.good{background:#e5f6eb;color:#18733b}
+button.bad{background:#fce9ed;color:#b52235}
+button:disabled{opacity:.65;cursor:default}
+nav,.controls{
+ display:flex;flex-wrap:wrap;gap:8px;
+ justify-content:center;align-items:center;
+}
+nav{margin:16px 0}
+.small{font-size:13px;color:#66768b}
+.center{text-align:center}
+.vn{font-size:19px;font-weight:bold;color:var(--blue)}
+.cn{color:#536378;margin-top:3px}
+.flashcard{
+ background:linear-gradient(135deg,#edf4ff,#fff);
+ border:2px solid #c5d7f0;border-radius:18px;
+ min-height:280px;padding:24px;cursor:pointer;
+}
+.word{
+ font-size:36px;font-weight:bold;color:var(--blue);
+ overflow-wrap:anywhere;
+}
+.front{
+ min-height:230px;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+}
+.example{
+ background:white;border-left:4px solid var(--blue);
+ padding:12px;margin:12px 0;border-radius:8px;
+}
+.culture{
+ background:#fff6e7;border-radius:10px;
+ padding:14px;margin:12px 0;
+}
+.progress{
+ height:10px;background:#e5eaf2;
+ border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress div{height:100%;background:var(--blue)}
+.audio-btn{padding:4px 10px;font-size:14px;margin:5px}
+.status{
+ background:#eef4fc;padding:9px;border-radius:8px;
+ font-size:13px;margin-top:10px;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:8px 0;padding:12px;
+}
+.line{padding:12px 0;border-bottom:1px solid var(--border)}
+textarea{
+ width:100%;min-height:160px;padding:12px;
+ font:inherit;border:1px solid var(--border);
+ border-radius:10px;
+}
+.gloss{font-size:18px;line-height:2.3;color:#174d96}
+.gloss-cn{font-size:14px;color:#66768b;font-weight:normal}
+footer{
+ background:white;text-align:center;
+ padding:24px;color:#66768b;font-size:13px;
+}
+footer img{width:150px;max-width:80%}
+@media(max-width:600px){
+ main{padding:10px}
+ .panel,.card{padding:14px}
+ .word{font-size:29px}
+ .flashcard{padding:16px}
+ button,a.btn,select{padding:8px 10px;font-size:14px}
+ .banner h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="./logo.gif" alt="BellWether">
+<h1>大家来学越南语</h1>
+<div>Cùng nhau học tiếng Việt</div>
+</header>
+
+<div class="banner">
+<span class="version">B1 · V1.2</span>
+<h2>Bài 04 · Dịch vụ</h2>
+<div>第四课 · 服务</div>
+<div>教材第91–114页</div>
+</div>
+
+<main>
+
+<div class="controls">
+<a class="btn" href="./home.html">🏠 返回课程首页</a>
+<a class="btn" href="./lesson03.html">← 第三课</a>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<div class="controls">
+<strong>🎧 北越语音</strong>
+<select id="voice" onchange="stopAudio()">
+<option value="female">女声</option>
+<option value="male">男声</option>
+</select>
+<button data-speed="0.75" onclick="setSpeed(.75)">0.75x</button>
+<button data-speed="1" class="active" onclick="setSpeed(1)">1x</button>
+<button data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button>
+<button onclick="stopAudio()">■ 停止</button>
+</div>
+<div id="audioStatus" class="status">音频资料库等待部署</div>
+</div>
+
+<nav id="nav"></nav>
+<div id="content"></div>
+</main>
+
+<footer>
+<img src="./logo.gif" alt="BellWether">
+<div>BellWether · Vietnamese Learning Center</div>
+<div>大家来学越南语 · B1 V1.2</div>
+<div>教材主题复习与原创补充练习</div>
+</footer>
+
+<script>
+
+const words = [
+["dịch vụ","服务","dịch vụ（服务，固定词组）",[
+["Dịch vụ ở đây rất tốt.","这里的服务非常好。"],
+["Công ty chúng tôi cung cấp nhiều loại dịch vụ.","我们公司提供多种服务。"],
+["Dịch vụ này không chỉ tiện lợi mà còn tiết kiệm thời gian.","这项服务不仅方便，而且节省时间。"]
+]],
+["bưu chính","邮政","bưu（邮）＋ chính（政）",[
+["Tôi muốn sử dụng dịch vụ bưu chính.","我想使用邮政服务。"],
+["Dịch vụ bưu chính ngày càng phát triển.","邮政服务不断发展。"],
+["Công ty này hoạt động trong lĩnh vực bưu chính.","这家公司从事邮政领域的业务。"]
+]],
+["viễn thông","电信、远程通信","viễn（远）＋ thông（通）",[
+["Ngành viễn thông phát triển rất nhanh.","电信行业发展很快。"],
+["Tôi đang sử dụng dịch vụ viễn thông.","我正在使用电信服务。"],
+["Công ty cung cấp dịch vụ viễn thông cho khách hàng.","公司为客户提供电信服务。"]
+]],
+["giao thông","交通","giao（交）＋ thông（通）",[
+["Giao thông ở Hà Nội khá đông đúc.","河内交通相当拥挤。"],
+["Tôi thường sử dụng phương tiện giao thông công cộng.","我经常使用公共交通工具。"],
+["Giao thông thuận tiện giúp tiết kiệm thời gian.","便利的交通有助于节省时间。"]
+]],
+["vận tải","运输","vận（运）＋ tải（载）",[
+["Công ty này cung cấp dịch vụ vận tải.","这家公司提供运输服务。"],
+["Chi phí vận tải khá cao.","运输费用相当高。"],
+["Ngành vận tải có vai trò quan trọng.","运输行业具有重要作用。"]
+]],
+["đặt phòng","预订房间","đặt（预订）＋ phòng（房间）",[
+["Tôi muốn đặt phòng khách sạn.","我想预订酒店房间。"],
+["Anh đã đặt phòng chưa?","您已经订房了吗？"],
+["Chị có thể đặt phòng qua mạng.","您可以通过网络订房。"]
+]],
+["khách sạn","酒店","khách（客）＋ sạn（栈）",[
+["Tôi đang ở một khách sạn tại Hà Nội.","我住在河内的一家酒店。"],
+["Khách sạn này có wifi miễn phí.","这家酒店有免费无线网络。"],
+["Khách sạn không chỉ sạch mà còn rất tiện nghi.","酒店不仅干净，而且设施齐全。"]
+]],
+["đặt tour du lịch","预订旅游行程","đặt（预订）＋ tour（行程）＋ du lịch（旅游）",[
+["Tôi muốn đặt tour du lịch Hạ Long.","我想预订下龙湾旅游行程。"],
+["Bạn có thể đặt tour du lịch qua mạng.","你可以在网上预订旅游行程。"],
+["Chúng tôi vừa đặt tour du lịch cho cả gia đình.","我们刚为全家预订了旅游行程。"]
+]],
+["gửi điện hoa","订送鲜花","gửi（寄送）＋ điện hoa（鲜花递送服务）",[
+["Tôi muốn gửi điện hoa cho bạn tôi.","我想订送鲜花给朋友。"],
+["Chị ấy gửi điện hoa chúc mừng sinh nhật mẹ.","她订送鲜花祝妈妈生日快乐。"],
+["Dịch vụ gửi điện hoa rất tiện lợi.","鲜花递送服务非常方便。"]
+]],
+["chuyển phát","快递、寄送","chuyển（转运）＋ phát（发送）",[
+["Tôi muốn gửi hàng qua dịch vụ chuyển phát.","我想通过快递服务寄送物品。"],
+["Dịch vụ chuyển phát nhanh rất tiện lợi.","快速递送服务非常方便。"],
+["Công ty này có dịch vụ chuyển phát quốc tế.","这家公司有国际快递服务。"]
+]],
+["gửi email","发送电子邮件","gửi（发送）＋ email（电子邮件）",[
+["Tôi sẽ gửi email cho anh ngay.","我会马上给您发送电子邮件。"],
+["Chị đã gửi email cho khách hàng chưa?","您已经给客户发邮件了吗？"],
+["Viết báo cáo xong, tôi liền gửi email cho giám đốc.","写完报告后，我立即发邮件给经理。"]
+]],
+["lễ tân","前台接待","lễ（礼）＋ tân（宾）",[
+["Tôi muốn hỏi nhân viên lễ tân.","我想询问前台工作人员。"],
+["Nhân viên lễ tân rất nhiệt tình.","前台工作人员非常热情。"],
+["Anh hãy đến quầy lễ tân nhé.","请您到前台吧。"]
+]],
+["giặt là","洗衣熨烫","giặt（洗衣）＋ là（熨烫）",[
+["Khách sạn có dịch vụ giặt là không?","酒店有洗衣熨烫服务吗？"],
+["Tôi muốn sử dụng dịch vụ giặt là.","我想使用洗衣熨烫服务。"],
+["Dịch vụ giặt là ở đây khá tốt.","这里的洗衣熨烫服务相当好。"]
+]],
+["đổi ngoại tệ","兑换外币","đổi（兑换）＋ ngoại tệ（外币）",[
+["Tôi muốn đổi ngoại tệ.","我想兑换外币。"],
+["Ở đây có dịch vụ đổi ngoại tệ không?","这里有外币兑换服务吗？"],
+["Tôi sẽ đến ngân hàng để đổi ngoại tệ.","我将去银行兑换外币。"]
+]],
+["cho thuê","出租","cho（让、给）＋ thuê（租用）",[
+["Khách sạn có dịch vụ cho thuê xe máy.","酒店提供摩托车出租服务。"],
+["Ở đây có nhiều nhà cho thuê.","这里有许多房屋出租。"],
+["Công ty này cho thuê xe ô tô.","这家公司出租汽车。"]
+]],
+["xe buýt","公共汽车","xe（车辆）＋ buýt（公交）",[
+["Tôi thường đi làm bằng xe buýt.","我经常乘公共汽车上班。"],
+["Đi xe buýt mất khoảng ba mươi phút.","乘公共汽车大约需要三十分钟。"],
+["Bến xe buýt ở gần khách sạn.","公交车站在酒店附近。"]
+]],
+["hành lý","行李","hành（行）＋ lý（李）",[
+["Tôi đang chuẩn bị hành lý.","我正在准备行李。"],
+["Hành lý của tôi khá nặng.","我的行李相当重。"],
+["Anh có thể giúp tôi mang hành lý không?","您可以帮我搬行李吗？"]
+]],
+["sân bay","机场","sân（场地）＋ bay（飞）",[
+["Tôi sẽ đến sân bay lúc hai giờ chiều.","我将于下午两点到机场。"],
+["Từ đây đến sân bay mất khoảng một giờ.","从这里到机场大约需要一小时。"],
+["Cả nhóm sẽ ra sân bay đón chị.","整个小组都会去机场接您。"]
+]],
+["hiệu cắt tóc","理发店","hiệu（店铺）＋ cắt（剪）＋ tóc（头发）",[
+["Gần đây có hiệu cắt tóc không?","附近有理发店吗？"],
+["Tôi thường đến hiệu cắt tóc này.","我经常来这家理发店。"],
+["Hiệu cắt tóc cách nhà tôi khoảng một trăm mét.","理发店离我家大约一百米。"]
+]],
+["hiệu thuốc","药店","hiệu（店铺）＋ thuốc（药）",[
+["Tôi muốn tìm một hiệu thuốc.","我想找一家药店。"],
+["Hiệu thuốc ở bên cạnh khách sạn.","药店在酒店旁边。"],
+["Tôi sẽ đến hiệu thuốc mua thuốc.","我将去药店买药。"]
+]],
+["phòng khám","诊所","phòng（房间）＋ khám（检查、诊疗）",[
+["Gần công ty có một phòng khám.","公司附近有一家诊所。"],
+["Tôi đã đặt lịch khám ở phòng khám này.","我已经在这家诊所预约了看诊。"],
+["Phòng khám mở cửa cả ngày cuối tuần.","诊所周末也营业。"]
+]],
+["nhân viên giao hàng","送货员","nhân viên（员工）＋ giao hàng（送货）",[
+["Nhân viên giao hàng sắp đến.","送货员快到了。"],
+["Tôi vừa nhận hàng từ nhân viên giao hàng.","我刚从送货员手中收到货物。"],
+["Nhân viên giao hàng đã gọi điện cho tôi.","送货员已经打电话给我了。"]
+]],
+["giao hàng","送货","giao（交付）＋ hàng（货物）",[
+["Cửa hàng có dịch vụ giao hàng không?","商店有送货服务吗？"],
+["Chúng tôi sẽ giao hàng ngay.","我们会马上送货。"],
+["Phí giao hàng là hai mươi nghìn đồng.","送货费是两万越南盾。"]
+]],
+["nhận hàng","收货","nhận（接收）＋ hàng（货物）",[
+["Tôi đã nhận hàng rồi.","我已经收到货了。"],
+["Khi nào tôi có thể nhận hàng?","我什么时候可以收货？"],
+["Tôi muốn thanh toán sau khi nhận hàng.","我想在收货后付款。"]
+]],
+["đặt hàng","订购、下单","đặt（预订）＋ hàng（货物）",[
+["Tôi vừa đặt hàng qua mạng.","我刚在网上下单。"],
+["Khách hàng có thể đặt hàng bằng điện thoại.","客户可以通过电话下单。"],
+["Sau khi đặt hàng, tôi nhận được tin nhắn xác nhận.","下单后，我收到了确认信息。"]
+]],
+["thanh toán trực tuyến","线上支付","thanh toán（结算）＋ trực tuyến（线上）",[
+["Tôi thường thanh toán trực tuyến.","我经常使用线上支付。"],
+["Cửa hàng hỗ trợ thanh toán trực tuyến.","商店支持线上支付。"],
+["Thanh toán trực tuyến giúp tiết kiệm thời gian.","线上支付有助于节省时间。"]
+]],
+["chuyển tiền","转账、汇款","chuyển（转移）＋ tiền（钱）",[
+["Tôi sẽ chuyển tiền cho anh ngay.","我会马上转账给您。"],
+["Chị đã chuyển tiền chưa?","您已经转账了吗？"],
+["Tôi thường chuyển tiền qua ngân hàng.","我经常通过银行转账。"]
+]],
+["rút tiền","取款","rút（取出）＋ tiền（钱）",[
+["Tôi muốn rút tiền ở cây ATM.","我想在自动取款机取钱。"],
+["Ở đây có thể rút tiền được không?","这里可以取钱吗？"],
+["Tôi vừa rút tiền ở ngân hàng.","我刚在银行取了钱。"]
+]],
+["gửi tiền tiết kiệm","存储蓄款","gửi tiền（存钱）＋ tiết kiệm（储蓄）",[
+["Tôi muốn gửi tiền tiết kiệm.","我想存储蓄款。"],
+["Chị ấy đến ngân hàng để gửi tiền tiết kiệm.","她去银行存储蓄款。"],
+["Tôi đang tìm hiểu dịch vụ gửi tiền tiết kiệm.","我正在了解储蓄存款服务。"]
+]],
+["phục vụ","服务、招待","phục（服）＋ vụ（务）",[
+["Nhân viên phục vụ rất chu đáo.","服务人员非常周到。"],
+["Nhà hàng này phục vụ cả món Á và món Âu.","这家餐厅供应亚洲菜和欧洲菜。"],
+["Chúng tôi luôn cố gắng phục vụ khách hàng tốt hơn.","我们始终努力更好地服务客户。"]
+]],
+["chăm sóc khách hàng","客户服务","chăm sóc（照顾）＋ khách hàng（客户）",[
+["Tôi làm việc trong bộ phận chăm sóc khách hàng.","我在客户服务部门工作。"],
+["Công ty rất chú trọng việc chăm sóc khách hàng.","公司非常重视客户服务。"],
+["Nhân viên chăm sóc khách hàng đã gọi điện cho tôi.","客服人员已经打电话给我。"]
+]],
+["chu đáo","周到、细心","chu（周）＋ đáo（到）",[
+["Nhân viên ở đây phục vụ rất chu đáo.","这里的工作人员服务非常周到。"],
+["Cảm ơn chị đã chuẩn bị rất chu đáo.","谢谢您准备得如此周到。"],
+["Khách hàng hài lòng với cách phục vụ chu đáo.","客户对周到的服务方式感到满意。"]
+]],
+["hài lòng","满意","hài lòng（整体词义：满意）",[
+["Tôi rất hài lòng với dịch vụ này.","我对这项服务非常满意。"],
+["Anh có hài lòng với chất lượng sản phẩm không?","您对产品质量满意吗？"],
+["Chúng tôi muốn tất cả khách hàng đều hài lòng.","我们希望所有客户都满意。"]
+]],
+["chất lượng","质量","chất（质）＋ lượng（量）",[
+["Chất lượng dịch vụ ở đây rất tốt.","这里的服务质量非常好。"],
+["Công ty cần nâng cao chất lượng sản phẩm.","公司需要提高产品质量。"],
+["Tôi quan tâm đến chất lượng hơn giá cả.","比起价格，我更关注质量。"]
+]],
+["phải chăng","合理、适中","常见搭配：giá cả phải chăng（价格合理）",[
+["Giá cả ở đây khá phải chăng.","这里的价格相当合理。"],
+["Tôi muốn tìm một khách sạn có giá phải chăng.","我想找一家价格合理的酒店。"],
+["Dịch vụ này không chỉ tốt mà còn có giá phải chăng.","这项服务不仅好，而且价格合理。"]
+]],
+["tiện lợi","便利","tiện（便）＋ lợi（利）",[
+["Mua hàng qua mạng rất tiện lợi.","网上购物非常方便。"],
+["Dịch vụ này rất tiện lợi cho người nước ngoài.","这项服务对外国人来说很方便。"],
+["Thanh toán bằng điện thoại ngày càng tiện lợi.","使用手机支付越来越方便。"]
+]],
+["phát triển","发展","phát（发）＋ triển（展）",[
+["Ngành dịch vụ đang phát triển nhanh.","服务行业正在快速发展。"],
+["Kinh tế địa phương ngày càng phát triển.","地方经济不断发展。"],
+["Công ty muốn phát triển thêm nhiều dịch vụ mới.","公司希望开发更多新服务。"]
+]],
+["nông thôn","农村","nông（农）＋ thôn（村）",[
+["Gia đình tôi sống ở nông thôn.","我的家人住在农村。"],
+["Dịch vụ ở nông thôn ngày càng phong phú.","农村的服务越来越丰富。"],
+["Cuộc sống ở nông thôn khá yên bình.","农村生活相当平静。"]
+]],
+["thu nhập","收入","thu（收）＋ nhập（入）",[
+["Thu nhập của người dân ngày càng tăng.","居民的收入不断增加。"],
+["Tôi muốn có thu nhập ổn định.","我希望拥有稳定的收入。"],
+["Ngành dịch vụ giúp nhiều người tăng thu nhập.","服务行业帮助许多人增加收入。"]
+]],
+["cung cấp","提供、供应","cung（供）＋ cấp（给）",[
+["Công ty chúng tôi cung cấp dịch vụ vận tải.","我们公司提供运输服务。"],
+["Khách sạn cung cấp wifi miễn phí.","酒店提供免费无线网络。"],
+["Anh có thể cung cấp thêm thông tin không?","您可以提供更多信息吗？"]
+]]
+];
+
+const wordCulture = [
+["Dịch vụ giao hàng là một dịch vụ quen thuộc trong đời sống ở Việt Nam.","送货服务是越南日常生活中常见的服务。"],
+["Người dân có thể đến bưu điện để gửi thư và bưu phẩm.","居民可以到邮局寄信和包裹。"],
+["Điện thoại di động được sử dụng rộng rãi trong giao tiếp.","手机广泛用于日常交流。"],
+["Xe máy là phương tiện giao thông quen thuộc ở Việt Nam.","摩托车是越南常见的交通工具。"],
+["Dịch vụ vận tải giúp kết nối các địa phương.","运输服务有助于连接不同地区。"],
+["Nhiều khách du lịch đặt phòng qua mạng trước khi đến Việt Nam.","许多游客来越南之前会在网上订房。"],
+["Khi nhận phòng, khách thường cần xuất trình giấy tờ tùy thân.","入住酒店时，客人通常需要出示身份证明。"],
+["Khách du lịch có thể chọn tour hoặc tự tổ chức chuyến đi.","游客可以选择跟团或自行安排旅行。"],
+["Hoa thường được tặng vào dịp sinh nhật và khai trương.","鲜花经常用于生日及开业庆祝。"],
+["Dịch vụ chuyển phát nhanh hỗ trợ việc mua bán qua mạng.","快速递送服务支持网络购物。"],
+["Email thường được sử dụng trong công việc và giao tiếp chính thức.","电子邮件经常用于工作及正式交流。"],
+["Khi nói chuyện với lễ tân, có thể dùng các từ anh, chị và em.","与前台交流时，可以使用 anh、chị、em 等称呼。"],
+["Ở miền Bắc, giặt là là cách gọi quen thuộc của dịch vụ giặt và ủi quần áo.","北越常用 giặt là 表示洗衣熨烫服务。"],
+["Nên đổi ngoại tệ tại những địa điểm được phép.","应在获得许可的地点兑换外币。"],
+["Ở các khu du lịch thường có dịch vụ cho thuê xe.","旅游区通常有车辆出租服务。"],
+["Xe buýt là một phương tiện giao thông công cộng.","公交车是一种公共交通工具。"],
+["Khi đi máy bay, cần chú ý quy định về hành lý.","乘坐飞机时，需要注意行李规定。"],
+["Sân bay Nội Bài phục vụ nhiều chuyến bay đến và đi từ Hà Nội.","内排机场服务于许多往返河内的航班。"],
+["Ở miền Bắc, hiệu cắt tóc là một cách gọi phổ biến.","在北越，hiệu cắt tóc 是理发店的常见说法。"],
+["Hiệu thuốc và nhà thuốc đều là cách gọi quen thuộc.","hiệu thuốc 和 nhà thuốc 都是药店的常见说法。"],
+["Có thể đặt lịch trước khi đến một số phòng khám.","部分诊所可以提前预约。"],
+["Nhân viên giao hàng thường gọi điện trước khi giao hàng.","送货员通常会在送货前打电话。"],
+["Nhiều cửa hàng cung cấp dịch vụ giao hàng tận nơi.","许多商店提供送货上门服务。"],
+["Khi nhận hàng, nên kiểm tra thông tin đơn hàng.","收货时，宜检查订单信息。"],
+["Khách hàng có thể đặt hàng qua ứng dụng hoặc điện thoại.","客户可以通过应用程序或电话下单。"],
+["Thanh toán bằng mã QR khá phổ biến ở Việt Nam.","二维码支付在越南相当普遍。"],
+["Chuyển tiền qua ứng dụng ngân hàng là một cách thanh toán quen thuộc.","通过银行应用程序转账是常见支付方式。"],
+["Người Việt thường gọi máy ATM là cây ATM.","越南人经常将自动取款机称为 cây ATM。"],
+["Các ngân hàng cung cấp nhiều hình thức gửi tiền tiết kiệm.","银行提供多种储蓄存款方式。"],
+["Trong nhà hàng, từ phục vụ có thể chỉ việc phục vụ khách.","在餐厅，phục vụ 可以表示招待顾客。"],
+["Chăm sóc khách hàng là một bộ phận quan trọng của nhiều công ty.","客户服务是许多公司的重要部门。"],
+["Cách phục vụ chu đáo thể hiện sự quan tâm đến khách hàng.","周到的服务方式体现对客户的关心。"],
+["Hài lòng thường được dùng khi đánh giá chất lượng dịch vụ.","hài lòng 经常用于评价服务质量。"],
+["Chất lượng và giá cả là hai yếu tố quan trọng khi chọn dịch vụ.","质量与价格是选择服务时的两个重要因素。"],
+["Giá cả phải chăng là một cách nói tích cực khi đánh giá giá tiền.","价格合理是一种正面的价格评价。"],
+["Các dịch vụ trực tuyến giúp nhiều công việc trở nên tiện lợi hơn.","线上服务让许多事情变得更加方便。"],
+["Sự phát triển của dịch vụ có thể tạo thêm việc làm.","服务业发展可以创造更多就业机会。"],
+["Chợ truyền thống vẫn có vai trò quan trọng ở nhiều vùng nông thôn.","传统市场在许多农村地区仍有重要作用。"],
+["Việc làm ổn định có thể giúp người dân cải thiện thu nhập.","稳定的工作可以帮助居民改善收入。"],
+["Cung cấp thường đi với dịch vụ, sản phẩm hoặc thông tin.","cung cấp 常与服务、产品或信息搭配。"]
+];
+
+const grammar = [
+["khoảng","大约","放在数量前，表示估计而非精确数字。",[
+["Tôi sẽ đến khoảng hai giờ chiều.","我大约下午两点到。"],
+["Từ đây đến công ty mất khoảng hai mươi phút.","从这里到公司大约需要二十分钟。"],
+["Khách sạn có khoảng một trăm phòng.","酒店大约有一百间客房。"]
+]],
+["độ","约莫、大约","表示数量或距离的估计。",[
+["Cửa hàng cách đây độ một trăm mét.","商店离这里约一百米。"],
+["Tôi đợi độ mười phút.","我等了大约十分钟。"],
+["Anh ấy ở Việt Nam độ ba tháng.","他在越南待了大约三个月。"]
+]],
+["chừng","大概、大约","用于估计时间、距离、数量等。",[
+["Đi xe buýt mất chừng ba mươi phút.","坐公交车大约需要三十分钟。"],
+["Tôi cần chừng năm triệu đồng.","我大约需要五百万越南盾。"],
+["Ở đây có chừng hai mươi nhân viên.","这里大约有二十名员工。"]
+]],
+["tất cả","所有、全部","可以搭配 các、những、mọi 等表示复数或范围的词。",[
+["Tất cả các nhân viên đều có mặt.","所有员工都到场了。"],
+["Tôi đã kiểm tra tất cả các đơn hàng.","我已经检查了所有订单。"],
+["Cảm ơn tất cả mọi người.","感谢所有人。"]
+]],
+["cả","整个、全部","常与集体名词或时间名词搭配，不直接与 các、những、mọi 连用。",[
+["Cả nhóm sẽ đi du lịch.","整个小组都会去旅游。"],
+["Tôi đã làm việc cả ngày.","我工作了一整天。"],
+["Cả gia đình tôi đều thích khách sạn này.","我们全家都喜欢这家酒店。"]
+]],
+["toàn bộ","全部、整体","常用于物品、资料、设备或整体事物。",[
+["Tôi đã kiểm tra toàn bộ thiết bị.","我已经检查了全部设备。"],
+["Chị ấy mang theo toàn bộ hành lý.","她带上了全部行李。"],
+["Toàn bộ tài liệu đã được gửi đi.","全部资料都已经发送出去了。"]
+]],
+["toàn thể","全体","通常用于表示人的集体，语气较正式。",[
+["Toàn thể nhân viên tham gia cuộc họp.","全体员工参加会议。"],
+["Xin cảm ơn toàn thể khách hàng.","感谢全体客户。"],
+["Toàn thể công nhân đều rất vui.","全体工人都非常开心。"]
+]],
+["ngay","马上、立即","在本课中强调动作不延迟，常放在动词后，也可见于 ngay bây giờ 等表达。",[
+["Tôi sẽ gửi email ngay.","我会马上发送电子邮件。"],
+["Nhân viên sẽ giao hàng ngay.","工作人员会立即送货。"],
+["Tôi sẽ gọi điện cho anh ngay bây giờ.","我现在马上给您打电话。"]
+]],
+["liền","随即、立刻","强调动作紧接着发生。",[
+["Nhận được tin nhắn, tôi liền gọi điện.","收到信息后，我随即打电话。"],
+["Tan làm, anh ấy liền về nhà.","下班后，他立即回家。"],
+["Tôi sẽ gửi tài liệu liền.","我会马上发送资料。"]
+]],
+["luôn","立即、直接","本课表示动作直接进行；其他语境也可表示总是。",[
+["Ăn xong, tôi thanh toán luôn.","吃完后，我直接付款。"],
+["Anh gửi tài liệu cho tôi luôn nhé.","您直接把资料发给我吧。"],
+["Tôi sẽ đặt phòng luôn.","我会直接订房。"]
+]],
+["không những… mà còn…","不仅……而且……","连接两个具有递进或补充关系的内容。",[
+["Khách sạn không những sạch mà còn rất tiện nghi.","酒店不仅干净，而且设施齐全。"],
+["Dịch vụ này không những nhanh mà còn rất tiện lợi.","这项服务不仅快速，而且非常方便。"],
+["Anh ấy không những biết tiếng Việt mà còn biết tiếng Anh.","他不仅会越南语，而且会英语。"]
+]],
+["không chỉ… mà còn…","不只……而且……","与 không những… mà còn… 意义相近。",[
+["Nhà hàng không chỉ ngon mà còn rẻ.","餐厅不仅好吃，而且便宜。"],
+["Công ty không chỉ bán hàng mà còn cung cấp dịch vụ bảo hành.","公司不仅销售商品，而且提供保修服务。"],
+["Tôi không chỉ học tiếng Việt mà còn tìm hiểu văn hóa Việt Nam.","我不仅学习越南语，而且了解越南文化。"]
+]]
+];
+
+const dialogues = [
+["预订酒店 · Đặt phòng khách sạn",[
+["顾客","Chào em, chị muốn đặt một phòng khách sạn.","你好，我想预订一间酒店客房。"],
+["前台","Vâng ạ. Chị muốn đặt phòng đơn hay phòng đôi?","好的。您想订单人房还是双人房？"],
+["顾客","Cho chị một phòng đơn có wifi nhé.","请给我一间有无线网络的单人房。"],
+["前台","Chị định ở khoảng bao nhiêu ngày ạ?","您打算住大约几天？"],
+["顾客","Khoảng năm ngày. Khách sạn có dịch vụ giặt là không em?","大约五天。酒店有洗衣服务吗？"],
+["前台","Có ạ. Khách sạn còn có dịch vụ cho thuê xe máy.","有的。酒店还提供摩托车出租服务。"]
+]],
+["快递送货 · Dịch vụ giao hàng",[
+["送货员","Alo, anh có phải là người đặt hàng không ạ?","您好，您是下单的人吗？"],
+["顾客","Vâng, đúng rồi. Em đang ở đâu?","是的。你现在在哪里？"],
+["送货员","Em cách công ty anh khoảng năm trăm mét.","我离您的公司大约五百米。"],
+["顾客","Khoảng bao lâu nữa em sẽ đến?","你大约还需要多久到？"],
+["送货员","Chừng năm phút nữa ạ.","大约还需要五分钟。"],
+["顾客","Được rồi, anh sẽ xuống nhận hàng ngay.","好的，我会马上下楼收货。"]
+]],
+["客户服务 · Chăm sóc khách hàng",[
+["客户","Chào chị, tôi muốn hỏi về dịch vụ bảo hành.","您好，我想咨询保修服务。"],
+["客服","Vâng ạ. Anh có thể cung cấp mã đơn hàng không?","好的。您可以提供订单编号吗？"],
+["客户","Được, tôi sẽ gửi email cho chị ngay.","可以，我会马上给您发送邮件。"],
+["客服","Em sẽ kiểm tra toàn bộ thông tin đơn hàng.","我会检查订单的全部信息。"],
+["客户","Khoảng bao lâu thì tôi nhận được câu trả lời?","我大约多久可以收到回复？"],
+["客服","Khoảng ba mươi phút ạ. Cảm ơn anh đã chờ.","大约三十分钟。感谢您的等待。"]
+]]
+];
+
+const culture = [
+["酒店服务","Dịch vụ khách sạn",[
+["Khi đặt phòng khách sạn, nên hỏi rõ giá phòng và các dịch vụ đi kèm.","预订酒店时，应该询问清楚房价及附带服务。"],
+["Nhiều khách sạn cung cấp wifi và dịch vụ giặt là.","许多酒店提供无线网络及洗衣熨烫服务。"]
+]],
+["快递服务","Dịch vụ chuyển phát",[
+["Nhân viên giao hàng thường liên hệ với khách trước khi đến.","送货员通常在抵达前与客户联系。"],
+["Khách hàng nên kiểm tra hàng hóa khi nhận hàng.","客户收货时应该检查货物。"]
+]],
+["电子支付","Thanh toán điện tử",[
+["Nhiều cửa hàng ở Việt Nam chấp nhận thanh toán bằng mã QR.","越南许多商店接受二维码支付。"],
+["Khách hàng nên kiểm tra tên người nhận trước khi chuyển tiền.","客户转账前应该确认收款人姓名。"]
+]],
+["服务礼貌用语","Cách giao tiếp lịch sự",[
+["Nhân viên thường dùng từ ạ để thể hiện sự lịch sự với khách hàng.","工作人员经常使用 ạ 表示对客户的礼貌。"],
+["Câu Em có thể giúp gì cho anh chị ạ thường được dùng khi tiếp khách.","Em có thể giúp gì cho anh chị ạ 是接待客户时的常用句。"]
+]],
+["农村服务业","Dịch vụ ở nông thôn",[
+["Các dịch vụ ở nông thôn giúp người dân mua hàng dễ dàng hơn.","农村服务业让居民更容易购买商品。"],
+["Sự phát triển của dịch vụ có thể tạo việc làm và tăng thu nhập.","服务业发展可以创造就业机会并增加收入。"]
+]]
+];
+
+const reading = [
+["Ngày nay, ngành dịch vụ có vai trò quan trọng trong đời sống.","如今，服务业在生活中具有重要作用。","Ngày nay（如今）, ngành（行业） dịch vụ（服务） có（有） vai trò（作用） quan trọng（重要的） trong（在……中） đời sống（生活）."],
+["Người dân có thể đặt hàng qua điện thoại hoặc máy tính.","居民可以通过电话或电脑订购商品。","Người dân（居民） có thể（可以） đặt hàng（下单） qua（通过） điện thoại（电话） hoặc（或者） máy tính（电脑）."],
+["Sau khi đặt hàng, khách hàng có thể nhận hàng tại nhà.","下单后，客户可以在家收货。","Sau khi（在……之后） đặt hàng（下单）, khách hàng（客户） có thể（可以） nhận hàng（收货） tại（在） nhà（家）."],
+["Các dịch vụ này không chỉ tiện lợi mà còn giúp tiết kiệm thời gian.","这些服务不仅方便，而且有助于节省时间。","Các（各种） dịch vụ（服务） này（这些） không chỉ（不仅） tiện lợi（方便） mà còn（而且） giúp（帮助） tiết kiệm（节省） thời gian（时间）."],
+["Ở nông thôn, các loại hình dịch vụ cũng ngày càng phát triển.","在农村，各种服务类型也在不断发展。","Ở（在） nông thôn（农村）, các（各种） loại hình（类型） dịch vụ（服务） cũng（也） ngày càng（越来越） phát triển（发展）."],
+["Người dân không cần đi xa để mua những hàng hóa cần thiết.","居民不需要去很远的地方购买必需商品。","Người dân（居民） không cần（不需要） đi xa（去远处） để（为了） mua（购买） những（一些） hàng hóa（商品） cần thiết（必要的）."],
+["Sự phát triển của ngành dịch vụ giúp tạo thêm việc làm cho người dân.","服务业的发展有助于为居民创造更多就业机会。","Sự phát triển（发展） của（的） ngành dịch vụ（服务业） giúp（帮助） tạo thêm（增加） việc làm（就业机会） cho（给） người dân（居民）."],
+["Nhờ đó, người dân có thể tăng thu nhập và cải thiện chất lượng cuộc sống.","因此，居民可以增加收入并改善生活质量。","Nhờ đó（因此、得益于此）, người dân（居民） có thể（可以） tăng（增加） thu nhập（收入） và（和） cải thiện（改善） chất lượng（质量） cuộc sống（生活）."]
+];
+
+const quiz = [
+["dịch vụ 的意思是什么？",["购物","服务","娱乐"],1,"dịch vụ 表示服务。"],
+["哪个词表示预订房间？",["đặt phòng","nhận hàng","rút tiền"],0,"đặt phòng 表示预订房间。"],
+["giặt là 是什么意思？",["理发","送货","洗衣熨烫"],2,"giặt là 表示洗衣熨烫。"],
+["哪个词表示外币兑换？",["chuyển phát","đổi ngoại tệ","đặt hàng"],1,"đổi ngoại tệ 表示兑换外币。"],
+["哪个词表示客户服务？",["chăm sóc khách hàng","đi xe buýt","gửi điện hoa"],0,"chăm sóc khách hàng 表示客户服务。"],
+["Từ đây đến sân bay mất ___ ba mươi phút.",["cả","toàn thể","khoảng"],2,"khoảng 表示大约。"],
+["___ các nhân viên đều có mặt.",["Tất cả","Cả","Ngay"],0,"tất cả 可以与 các 搭配。"],
+["Tôi đã làm việc ___ ngày.",["toàn thể","cả","liền"],1,"cả ngày 表示一整天。"],
+["Chị ấy mang theo ___ hành lý.",["toàn thể","ngay","toàn bộ"],2,"toàn bộ 用于整体事物。"],
+["___ công nhân tham gia cuộc họp.",["Toàn thể","Liền","Khoảng độ"],0,"toàn thể 常用于人的集体。"],
+["Tôi sẽ gửi email ___.",["toàn bộ","ngay","tất cả"],1,"ngay 表示马上。"],
+["Khách sạn không những sạch ___ còn rất tiện nghi.",["thì","vì","mà"],2,"không những… mà còn… 表示递进。"],
+["phải chăng 的意思是什么？",["合理","昂贵","复杂"],0,"giá cả phải chăng 表示价格合理。"],
+["hài lòng 是什么意思？",["担心","满意","失望"],1,"hài lòng 表示满意。"],
+["哪个词表示农村？",["sân bay","khách sạn","nông thôn"],2,"nông thôn 表示农村。"],
+["thu nhập 是什么意思？",["收入","支出","运输"],0,"thu nhập 表示收入。"],
+["哪个词表示送货员？",["lễ tân","nhân viên giao hàng","đầu bếp"],1,"nhân viên giao hàng 表示送货员。"],
+["哪个词表示线上支付？",["gửi điện hoa","đặt phòng","thanh toán trực tuyến"],2,"thanh toán trực tuyến 表示线上支付。"],
+["chu đáo 是什么意思？",["周到","快速","便宜"],0,"chu đáo 表示周到、细心。"],
+["Dịch vụ này không chỉ nhanh ___ còn tiện lợi.",["nhưng","mà","nên"],1,"không chỉ… mà còn… 表示不只……而且……。"]
+];
+
+const listening = [
+["Tôi muốn đặt một phòng đơn.","说话者想预订什么？",["双人房","单人房","会议室"],1],
+["Khách sạn có dịch vụ giặt là.","酒店提供什么服务？",["洗衣熨烫","理发","医疗"],0],
+["Từ đây đến sân bay mất khoảng một giờ.","从这里到机场大约多久？",["十分钟","三十分钟","一小时"],2],
+["Tôi sẽ gửi email cho anh ngay.","说话者马上要做什么？",["打电话","发邮件","送货"],1],
+["Nhân viên giao hàng sắp đến.","谁快到了？",["送货员","前台","厨师"],0],
+["Tôi muốn thanh toán sau khi nhận hàng.","说话者什么时候付款？",["下单前","送货前","收货后"],2],
+["Cả nhóm sẽ ra sân bay đón chị.","谁会去机场接人？",["整个小组","一个人","司机"],0],
+["Dịch vụ này không chỉ tốt mà còn có giá phải chăng.","这项服务还有什么优点？",["距离很近","价格合理","营业时间长"],1],
+["Tôi muốn rút tiền ở cây ATM.","说话者想做什么？",["订房","存款","取款"],2],
+["Ngành dịch vụ giúp nhiều người tăng thu nhập.","服务业可以帮助人们做什么？",["增加收入","减少工作","增加支出"],0]
+];
+
+const speaking = [
+["Bạn thường sử dụng những dịch vụ nào ở Việt Nam?","你在越南经常使用哪些服务？"],
+["Bạn có hài lòng với dịch vụ giao hàng ở Việt Nam không?","你对越南的送货服务满意吗？"],
+["Theo bạn, dịch vụ nào tiện lợi nhất? Vì sao?","你认为什么服务最方便？为什么？"],
+["Dịch vụ ở Việt Nam khác với dịch vụ ở nước bạn như thế nào?","越南的服务与你们国家的服务有什么不同？"]
+];
+
+const KEY="bellwether_lesson04_v12";
+
+let saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+
+try{
+ saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||"{}"));
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+}
+
+let tab="words",index=0,flipped=false,showGloss=true;
+let speed=1,currentAudio=null,playToken=0;
+let manifest=null,manifestPromise=null;
+let quizIndex=0,listenIndex=0,wrongMode=false;
+let reviewList=[],reviewAnswers={};
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function sound(text){
+ return `<button class="audio-btn" data-say="${esc(text)}"
+ aria-label="播放越南语"
+ onclick="event.stopPropagation();speak(this.dataset.say)">🔊</button>`;
+}
+
+function bilingual(v,c){
+ return `<div class="vn">${esc(v)} ${sound(v)}</div>
+ <div class="cn">${esc(c)}</div>`;
+}
+
+function audioStatus(s){
+ document.getElementById("audioStatus").textContent=s;
+}
+
+function loadManifest(){
+ if(!manifestPromise){
+ manifestPromise=fetch("./audio04/manifest.json",{cache:"no-cache"})
+ .then(r=>{
+ if(!r.ok)throw new Error("音频资料库尚未部署");
+ return r.json();
+ }).then(m=>{
+ if(!m.female||!m.male)throw new Error("音频资料格式错误");
+ manifest=m;return m;
+ })
+ .catch(e=>{manifestPromise=null;throw e;});
+ }
+ return manifestPromise;
+}
+
+function stopAudio(show=true){
+ playToken++;
+ if(currentAudio){
+ currentAudio.pause();
+ currentAudio=null;
+ }
+ if(show)audioStatus("■ 已停止播放");
+}
+
+function setSpeed(s){
+ speed=s;
+ if(currentAudio)currentAudio.playbackRate=s;
+ document.querySelectorAll("[data-speed]").forEach(b=>{
+ b.classList.toggle("active",Number(b.dataset.speed)===s);
+ });
+}
+
+async function playOne(text,token){
+ if(!manifest)await loadManifest();
+ if(token!==playToken)return false;
+ const voice=document.getElementById("voice").value;
+ const key=text.normalize("NFC").trim();
+ const file=manifest[voice]?.[key];
+ if(!file)throw new Error("该句音频尚未生成");
+ const a=new Audio("./audio04/"+encodeURIComponent(file));
+ currentAudio=a;
+ a.playbackRate=speed;
+ if("preservesPitch" in a)a.preservesPitch=true;
+ audioStatus("🔊 正在播放");
+ return new Promise((resolve,reject)=>{
+ a.onended=()=>resolve(true);
+ a.onpause=()=>resolve(false);
+ a.onerror=()=>reject(new Error("音频加载失败"));
+ a.play().catch(reject);
+ });
+}
+
+async function speak(text){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ const done=await playOne(text,token);
+ if(done&&token===playToken)audioStatus("✓ 播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+async function playDialogue(i){
+ stopAudio(false);
+ const token=playToken;
+ try{
+ for(const line of dialogues[i][1]){
+ if(token!==playToken)return;
+ const done=await playOne(line[1],token);
+ if(!done)return;
+ await new Promise(r=>setTimeout(r,450));
+ }
+ if(token===playToken)audioStatus("✓ 整段对话播放完成");
+ }catch(e){
+ if(token===playToken)audioStatus("无法播放："+e.message);
+ }
+}
+
+const tabs=[
+ ["words","📚 单字"],
+ ["grammar","📝 文法"],
+ ["dialogue","💬 对话"],
+ ["culture","🇻🇳 文化"],
+ ["reading","📖 阅读"],
+ ["listening","🎧 听力"],
+ ["quiz","✏️ 测验"],
+ ["wrong","🔁 错题"],
+ ["writing","✍️ 口语写作"],
+ ["progress","📊 进度"]
+];
+
+function changeTab(t){
+ stopAudio(false);
+ tab=t;flipped=false;
+ if(t==="quiz"){wrongMode=false;quizIndex=0;}
+ if(t==="wrong"){
+ wrongMode=true;
+ reviewList=[...saved.wrong];
+ reviewAnswers={};
+ quizIndex=0;
+ }
+ render();
+}
+
+function render(){
+ document.getElementById("nav").innerHTML=tabs.map(t=>
+ `<button class="${tab===t[0]?"active":""}"
+ onclick="changeTab('${t[0]}')">${t[1]}</button>`
+ ).join("");
+
+ const views={
+ words:renderWords,
+ grammar:renderGrammar,
+ dialogue:renderDialogue,
+ culture:renderCulture,
+ reading:renderReading,
+ listening:renderListening,
+ quiz:renderQuiz,
+ wrong:renderQuiz,
+ writing:renderWriting,
+ progress:renderProgress
+ };
+
+ document.getElementById("content").innerHTML=views[tab]();
+}
+
+function flip(){
+ flipped=!flipped;
+ render();
+}
+
+function move(n){
+ stopAudio(false);
+ index=(index+n+words.length)%words.length;
+ flipped=false;
+ render();
+}
+
+function randomWord(){
+ let n=index;
+ while(n===index)n=Math.floor(Math.random()*words.length);
+ index=n;
+ flipped=false;
+ stopAudio(false);
+ render();
+}
+
+function markWord(known){
+ saved.known=saved.known.filter(n=>n!==index);
+ if(known)saved.known.push(index);
+ save();
+ move(1);
+}
+
+function renderWords(){
+ const w=words[index];
+ const percent=Math.round(saved.known.length/words.length*100);
+
+ return `<div class="panel">
+ <h2>📚 Từ vựng · 单字学习</h2>
+ <div>第 ${index+1} / ${words.length} 个单字
+ · 已掌握 ${saved.known.length} 个</div>
+
+ <div class="progress">
+ <div style="width:${percent}%"></div>
+ </div>
+
+ <div class="flashcard" onclick="flip()" role="button" tabindex="0"
+ onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();flip()}">
+
+ ${!flipped?`
+ <div class="front">
+ <div class="small">TIẾNG VIỆT</div>
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <p>🔄 点击翻卡查看答案</p>
+ ${saved.known.includes(index)?"<span>✓ 已掌握</span>":""}
+ </div>`:`
+ <div class="center">
+ <div class="word">${esc(w[0])}</div>
+ ${sound(w[0])}
+ <h2>${esc(w[1])}</h2>
+ <div>${esc(w[2])}</div>
+ </div>
+
+ <h3>Ví dụ · 三个例句</h3>
+
+ ${w[3].map((e,i)=>`<div class="example">
+ <div class="small">例句 ${i+1}</div>
+ ${bilingual(e[0],e[1])}</div>`).join("")}
+
+ <div class="culture">
+ <strong>Văn hóa · 文化说明</strong>
+ ${bilingual(wordCulture[index][0],wordCulture[index][1])}
+ </div>
+
+ <div class="center small">点击空白处翻回正面</div>
+ `}
+ </div>
+
+ <div class="controls" style="margin-top:16px">
+ <button onclick="move(-1)">← 上一个</button>
+ <button class="primary" onclick="flip()">🔄 翻卡</button>
+ <button onclick="move(1)">下一个 →</button>
+ <button onclick="randomWord()">🔀 随机</button>
+ </div>
+
+ <div class="controls" style="margin-top:12px">
+ <button class="bad" onclick="markWord(false)">✗ 继续复习</button>
+ <button class="good" onclick="markWord(true)">✓ 已掌握</button>
+ </div></div>`;
+}
+
+function renderGrammar(){
+ return `<h2>📝 Ngữ pháp · 文法</h2>`+
+ grammar.map((g,i)=>`<div class="card">
+ <h3>${i+1}. ${esc(g[0])}</h3>
+ <strong>${esc(g[1])}</strong>
+ <p>${esc(g[2])}</p>
+ ${g[3].map(e=>`<div class="example">
+ ${bilingual(e[0],e[1])}
+ </div>`).join("")}
+ </div>`).join("");
+}
+
+function renderDialogue(){
+ return `<h2>💬 Hội thoại · 情境对话</h2>`+
+ dialogues.map((d,i)=>`<div class="card">
+ <h3>${esc(d[0])}</h3>
+ <button class="primary" onclick="playDialogue(${i})">▶ 整段播放</button>
+ ${d[1].map(l=>`<div class="line">
+ <strong>${esc(l[0])}</strong>
+ ${bilingual(l[1],l[2])}</div>`).join("")}
+ </div>`).join("");
+}
+
+function renderCulture(){
+ return `<h2>🇻🇳 Văn hóa · 服务文化</h2>`+
+ culture.map(c=>`<div class="card">
+ <h3>${esc(c[0])} · ${esc(c[1])}</h3>
+ ${c[2].map(e=>`<div class="example">
+ ${bilingual(e[0],e[1])}
+ </div>`).join("")}
+ </div>`).join("");
+}
+
+function toggleGloss(){
+ showGloss=!showGloss;
+ render();
+}
+
+function renderReading(){
+ return `<div class="panel">
+ <h2>📖 Luyện đọc · 阅读训练</h2>
+ <h3>Vai trò và sự phát triển của ngành dịch vụ</h3>
+
+ <p class="small">
+ 依据教材第101、108页主题编写的原创阅读短文
+ </p>
+
+ <div class="controls">
+ <button class="${showGloss?"active":""}" onclick="toggleGloss()">
+ ${showGloss?"✓ 逐词中文：开启":"逐词中文：关闭"}
+ </button>
+ </div>
+
+ ${reading.map(e=>`<div class="example">
+ <div class="gloss">${showGloss?
+ esc(e[2]).replace(/（[^）]*）/g,m=>'<span class="gloss-cn">'+m+'</span>'):
+ esc(e[0])}
+ ${sound(e[0])}</div>
+ ${showGloss?`<div class="cn">${esc(e[1])}</div>`:""}
+ </div>`).join("")}
+
+ <h3>阅读思考</h3>
+ <p>1. Người dân có thể đặt hàng bằng cách nào?<br>
+ 居民可以通过什么方式订购商品？</p>
+ <p>2. Các dịch vụ trực tuyến có lợi ích gì?<br>
+ 线上服务有什么好处？</p>
+ <p>3. Sự phát triển của dịch vụ giúp người dân như thế nào?<br>
+ 服务业发展如何帮助居民？</p>
+ </div>`;
+}
+
+function answerQuiz(id,n){
+ if(wrongMode)reviewAnswers[id]=n;
+ saved.quiz[id]=n;
+
+ if(n!==quiz[id][2]){
+ if(!saved.wrong.includes(id))saved.wrong.push(id);
+ }else{
+ saved.wrong=saved.wrong.filter(x=>x!==id);
+ }
+
+ save();
+ render();
+}
+
+function moveQuiz(n){
+ const count=wrongMode?reviewList.length:quiz.length;
+ if(count)quizIndex=(quizIndex+n+count)%count;
+ render();
+}
+
+function restartQuiz(){
+ if(wrongMode){
+ reviewList=[...saved.wrong];
+ reviewAnswers={};
+ }else{
+ saved.quiz={};
+ }
+
+ quizIndex=0;
+ save();
+ render();
+}
+
+function renderQuiz(){
+ const ids=wrongMode?reviewList:quiz.map((q,i)=>i);
+
+ if(!ids.length)return `<div class="panel center">
+ <h2>🎉 暂无错题</h2>
+ <button onclick="changeTab('quiz')">开始测验</button>
+ </div>`;
+
+ const id=ids[quizIndex%ids.length];
+ const q=quiz[id];
+ const ans=wrongMode?reviewAnswers[id]:saved.quiz[id];
+ const done=ans!==undefined;
+
+ return `<div class="panel">
+ <h2>${wrongMode?"🔁 错题复习":"✏️ 随堂测验"}</h2>
+ <div>第 ${quizIndex+1} / ${ids.length} 题</div>
+ <h3>${esc(q[0])}</h3>
+
+ ${q[1].map((o,i)=>`<button
+ class="option ${done?(i===q[2]?"good":i===ans?"bad":""):""}"
+ onclick="answerQuiz(${id},${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}
+ </button>`).join("")}
+
+ ${done?`<div class="culture">
+ <strong>${ans===q[2]?"✓ 回答正确":"✗ 回答错误"}</strong>
+ <p>${esc(q[3])}</p></div>`:""}
+
+ <div class="controls">
+ <button onclick="moveQuiz(-1)">上一题</button>
+ <button onclick="moveQuiz(1)">下一题</button>
+ <button onclick="restartQuiz()">重新练习</button>
+ </div></div>`;
+}
+
+function answerListening(n){
+ saved.listen[listenIndex]=n;
+ save();
+ render();
+}
+
+function moveListening(n){
+ stopAudio(false);
+ listenIndex=(listenIndex+n+listening.length)%listening.length;
+ render();
+}
+
+function renderListening(){
+ const q=listening[listenIndex];
+ const ans=saved.listen[listenIndex];
+ const done=ans!==undefined;
+
+ return `<div class="panel">
+ <h2>🎧 Luyện nghe · 听力训练</h2>
+ <p>第 ${listenIndex+1} / ${listening.length} 题</p>
+
+ <div class="center" style="padding:24px">
+ <button class="primary" data-say="${esc(q[0])}"
+ onclick="speak(this.dataset.say)">▶ 播放听力</button>
+ </div>
+
+ <h3>${esc(q[1])}</h3>
+
+ ${q[2].map((o,i)=>`<button
+ class="option ${done?(i===q[3]?"good":i===ans?"bad":""):""}"
+ onclick="answerListening(${i})" ${done?"disabled":""}>
+ ${String.fromCharCode(65+i)}. ${esc(o)}
+ </button>`).join("")}
+
+ ${done?`<div class="culture">
+ ${ans===q[3]?"✓ 回答正确":"✗ 回答错误"}
+ <div>听力原文：</div>
+ <div class="vn">${esc(q[0])} ${sound(q[0])}</div>
+ </div>`:""}
+
+ <div class="controls">
+ <button onclick="moveListening(-1)">上一题</button>
+ <button onclick="moveListening(1)">下一题</button>
+ <button onclick="saved.listen={};listenIndex=0;save();render()">重新练习</button>
+ </div>
+
+ <p class="small">原创听力练习，非教材原版录音。</p>
+ </div>`;
+}
+
+function renderWriting(){
+ return `<div class="panel">
+ <h2>🗣 Luyện nói · 口语训练</h2>
+ ${speaking.map(e=>`<div class="line">
+ ${bilingual(e[0],e[1])}
+ </div>`).join("")}
+ </div>
+
+ <div class="panel">
+ <h2>✍️ Luyện viết · 写作训练</h2>
+ <p>教材第114页：以约150个越南文词汇介绍自己在越南使用服务的经历。</p>
+
+ <p>
+ Tên dịch vụ · 服务名称<br>
+ Địa điểm sử dụng · 使用地点<br>
+ Thời gian và giá cả · 时间及价格<br>
+ Chất lượng phục vụ · 服务质量<br>
+ Đánh giá của bạn · 个人评价<br>
+ So sánh với dịch vụ ở nước bạn · 与自己国家的服务比较
+ </p>
+
+ <textarea placeholder="在这里输入越南文..."
+ oninput="saved.writing=this.value;save();updateWordCount()">${esc(saved.writing)}</textarea>
+
+ <p id="wordCount" class="small">
+ 当前词数：${saved.writing.trim()?saved.writing.trim().split(/\s+/).length:0}
+ </p>
+
+ <p class="small">词数按空格粗略计算，写作内容自动保存在当前浏览器。</p>
+ </div>`;
+}
+
+function updateWordCount(){
+ const count=saved.writing.trim()?saved.writing.trim().split(/\s+/).length:0;
+ const el=document.getElementById("wordCount");
+ if(el)el.textContent="当前词数："+count;
+}
+
+function renderProgress(){
+ const correct=quiz.filter((q,i)=>saved.quiz[i]===q[2]).length;
+ const lc=listening.filter((q,i)=>saved.listen[i]===q[3]).length;
+ const percent=Math.round(saved.known.length/words.length*100);
+
+ return `<div class="panel">
+ <h2>📊 Tiến độ · 学习进度</h2>
+
+ <h3>单字掌握率：${percent}%</h3>
+
+ <div class="progress">
+ <div style="width:${percent}%"></div>
+ </div>
+
+ <p>已掌握单字：${saved.known.length} / ${words.length}</p>
+ <p>单字例句：${words.reduce((n,w)=>n+w[3].length,0)} 句</p>
+ <p>文法学习：${grammar.length} 组</p>
+ <p>情境对话：${dialogues.length} 组</p>
+ <p>测验正确：${correct} / ${quiz.length}</p>
+ <p>听力正确：${lc} / ${listening.length}</p>
+ <p>待复习错题：${saved.wrong.length}</p>
+
+ <button onclick="changeTab('wrong')">复习错题</button>
+ <button class="bad" onclick="resetProgress()">清除第四课记录</button>
+
+ <p class="small">第四课学习记录独立保存，不影响其他课程。</p>
+ </div>`;
+}
+
+function resetProgress(){
+ if(!confirm("确定清除第四课的学习记录吗？"))return;
+
+ stopAudio(false);
+
+ saved={known:[],wrong:[],quiz:{},listen:{},writing:""};
+
+ save();
+
+ index=0;
+ quizIndex=0;
+ listenIndex=0;
+ flipped=false;
+ reviewList=[];
+ reviewAnswers={};
+
+ render();
+}
+
+render();
+
+loadManifest().then(()=>{
+ audioStatus("✓ 音频资料库已就绪");
+}).catch(()=>{
+ audioStatus("音频尚未部署，请先使用文字学习功能。");
+});
+
+</script>
+</body>
+</html>
