@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#064c98">
 <title>BellWether 越南语 B1 学习中心</title>
+<link rel="icon" href="./logo.gif">
 
 <style>
 :root {
@@ -17,7 +18,6 @@
     --bg: #f2f5fa;
     --text: #24364b;
     --muted: #718096;
-    --white: #ffffff;
 }
 
 * {
@@ -36,6 +36,7 @@ body {
 header {
     background: white;
     padding: 18px 24px;
+    border-top: 5px solid var(--blue);
     border-bottom: 1px solid #e1e8f0;
 }
 
@@ -49,7 +50,7 @@ header {
 }
 
 .logo {
-    width: 210px;
+    width: 230px;
     max-width: 60%;
     height: auto;
     object-fit: contain;
@@ -105,7 +106,7 @@ header {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     margin-top: -50px;
     margin-bottom: 35px;
@@ -155,6 +156,8 @@ header {
     border: 1px solid #e1e8f0;
     box-shadow: 0 4px 15px #12345608;
     transition: transform .2s, box-shadow .2s;
+    display: flex;
+    flex-direction: column;
 }
 
 .course:not(.locked):hover {
@@ -185,6 +188,9 @@ header {
 
 .course-body {
     padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .course-body h2 {
@@ -194,8 +200,13 @@ header {
 }
 
 .course-body h3 {
-    margin: 0 0 14px;
+    margin: 0 0 8px;
     font-size: 18px;
+}
+
+.pages {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .version {
@@ -212,6 +223,10 @@ header {
     font-size: 13px;
     font-weight: bold;
     margin-left: 8px;
+}
+
+.pending {
+    color: #92630b;
 }
 
 .features {
@@ -238,7 +253,7 @@ header {
     padding: 13px;
     border-radius: 10px;
     font-weight: bold;
-    margin-top: 20px;
+    margin-top: auto;
 }
 
 .start-button:hover {
@@ -246,7 +261,7 @@ header {
 }
 
 .start-button:focus-visible {
-    outline: 3px solid #e82639;
+    outline: 3px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -267,10 +282,6 @@ header {
 
 .locked .course-icon {
     font-size: 35px;
-}
-
-.locked .course-body {
-    padding: 20px 24px;
 }
 
 .coming-soon {
@@ -336,6 +347,7 @@ footer strong {
     }
 
     .stats {
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
         margin-top: -40px;
     }
@@ -345,11 +357,11 @@ footer strong {
     }
 
     .stat strong {
-        font-size: 23px;
+        font-size: 25px;
     }
 
     .stat span {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .course-body {
@@ -401,9 +413,15 @@ footer strong {
 <main class="container">
 
     <section class="stats">
+
         <div class="stat">
-            <strong id="courseCount">02</strong>
-            <span>已上线课程</span>
+            <strong id="courseCount">04</strong>
+            <span>学习课程</span>
+        </div>
+
+        <div class="stat">
+            <strong id="wordCount">150</strong>
+            <span>核心单字卡</span>
         </div>
 
         <div class="stat">
@@ -413,8 +431,9 @@ footer strong {
 
         <div class="stat">
             <strong>MP3</strong>
-            <span>越南语发音</span>
+            <span>北越语音</span>
         </div>
+
     </section>
 
     <h2 class="section-title">
@@ -429,6 +448,7 @@ footer strong {
     </section>
 
     <section class="learning-note">
+
         <h3>
             学习建议 · Gợi ý học tập
         </h3>
@@ -438,7 +458,11 @@ footer strong {
         </p>
 
         <p>
-            📚 利用翻卡功能复习单字及例句。
+            📚 利用翻卡功能复习单字及三个例句。
+        </p>
+
+        <p>
+            📖 利用逐词中文翻译加强阅读能力。
         </p>
 
         <p>
@@ -452,11 +476,13 @@ footer strong {
         <p>
             Học mỗi ngày, tự tin giao tiếp!
         </p>
+
     </section>
 
 </main>
 
 <footer>
+
     <strong>BellWether</strong>
 
     <p>Vietnamese Learning Center</p>
@@ -465,20 +491,27 @@ footer strong {
         大家来学越南语 · Cùng nhau học tiếng Việt
     </p>
 
-    <p>Tiếng Việt 123 B1 · Learning Portal V1.0</p>
+    <p>
+        Tiếng Việt 123 B1 · Learning Portal V1.2
+    </p>
+
 </footer>
 
 <script>
 
 const courses = [
+
     {
         number: "01",
         vietnamese: "Mua sắm",
         chinese: "购物",
         icon: "🛍️",
         version: "V1.1",
+        pages: "11–34",
+        wordCount: 30,
         url: "./index.html",
         active: true,
+        audio: "./audio/manifest.json",
         features: [
             "30个核心单字",
             "翻卡学习",
@@ -488,17 +521,21 @@ const courses = [
             "学习测验"
         ]
     },
+
     {
         number: "02",
         vietnamese: "Ẩm thực",
         chinese: "饮食",
         icon: "🍜",
         version: "V1.2",
+        pages: "35–60",
+        wordCount: 40,
         url: "./lesson02.html",
         active: true,
+        audio: "./audio02/manifest.json",
         features: [
             "40个核心单字",
-            "三个双语例句",
+            "120个双语例句",
             "翻卡学习",
             "北越男女声",
             "文化说明",
@@ -507,27 +544,109 @@ const courses = [
             "错题复习"
         ]
     },
+
     {
         number: "03",
-        chinese: "第三课",
-        active: false
+        vietnamese: "Giải trí",
+        chinese: "娱乐",
+        icon: "🎬",
+        version: "V1.2",
+        pages: "61–90",
+        wordCount: 40,
+        url: "./lesson03.html",
+        active: true,
+        audio: "./audio03/manifest.json",
+        features: [
+            "40个核心单字",
+            "120个双语例句",
+            "翻卡学习",
+            "北越男女声",
+            "12组文法",
+            "逐词中文阅读",
+            "3组情境对话",
+            "10题听力",
+            "20题测验",
+            "错题复习",
+            "口语写作"
+        ]
     },
+
     {
         number: "04",
-        chinese: "第四课",
-        active: false
+        vietnamese: "Dịch vụ",
+        chinese: "服务",
+        icon: "🏨",
+        version: "V1.2",
+        pages: "91–114",
+        wordCount: 40,
+        url: "./lesson04.html",
+        active: true,
+        audio: "./audio04/manifest.json",
+        features: [
+            "40个核心单字",
+            "120个双语例句",
+            "翻卡学习",
+            "北越男女声",
+            "12组文法",
+            "逐词中文阅读",
+            "3组情境对话",
+            "10题听力",
+            "20题测验",
+            "错题复习",
+            "写作词数统计"
+        ]
     },
+
     {
         number: "05",
-        chinese: "第五课",
+        vietnamese: "Ôn tập 1",
+        chinese: "综合复习一",
+        pages: "115–127",
         active: false
     },
+
     {
         number: "06",
-        chinese: "第六课",
+        vietnamese: "Học tập",
+        chinese: "学习",
+        pages: "128–151",
+        active: false
+    },
+
+    {
+        number: "07",
+        vietnamese: "Sức khỏe",
+        chinese: "健康",
+        pages: "152–176",
+        active: false
+    },
+
+    {
+        number: "08",
+        vietnamese: "Nhà ở",
+        chinese: "住宅",
+        pages: "177–201",
+        active: false
+    },
+
+    {
+        number: "09",
+        vietnamese: "Trật tự an ninh",
+        chinese: "治安秩序",
+        pages: "202–227",
+        active: false
+    },
+
+    {
+        number: "10",
+        vietnamese: "Ôn tập 2",
+        chinese: "综合复习二",
+        pages: "228–242",
         active: false
     }
+
 ];
+
 
 function renderCourses() {
 
@@ -555,7 +674,13 @@ function renderCourses() {
 
                     <div class="course-body">
 
-                        <h2>${course.chinese}</h2>
+                        <h2>${course.vietnamese}</h2>
+
+                        <h3>${course.chinese}</h3>
+
+                        <div class="pages">
+                            教材第 ${course.pages} 页
+                        </div>
 
                         <p class="coming-soon">
                             敬请期待 · Sắp ra mắt
@@ -584,13 +709,18 @@ function renderCourses() {
 
                 <div class="course-body">
 
-                    <span class="version">
-                        ${course.version}
-                    </span>
+                    <div>
+                        <span class="version">
+                            ${course.version}
+                        </span>
 
-                    <span class="status">
-                        ✓ 已上线
-                    </span>
+                        <span
+                            id="status-${course.number}"
+                            class="status pending"
+                        >
+                            检查音频中...
+                        </span>
+                    </div>
 
                     <h2>
                         ${course.vietnamese}
@@ -600,6 +730,10 @@ function renderCourses() {
                         第${Number(course.number)}课：
                         ${course.chinese}
                     </h3>
+
+                    <div class="pages">
+                        教材第 ${course.pages} 页
+                    </div>
 
                     <div class="features">
 
@@ -627,14 +761,90 @@ function renderCourses() {
 
     }).join("");
 
+    const activeCourses = courses.filter(
+        course => course.active
+    );
+
     document.getElementById(
         "courseCount"
     ).textContent = String(
-        courses.filter(course => course.active).length
+        activeCourses.length
     ).padStart(2, "0");
+
+    document.getElementById(
+        "wordCount"
+    ).textContent = activeCourses.reduce(
+        (total, course) =>
+            total + course.wordCount,
+        0
+    );
 }
 
+
+async function checkAudio(course) {
+
+    const status = document.getElementById(
+        "status-" + course.number
+    );
+
+    if (!status) return;
+
+    try {
+
+        const response = await fetch(
+            course.audio,
+            { cache: "no-cache" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Audio not ready");
+        }
+
+        const manifest = await response.json();
+
+        if (!manifest ||
+            typeof manifest !== "object" ||
+            Array.isArray(manifest)) {
+            throw new Error("Invalid manifest");
+        }
+
+        if (course.number === "01") {
+
+            if (!Object.keys(manifest).length) {
+                throw new Error("Empty manifest");
+            }
+
+        } else {
+
+            if (!manifest.female ||
+                !manifest.male ||
+                !Object.keys(manifest.female).length ||
+                !Object.keys(manifest.male).length) {
+
+                throw new Error("Incomplete audio");
+
+            }
+
+        }
+
+        status.textContent = "✓ 音频已上线";
+        status.classList.remove("pending");
+
+    } catch (error) {
+
+        status.textContent = "文字可学 · 音频待确认";
+        status.classList.add("pending");
+
+    }
+
+}
+
+
 renderCourses();
+
+courses
+    .filter(course => course.active)
+    .forEach(course => checkAudio(course));
 
 </script>
 
